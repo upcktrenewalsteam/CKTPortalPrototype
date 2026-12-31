@@ -2723,10 +2723,15 @@
         setBusy($('verifyCodeBtn'), false, 'Verifying…', 'Open my portal');
       }
     });
-
     $('topRefreshBtn').addEventListener('click', async () => {
-      try { renderPortal(await callServer('getPortalData', currentToken())); showToast('Synced!', 'ok'); }
-      catch (err) {
+      try {
+        renderPortal(await callServer('getPortalData', currentToken()));
+        if (activeView === 'queries' && portalData.canOpenForm2) {
+          f2Loaded = false;
+          await loadForm2Questions();
+        }
+        showToast('Synced!', 'ok');
+      } catch (err) {
         if (/expired|invalid or expired secure token/i.test(String(err.message))) performLogout(err.message, false);
         else showToast(err.message, 'err');
       }
