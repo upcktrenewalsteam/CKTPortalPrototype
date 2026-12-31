@@ -4,7 +4,7 @@
   <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UP Circuit Membership Portal — V6.2.1 Prototype</title>
+  <title>UP Circuit Membership Portal — V6.2.2 Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -381,10 +381,10 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.1</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.2</span>
       </div>
       <h1>UP Circuit Membership Portal</h1>
-      <p>Welcome, Circuiteer! Renew, apply as a new member (Form 1B), answer division queries, upload follow-up requirements, and manage your profile — all right inside this website. Circuit Hayt!</p>
+      <p>Welcome, Circuiteer! Renew, apply as a new member, answer division queries, upload resubmissions, and manage your profile — all right inside this website. Circuit Hayt!</p>
     </section>
 
     <section class="login-grid">
@@ -417,33 +417,33 @@
           <h3 style="margin-top:0;">Newly Promoted Member?</h3>
           <p class="tiny" style="margin:0 0 10px;">Apply using your semester Applicant Access Code (posted in the official newly promoted applicants announcement).</p>
           <div class="actions" style="margin-top:0;">
-            <button id="openForm1BBtn" class="secondary" type="button">Apply as New Member (Form 1B) →</button>
+            <button id="openForm1BBtn" class="secondary" type="button">Apply as New Member →</button>
             <a id="newMemberFallbackLink" class="button-link secondary hidden" target="_blank" rel="noopener">Google Form 1B ↗</a>
             <a id="paymentLink" class="button-link ghost hidden" target="_blank" rel="noopener">Payment instructions ↗</a>
           </div>
-          <p id="form1BClosedNote" class="notice warn hidden" style="margin:10px 0 0;">New member applications (Form 1B) are currently closed.</p>
+          <p id="form1BClosedNote" class="notice warn hidden" style="margin:10px 0 0;">New member applications are currently closed.</p>
         </div>
       </div>
     </section>
-    <p class="footer">V6.2.1 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
+    <p class="footer">V6.2.2 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
   </main>
 
   <!-- ==================== FORM 1B IN-PORTAL WIZARD ==================== -->
   <main id="newMemberView" class="login-shell hidden">
     <section class="hero" style="padding:20px 24px;">
       <div class="eyebrow-row">
-        <span class="eyebrow"><span id="f1bHeroSem">New Member Application · Form 1B</span></span>
+        <span class="eyebrow"><span id="f1bHeroSem">New Member Application</span></span>
         <span id="f1bBatchBadge" class="eyebrow proto">Batch: —</span>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;">
-        <h1 style="margin:0;font-size:clamp(22px,3.2vw,30px);">New Member Application (Form 1B)</h1>
+        <h1 style="margin:0;font-size:clamp(22px,3.2vw,30px);">New Member Application</h1>
         <button id="f1bBackToLoginBtn" class="secondary compact" type="button">← Back to Sign-In</button>
       </div>
       <p style="margin-top:8px;">Welcome to UP Circuit! Complete all 5 steps below. Non-file entries auto-save in this browser tab while you apply.</p>
     </section>
 
     <div id="f1bClosedCard" class="card hidden" style="margin-top:16px;">
-      <h2>Form 1B is currently closed</h2>
+      <h2>New Member Applications are currently closed</h2>
       <p class="muted">New member applications are paused right now. Please check the official announcement or contact the Renewals Core Team.</p>
       <div class="actions">
         <button class="primary" type="button" id="f1bClosedBackBtn">← Back to Sign-In</button>
@@ -462,7 +462,7 @@
         </div>
         <button id="f1bCopyRefBtn" class="secondary compact" type="button">Copy Reference ID</button>
       </div>
-      <div class="notice">Save this Reference ID. Once the Renewals Core Team verifies your ID and payment (if not waived), sign in on the main page with your <strong>Student Number</strong> and <strong>UP Mail</strong> to unlock Division Queries (Form 2).</div>
+      <div class="notice">Save this Reference ID. Once the Renewals Core Team verifies your ID and payment (if not waived), sign in on the main page with your <strong>Student Number</strong> and <strong>UP Mail</strong> to unlock Division Queries.</div>
       <div class="actions">
         <button id="f1bDoneHomeBtn" class="primary" type="button">← Return to Sign-In</button>
       </div>
@@ -779,7 +779,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="f1bResetBtn" class="ghost compact" type="button">Clear Form</button>
           <button id="f1bNextBtn" class="primary" type="button">Next Step →</button>
-          <button id="f1bSubmitBtn" class="primary hidden" type="submit">Submit Application (1B)</button>
+          <button id="f1bSubmitBtn" class="primary hidden" type="submit">Submit Application</button>
         </div>
       </div>
       <div id="f1bSubmitMsg" class="muted" style="margin-top:8px;"></div>
@@ -794,7 +794,7 @@
       <div class="sidebar-brand">
         <div>
           <div class="brand-title">UP Circuit Portal</div>
-          <div id="sidebarSem" class="brand-sub">V6.2.1 Prototype</div>
+          <div id="sidebarSem" class="brand-sub">V6.2.2 Prototype</div>
         </div>
         <button id="sidebarCloseBtn" class="sidebar-close" type="button" aria-label="Close menu">×</button>
       </div>
@@ -806,15 +806,15 @@
           <span id="dot-dashboard" class="nav-dot done"></span>
         </button>
         <button class="nav-item" data-view="renew" type="button">
-          <span class="nav-item-left"><span class="nav-icon">📝</span><span>Renewals (1A)</span></span>
+          <span class="nav-item-left"><span class="nav-icon">📝</span><span>Renewals</span></span>
           <span id="dot-renew" class="nav-dot pending"></span>
         </button>
         <button class="nav-item" data-view="queries" type="button">
-          <span class="nav-item-left"><span class="nav-icon">💬</span><span>Division Queries (2)</span></span>
+          <span class="nav-item-left"><span class="nav-icon">💬</span><span>Division Queries</span></span>
           <span id="dot-queries" class="nav-dot locked"></span>
         </button>
         <button class="nav-item" data-view="requirements" type="button">
-          <span class="nav-item-left"><span class="nav-icon">📎</span><span>Requirements (3)</span></span>
+          <span class="nav-item-left"><span class="nav-icon">📎</span><span>Resubmissions</span></span>
           <span id="dot-requirements" class="nav-dot"></span>
         </button>
 
@@ -876,8 +876,8 @@
             <div id="publicRemark" class="notice hidden" style="margin-top:12px;"></div>
             <div class="stepper">
               <div id="step1" class="step done"><span class="step-dot">✓</span><span class="step-label">1. Identity<br>Verified</span></div>
-              <div id="step2" class="step"><span class="step-dot">2</span><span class="step-label">2. Phase 1<br>Form 1A / 1B</span></div>
-              <div id="step3" class="step"><span class="step-dot">3</span><span class="step-label">3. Phase 2<br>Queries (2)</span></div>
+              <div id="step2" class="step"><span class="step-dot">2</span><span class="step-label">2. Phase 1<br>Renewal</span></div>
+              <div id="step3" class="step"><span class="step-dot">3</span><span class="step-label">3. Phase 2<br>Queries</span></div>
               <div id="step4" class="step"><span class="step-dot">4</span><span class="step-label">4. Renewed<br>All Set!</span></div>
             </div>
           </div>
@@ -891,9 +891,9 @@
               </div>
               <div id="requirements" class="requirements"></div>
               <div class="actions">
-                <button id="dashGoRenew" class="primary" type="button">Go to Renewals (1A) →</button>
-                <button id="dashGoQueries" class="secondary hidden" type="button">Answer Division Queries (2) →</button>
-                <button id="dashGoReq3" class="ghost" type="button">Upload Follow-up (3)</button>
+                <button id="dashGoRenew" class="primary" type="button">Go to Renewals →</button>
+                <button id="dashGoQueries" class="secondary hidden" type="button">Answer Division Queries →</button>
+                <button id="dashGoReq3" class="ghost" type="button">Go to Resubmissions</button>
               </div>
             </div>
 
@@ -915,18 +915,18 @@
           <div id="renewNotRenewingBanner" class="notice warn hidden"></div>
 
           <div id="renewBlockedCard" class="card hidden">
-            <h2 id="renewBlockedTitle">Renewals (Form 1A)</h2>
+            <h2 id="renewBlockedTitle">Renewals</h2>
             <p id="renewBlockedMsg" class="muted" style="margin:0;"></p>
             <div class="actions">
-              <button class="secondary" data-goto="requirements" type="button">Go to Requirements (3)</button>
-              <button class="primary" data-goto="queries" type="button">Go to Division Queries (2)</button>
+              <button class="secondary" data-goto="requirements" type="button">Go to Resubmissions</button>
+              <button class="primary" data-goto="queries" type="button">Go to Division Queries</button>
             </div>
           </div>
 
           <form id="renewalForm" class="card" novalidate>
             <div class="card-head">
               <div>
-                <h2 id="renewFormHeading">Semester Reaffirmation (Form 1A)</h2>
+                <h2 id="renewFormHeading">Semester Reaffirmation</h2>
                 <p class="muted" style="margin:0;">Prefilled from your verified account — files upload one by one into a restricted folder.</p>
               </div>
               <span id="renewIdBadge" class="pill gray">ID status</span>
@@ -1077,7 +1077,7 @@
             </label>
 
             <div class="actions">
-              <button id="submitRenewBtn" class="primary" type="submit">Submit Renewal (1A)</button>
+              <button id="submitRenewBtn" class="primary" type="submit">Submit Renewal</button>
               <a id="renewPaymentLink" class="button-link ghost hidden" target="_blank" rel="noopener">View Payment Instructions ↗</a>
             </div>
             <div id="renewSubmitMsg" class="muted" style="margin-top:8px;"></div>
@@ -1087,9 +1087,9 @@
         <!-- ===== VIEW 3: DIVISION QUERIES (SHEET-DRIVEN FORM 2 + READ-ONLY RECEIPT) ===== -->
         <section id="view-queries" class="view hidden">
           <div id="f2LockedCard" class="card hidden">
-            <h2>Division Queries (Form 2)</h2>
-            <div class="notice warn"><strong>Locked until Phase 1 is cleared.</strong> Finish your Form 1A renewal (and wait for payment/ID verification) or get your Form 1B approved first to unlock this page.</div>
-            <button class="primary" data-goto="renew" type="button">Go to Renewals (1A)</button>
+            <h2>Division Queries</h2>
+            <div class="notice warn"><strong>Locked until Phase 1 is cleared.</strong> Finish your renewal (and wait for payment/ID verification) or get your new-member application approved first to unlock this page.</div>
+            <button class="primary" data-goto="renew" type="button">Go to Renewals</button>
           </div>
 
           <div id="f2ActiveWrap" class="hidden">
@@ -1097,7 +1097,7 @@
               <div class="card-head">
                 <div>
                   <h2 id="f2Heading">Division-Related Queries</h2>
-                  <p id="f2Subheading" class="muted" style="margin:0;">Loaded dynamically from <strong>FORM_2_QUESTIONS</strong>. Drafts auto-save safely for your current session.</p>
+                  <p id="f2Subheading" class="muted" style="margin:0;">Drafts auto-save safely for your current session.</p>
                 </div>
                 <span id="f2DraftBadge" class="pill blue">Auto-saving draft</span>
               </div>
@@ -1136,8 +1136,8 @@
         <!-- ===== VIEW 4: REQUIREMENTS COMPLETION (FORM 3) ===== -->
         <section id="view-requirements" class="view hidden">
           <form id="req3Form" class="card" novalidate>
-            <h2>Follow-up Requirements (Form 3)</h2>
-            <p class="muted" style="margin-top:0;">Tick only the requirement(s) you need to submit — files upload one by one into your restricted folder.</p>
+            <h2>Resubmissions</h2>
+            <p class="muted" style="margin-top:0;">Tick only the item(s) you need to resubmit or upload — files upload one by one into your restricted folder.</p>
 
             <label class="check-row"><input id="q3DoF5" type="checkbox"><span><strong>Enrolled Form 5</strong> (replacing Form 5A or late upload)</span></label>
             <div id="q3BoxF5" class="hidden" style="padding:14px;border:1px solid var(--line-soft);border-radius:12px;background:#f9fcff;margin-bottom:14px;">
@@ -1188,8 +1188,8 @@
               </div>
             </div>
 
-            <label class="check-row"><input id="q3Cert" type="checkbox"><span>I certify that these follow-up attachments are authentic and belong to my record. <span class="req-star">*</span></span></label>
-            <button id="q3SubmitBtn" class="primary" type="submit">Submit Follow-up Requirement(s)</button>
+            <label class="check-row"><input id="q3Cert" type="checkbox"><span>I certify that these resubmitted attachments are authentic and belong to my record. <span class="req-star">*</span></span></label>
+            <button id="q3SubmitBtn" class="primary" type="submit">Submit Resubmission(s)</button>
             <div id="q3Msg" class="muted" style="margin-top:8px;"></div>
           </form>
         </section>
@@ -1291,7 +1291,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.1 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.2 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -1631,8 +1631,8 @@
 
     // ==================== SIDEBAR & VIEW ROUTER ====================
     const VIEW_TITLES = {
-      dashboard: 'Dashboard', renew: 'Renewals (Form 1A)', queries: 'Division Queries (Form 2)',
-      requirements: 'Follow-up Requirements (Form 3)', profile: 'My Profile', history: 'My Renewal History',
+      dashboard: 'Dashboard', renew: 'Renewals', queries: 'Division Queries',
+      requirements: 'Resubmissions', profile: 'My Profile', history: 'My Renewal History',
     };
     function navigate(view) {
       activeView = view;
@@ -1672,7 +1672,7 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.1 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.2 Prototype`;
       $('sidebarUser').textContent = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
       $('sidebarSessionMode').textContent = data.rememberDevice
@@ -1682,7 +1682,8 @@
       $('topLifecyclePill').className = 'pill ' + statusColor(data.lifecycle);
       $('topLifecyclePill').textContent = data.lifecycle;
       $('topStandingPill').className = 'pill ' + statusColor(data.phase1Status || data.standing);
-      $('topStandingPill').textContent = `${data.phase1Form} · ${data.phase1Status}`;
+      const phase1Label = data.phase1Path === 'new_member' ? 'New Member' : 'Renewal';
+      $('topStandingPill').textContent = `${phase1Label} · ${data.phase1Status}`;
 
       const paused = data.inPortalRenewals === false || meta.inPortalRenewals === false;
       $('fallbackKillSwitchBanner').classList.toggle('hidden', !paused);
@@ -1700,13 +1701,13 @@
       $('welcomeName').textContent = 'Hello, ' + (m.preferredName || m.fullName || 'Circuiteer') + '!';
       const isNew = data.phase1Path === 'new_member';
       let msg = isNew
-        ? `Your Form 1B covers Phase 1 for ${data.semester} (Application Batch: ${m.applicationBatch || '—'}). Head to Division Queries once approved.`
+        ? `Your new-member application covers Phase 1 for ${data.semester} (Application Batch: ${m.applicationBatch || '—'}). Head to Division Queries once approved.`
         : `Complete your ${data.semester} reaffirmation right inside this portal.`;
       if (data.lifecycle === 'Alumni') msg = 'You are recorded as Alumni. Semester renewal is not required.';
-      else if (data.lifecycle === 'Inactive') msg = 'You are recorded as Inactive (2+ missed regular semesters). Submitting Form 1A acts as your reactivation request.';
+      else if (data.lifecycle === 'Inactive') msg = 'You are recorded as Inactive (2+ missed regular semesters). Submitting your renewal acts as your reactivation request.';
       else if (data.standing === 'Not Renewing') msg = `Your non-renewal notice for ${data.semester} is recorded.`;
       else if (data.form2Answered && p1Done) msg = `All set for ${data.semester}! Both Phase 1 and Division Queries are complete.`;
-      else if (p1Done) msg = `Phase 1 is cleared! Complete Division Queries (2) in the left menu.`;
+      else if (p1Done) msg = `Phase 1 is cleared! Complete Division Queries in the left menu.`;
       $('statusMessage').textContent = msg;
       $('possibleAlumni').classList.toggle('hidden', !data.isPossibleAlumni);
       $('publicRemark').classList.toggle('hidden', !data.publicMemberRemark);
@@ -1728,14 +1729,14 @@
       const reqs = data.requirements || [];
       const doneCnt = reqs.filter(r => r.done).length;
       const pct = reqs.length ? Math.round((doneCnt / reqs.length) * 100) : 0;
-      $('phase1Title').textContent = isNew ? 'Phase 1 · Form 1B checklist' : `Phase 1 · ${data.semester} Form 1A checklist`;
+      $('phase1Title').textContent = isNew ? 'Phase 1 · Application checklist' : `Phase 1 · ${data.semester} Renewal checklist`;
       $('reqProgressLabel').textContent = `${doneCnt} of ${reqs.length} complete`;
       $('reqProgressPct').textContent = pct + '%';
       $('reqProgressBar').style.width = pct + '%';
       $('requirements').innerHTML = reqs.map(i => `<div class="requirement ${i.done ? 'done' : 'missing'}"><span class="mark">${i.done ? '✓' : '!'}</span><span>${escapeHtml(i.label)}</span></div>`).join('');
       $('dashGoRenew').classList.toggle('hidden', !data.canSubmitRenewal || paused);
       $('dashGoQueries').classList.toggle('hidden', !data.canOpenForm2 || paused);
-      $('dashGoQueries').textContent = data.form2Answered ? 'View / Edit Division Queries (2) →' : 'Answer Division Queries (2) →';
+      $('dashGoQueries').textContent = data.form2Answered ? 'View / Edit Division Queries →' : 'Answer Division Queries →';
       $('dashGoReq3').classList.toggle('hidden', paused);
 
       $('dashQuickGrid').innerHTML = [
@@ -1761,16 +1762,16 @@
       if (!data.canSubmitRenewal || paused) {
         $('renewalForm').classList.add('hidden');
         $('renewBlockedCard').classList.remove('hidden');
-        $('renewBlockedTitle').textContent = `${data.semester} Reaffirmation (Form 1A)`;
+        $('renewBlockedTitle').textContent = `${data.semester} Reaffirmation`;
         $('renewBlockedMsg').textContent = paused
           ? 'In-portal renewals are currently paused. Please use the fallback Google Form 1A link in the banner above.'
           : data.lifecycle === 'Alumni' ? 'You are recorded as Alumni — no renewal needed.'
-          : isNew ? `Your Form 1B application covers Phase 1 for ${data.semester}.`
-          : `Already submitted! Current standing: ${data.standing}. Use Requirements (3) if you need to submit a late Form 5, balance proof, or replacement ID.`;
+          : isNew ? `Your new-member application covers Phase 1 for ${data.semester}.`
+          : `Already submitted! Current standing: ${data.standing}. Use Resubmissions if you need to upload a late Form 5, balance proof, or replacement ID.`;
       } else {
         $('renewalForm').classList.remove('hidden');
         $('renewBlockedCard').classList.add('hidden');
-        $('renewFormHeading').textContent = `${data.semester} Reaffirmation (Form 1A)`;
+        $('renewFormHeading').textContent = `${data.semester} Reaffirmation`;
         $('ndaVerText').textContent = data.ndaVersion || meta.ndaVersion || data.semester;
         $('ndaBodyText').textContent = data.ndaText || meta.ndaText || DEFAULT_NDA;
         $('renewIdentityStrip').innerHTML = [
@@ -1839,7 +1840,7 @@
           <div class="history-checks">
             <span class="chk-mini${h.form5Done ? ' ok' : ''}">F5 ${h.form5Done ? '✓' : '—'}</span>
             <span class="chk-mini${h.paymentVerified ? ' ok' : ''}">Paid ${h.paymentVerified ? '✓' : '—'}</span>
-            <span class="chk-mini${h.form2Done ? ' ok' : ''}">F2 ${h.form2Done ? '✓' : '—'}</span>
+            <span class="chk-mini${h.form2Done ? ' ok' : ''}">Queries ${h.form2Done ? '✓' : '—'}</span>
           </div>
         </div>
       `).join('') : '<div class="notice muted">No past records found yet.</div>';
@@ -1884,7 +1885,7 @@
       if (portalUploadsBusy > 0) { showToast('Please wait for your file upload to finish first.', 'err'); return; }
       const intent = document.querySelector('input[name="rIntent"]:checked').value;
       const btn = $('submitRenewBtn'), msgEl = $('renewSubmitMsg');
-      setBusy(btn, true, 'Submitting…', 'Submit Renewal (1A)');
+      setBusy(btn, true, 'Submitting…', 'Submit Renewal');
       showMsg(msgEl, '');
       try {
         const res = await callServer('submitInPortalRenewal', currentToken(), {
@@ -1917,7 +1918,7 @@
         showMsg(msgEl, err.message, true);
         showToast(err.message, 'err');
       } finally {
-        setBusy(btn, false, 'Submitting…', 'Submit Renewal (1A)');
+        setBusy(btn, false, 'Submitting…', 'Submit Renewal');
       }
     });
 
@@ -2076,7 +2077,7 @@
       const closed = meta.form1BEnabled === false;
       $('f1bClosedCard').classList.toggle('hidden', !closed);
       $('f1bForm').classList.toggle('hidden', closed);
-      $('f1bHeroSem').textContent = `${meta.currentSemester || ''} New Member Application · Form 1B`;
+      $('f1bHeroSem').textContent = `${meta.currentSemester || ''} New Member Application`;
       $('f1bBatchBadge').textContent = `Batch: ${meta.previousRegularSemester || '—'}`;
       $('f1bSemInfo').textContent = meta.currentSemester || '—';
       $('f1bBatchInfo').textContent = meta.previousRegularSemester || '—';
@@ -2181,7 +2182,7 @@
       if (f1bUploadsBusy > 0) return showF1BErr('Please wait for uploads to finish before submitting.');
       if (!$('f1bCert').checked) return showF1BErr('Check the Submission Certification statement before submitting.');
       const btn = $('f1bSubmitBtn'), msgEl = $('f1bSubmitMsg');
-      setBusy(btn, true, 'Submitting…', 'Submit Application (1B)');
+      setBusy(btn, true, 'Submitting…', 'Submit Application');
       showMsg(msgEl, '');
       try {
         const res = await callServer('submitInPortalForm1B', {
@@ -2215,12 +2216,12 @@
         $('f1bSuccessCard').classList.remove('hidden');
         $('f1bSuccessMsg').textContent = res.message;
         $('f1bSuccessRef').textContent = res.intakeRef || 'SUBMITTED';
-        showToast('Form 1B application submitted!', 'ok');
+        showToast('New member application submitted!', 'ok');
       } catch (err) {
         showF1BErr(err.message);
         showMsg(msgEl, err.message, true);
       } finally {
-        setBusy(btn, false, 'Submitting…', 'Submit Application (1B)');
+        setBusy(btn, false, 'Submitting…', 'Submit Application');
       }
     });
 
@@ -2265,7 +2266,7 @@
     function renderF2Receipt(data) {
       const entries = data.savedEntries || [];
       if (!entries.length) {
-        $('f2ReceiptWrap').innerHTML = `<div class="notice warn"><strong>Form 2 is closed for ${escapeHtml(data.semester)}.</strong> No submission was recorded before the deadline. Please contact the Renewals Core Team or VP Membership if you need assistance.</div>`;
+        $('f2ReceiptWrap').innerHTML = `<div class="notice warn"><strong>Division Queries is closed for ${escapeHtml(data.semester)}.</strong> No submission was recorded before the deadline. Please contact the Renewals Core Team or VP Membership if you need assistance.</div>`;
         return;
       }
       const grouped = new Map();
@@ -2291,7 +2292,7 @@
     }
 
     async function loadForm2Questions() {
-      $('f2QuestionsArea').innerHTML = '<div class="notice">Loading questions from FORM_2_QUESTIONS…</div>';
+      $('f2QuestionsArea').innerHTML = '<div class="notice">Loading Division Queries…</div>';
       try {
         const data = await callServer('getForm2Questions', currentToken());
         f2Questions = data.questions || [];
@@ -2301,9 +2302,9 @@
         if (data.deadlineDisplay) {
           $('f2DeadlineBanner').className = 'notice' + (data.deadlinePassed ? ' warn' : '');
           $('f2DeadlineBanner').textContent = data.deadlinePassed
-            ? `Form 2 deadline passed: ${data.deadlineDisplay}. Responses are now read-only until next semester's renewals.`
+            ? `Division Queries deadline passed: ${data.deadlineDisplay}. Responses are now read-only until next semester's renewals.`
             : (data.lockAfterSubmit
-                ? `Deadline: ${data.deadlineDisplay} · Form 2 locks immediately once submitted.`
+                ? `Deadline: ${data.deadlineDisplay} · Division Queries locks immediately once submitted.`
                 : `Deadline: ${data.deadlineDisplay} · You can edit your responses until this deadline.`);
         }
 
@@ -2328,7 +2329,7 @@
         $('f2ReceiptWrap').classList.add('hidden');
         $('f2ReadOnlyBanner').classList.add('hidden');
         $('f2Heading').textContent = `${data.semester} Division-Related Queries (${f2Questions.length} active)`;
-        $('f2Subheading').innerHTML = 'Loaded dynamically from <strong>FORM_2_QUESTIONS</strong>. Drafts auto-save safely for your current session.';
+        $('f2Subheading').innerHTML = 'Drafts auto-save safely for your current session.';
         $('f2DraftBadge').className = 'pill blue';
         $('f2DraftBadge').textContent = data.hasExistingSubmission ? 'Editing saved response' : 'Auto-saving draft';
 
@@ -2501,7 +2502,7 @@
     });
 
     $('f2SubmitBtn').addEventListener('click', async () => {
-      if (f2UploadsBusy > 0) { showToast('Please wait for your Form 2 upload to finish first.', 'err'); return; }
+      if (f2UploadsBusy > 0) { showToast('Please wait for your upload to finish first.', 'err'); return; }
       const miss = f2Questions.filter(q => {
         if (!q.required || !evalShowIf(q.showIf)) return false;
         if (q.inputType === 'file' && (f2FileRefs[q.code] || q.hasSavedFile)) return false;
@@ -2548,7 +2549,7 @@
     $('req3Form').addEventListener('submit', async e => {
       e.preventDefault();
       if (portalUploadsBusy > 0) { showToast('Please wait for your upload to finish first.', 'err'); return; }
-      setBusy($('q3SubmitBtn'), true, 'Submitting…', 'Submit Follow-up Requirement(s)');
+      setBusy($('q3SubmitBtn'), true, 'Submitting…', 'Submit Resubmission(s)');
       showMsg($('q3Msg'), '');
       try {
         const res = await callServer('submitInPortalForm3', currentToken(), {
@@ -2568,7 +2569,7 @@
         showMsg($('q3Msg'), err.message, true);
         showToast(err.message, 'err');
       } finally {
-        setBusy($('q3SubmitBtn'), false, 'Submitting…', 'Submit Follow-up Requirement(s)');
+        setBusy($('q3SubmitBtn'), false, 'Submitting…', 'Submit Resubmission(s)');
       }
     });
 
@@ -2726,7 +2727,7 @@
     $('topRefreshBtn').addEventListener('click', async () => {
       try {
         renderPortal(await callServer('getPortalData', currentToken()));
-        if (activeView === 'queries' && portalData.canOpenForm2) {
+        if (activeView === 'queries' && portalData.canOpenForm2 && portalData.inPortalRenewals !== false) {
           f2Loaded = false;
           await loadForm2Questions();
         }
