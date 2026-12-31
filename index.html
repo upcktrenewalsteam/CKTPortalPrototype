@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal — V6.2.5 Prototype</title>
+  <title>UP Circuit Membership Portal — V6.2.6 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -644,7 +644,8 @@
         flex-wrap: nowrap;
       }
       .topbar-left { min-width: 0; flex: 1 1 auto; gap: 10px; }
-      .hamburger { flex: 0 0 40px; width: 40px; height: 40px; }
+      .hamburger { display: none; }
+      .topbar-left { gap: 4px; }
       .topbar-title {
         font-size: 16px;
         white-space: nowrap;
@@ -911,6 +912,105 @@
       .mobile-pill-nav.collapsed .mp-ico-wrap svg { width: 22px; height: 22px; }
     }
 
+
+      /* Liquid Glass More Popover above bottom pill */
+      .more-popover {
+        position: fixed;
+        right: 12px;
+        bottom: calc(80px + env(safe-area-inset-bottom));
+        width: min(268px, calc(100vw - 24px));
+        padding: 8px;
+        border-radius: 20px;
+        z-index: 68;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transform-origin: bottom right;
+        background: rgba(255,255,255,.82);
+        -webkit-backdrop-filter: blur(24px) saturate(190%);
+        backdrop-filter: blur(24px) saturate(190%);
+        border: 1px solid rgba(255,255,255,.90);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.96),
+          0 16px 38px rgba(27,54,93,.26);
+        transition: opacity .18s ease, transform .22s cubic-bezier(.22, 1, .36, 1);
+      }
+      html[data-theme="dark"] .more-popover {
+        background: rgba(10,20,35,.82);
+        border-color: rgba(190,220,255,.26);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.26),
+          0 18px 44px rgba(0,0,0,.78);
+      }
+      .app-shell.mobile-open .more-popover,
+      .more-popover.pill-hidden {
+        opacity: 0;
+        transform: translateY(14px) scale(.94);
+        pointer-events: none;
+      }
+      .more-pop-item {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 0;
+        background: transparent;
+        color: var(--heading-ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+      }
+      .more-pop-item:hover, .more-pop-item:active {
+        background: rgba(18,116,181,.12);
+      }
+      html[data-theme="dark"] .more-pop-item:hover,
+      html[data-theme="dark"] .more-pop-item:active {
+        background: rgba(56,163,241,.16);
+      }
+      .more-pop-item.active {
+        background: var(--nav-active-bg);
+        color: var(--nav-active-ink);
+      }
+      .more-pop-left { display: flex; align-items: center; gap: 10px; }
+      .more-pop-ico { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 18px; }
+      .more-pop-ico svg { width: 18px; height: 18px; }
+      .more-pop-meta {
+        padding: 8px 12px 6px;
+        border-top: 1px solid var(--line-soft);
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+      .more-pop-user {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--heading-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .more-pop-signout {
+        width: 100%;
+        min-height: 42px;
+        margin-top: 6px;
+        border-radius: 12px;
+        border: 1px solid var(--notice-err-border);
+        background: var(--red-bg);
+        color: var(--red);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
     @media (prefers-reduced-motion: reduce) {
       .mobile-pill-nav, .pill-bubble, .mp-btn, .mp-ico-wrap { transition-duration: .01ms !important; }
       .spin-ico svg { animation: none; }
@@ -926,7 +1026,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.5</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.6</span>
         <button class="theme-btn-hero" data-theme-toggle type="button" aria-pressed="false" title="Switch to AMOLED dark mode">🌙 Dark</button>
       </div>
       <h1>UP Circuit Membership Portal</h1>
@@ -971,7 +1071,7 @@
         </div>
       </div>
     </section>
-    <p class="footer">V6.2.5 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
+    <p class="footer">V6.2.6 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
   </main>
 
   <!-- ==================== FORM 1B IN-PORTAL WIZARD ==================== -->
@@ -1341,7 +1441,7 @@
       <div class="sidebar-brand">
         <div>
           <div class="brand-title">UP Circuit Portal</div>
-          <div id="sidebarSem" class="brand-sub">V6.2.5 Prototype</div>
+          <div id="sidebarSem" class="brand-sub">V6.2.6 Prototype</div>
         </div>
         <button id="sidebarCloseBtn" class="sidebar-close" type="button" aria-label="Close menu">×</button>
       </div>
@@ -1827,6 +1927,29 @@
       </div>
     </div>
 
+    <!-- Mobile Liquid Glass More Popover -->
+    <div id="morePopover" class="more-popover hidden" role="menu" aria-label="More navigation">
+      <button class="more-pop-item" data-more-view="requirements" type="button" role="menuitem">
+        <span class="more-pop-left">
+          <span class="more-pop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>
+          <span>Resubmissions</span>
+        </span>
+        <span id="popDot-requirements" class="nav-dot"></span>
+      </button>
+      <button class="more-pop-item" data-more-view="history" type="button" role="menuitem">
+        <span class="more-pop-left">
+          <span class="more-pop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <span>History</span>
+        </span>
+      </button>
+      <div class="more-pop-meta">
+        <div id="morePopUser" class="more-pop-user">Member</div>
+        <div id="morePopMeta">Student No.</div>
+        <div id="morePopSession">Standard session</div>
+        <button id="morePopLogoutBtn" class="more-pop-signout" type="button">Sign out</button>
+      </div>
+    </div>
+
     <!-- Mobile Liquid Glass Collapsing Pill Nav -->
     <nav id="mobilePillNav" class="mobile-pill-nav" aria-label="Mobile navigation">
       <div id="mobilePillTrack" class="pill-track">
@@ -1883,7 +2006,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.5 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.6 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2265,9 +2388,11 @@
       document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
       $('view-' + view).classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      document.querySelectorAll('.more-pop-item').forEach(b => b.classList.toggle('active', b.dataset.moreView === view));
       $('topbarTitle').textContent = VIEW_TITLES[view] || 'Portal';
       $('appShell').classList.remove('mobile-open');
       $('sidebarOverlay').classList.remove('show');
+      if (typeof closeMorePopover === 'function') closeMorePopover();
       if (typeof syncMobilePill === 'function') syncMobilePill(view, true);
       if (view === 'queries' && portalData && portalData.canOpenForm2 && portalData.inPortalRenewals !== false && !f2Loaded) {
         loadForm2Questions();
@@ -2299,12 +2424,16 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.5 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.6 Prototype`;
       $('sidebarUser').textContent = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
-      $('sidebarSessionMode').textContent = data.rememberDevice
+      const sessLbl = data.rememberDevice
         ? `Personal device · ${meta.idleLongMinutes || 60}m idle`
         : `Standard/shared · ${meta.idleShortMinutes || 30}m idle`;
+      $('sidebarSessionMode').textContent = sessLbl;
+      $('morePopUser').textContent = m.preferredName || m.fullName || 'Circuiteer';
+      $('morePopMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
+      $('morePopSession').textContent = sessLbl;
 
       $('topLifecyclePill').className = 'pill ' + statusColor(data.lifecycle);
       $('topLifecyclePill').textContent = data.lifecycle;
@@ -3378,7 +3507,15 @@
         $('topRefreshBtn').disabled = false;
       }
     });
-    $('logoutBtn').addEventListener('click', () => performLogout('You have been signed out.', true));
+    $('logoutBtn').addEventListener('click', () => { closeMorePopover(); performLogout('You have been signed out.', true); });
+    $('morePopLogoutBtn').addEventListener('click', () => { closeMorePopover(); performLogout('You have been signed out.', true); });
+    document.querySelectorAll('.more-pop-item').forEach(btn => {
+      btn.addEventListener('click', () => { closeMorePopover(); navigate(btn.dataset.moreView); });
+    });
+    document.addEventListener('click', e => {
+      if (!morePopover || morePopover.classList.contains('hidden')) return;
+      if (!morePopover.contains(e.target) && !e.target.closest('[data-pill="more"]')) closeMorePopover();
+    });
 
     async function init() {
       populateDynamicDropdowns();
@@ -3499,12 +3636,26 @@
       syncMorePillIcon(view, pillNav.classList.contains('collapsed'));
       requestAnimationFrame(() => positionPillBubble(slot, false));
     }
+    const morePopover = $('morePopover');
+    function closeMorePopover() {
+      if (!morePopover) return;
+      morePopover.classList.add('hidden');
+      morePopover.classList.remove('pill-hidden');
+    }
+    function toggleMorePopover() {
+      if (!morePopover) return;
+      const isOpen = !morePopover.classList.contains('hidden');
+      if (isOpen) { closeMorePopover(); return; }
+      morePopover.classList.remove('hidden');
+      morePopover.classList.add('pill-hidden');
+      requestAnimationFrame(() => morePopover.classList.remove('pill-hidden'));
+    }
     function activatePillSlot(slot) {
       if (slot === 'more') {
-        $('appShell').classList.add('mobile-open');
-        $('sidebarOverlay').classList.add('show');
+        toggleMorePopover();
         return;
       }
+      closeMorePopover();
       navigate(slot);
     }
     function getScrollY() {
@@ -3512,6 +3663,7 @@
     }
     function onPillScroll() {
       if (window.innerWidth > 900 || $('appShell').classList.contains('hidden') || pillIsDragging) return;
+      if (morePopover && !morePopover.classList.contains('hidden')) closeMorePopover();
       if ($('appShell').classList.contains('mobile-open') || pillNav.classList.contains('pill-hidden')) return;
       const y = getScrollY();
       const delta = y - pillLastScrollY;
@@ -3624,6 +3776,7 @@
     document.addEventListener('focusin', e => {
       if (window.innerWidth > 900 || $('appShell').classList.contains('hidden')) return;
       if (isTextInputEl(e.target)) {
+        closeMorePopover();
         clearTimeout(pillBlurTimer);
         pillNav.classList.add('pill-hidden');
       }
