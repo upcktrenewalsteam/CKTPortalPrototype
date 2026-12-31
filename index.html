@@ -3,9 +3,9 @@
 <head>
   <base target="_top">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal — V6.2.4 Prototype</title>
+  <title>UP Circuit Membership Portal — V6.2.5 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -310,12 +310,12 @@
     .login-grid { display: grid; grid-template-columns: .94fr 1.06fr; gap: 18px; margin-top: 18px; align-items: start; }
 
     /* ================== APP SHELL (SIDEBAR + HAMBURGER) ================== */
-    .app-shell { display: flex; min-height: 100vh; }
+    .app-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
     .sidebar {
       width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
       background: var(--sidebar-bg); border-right: 1px solid var(--sidebar-border);
       color: #e8f1fa; display: flex; flex-direction: column;
-      position: fixed; inset: 0 auto 0 0; z-index: 60;
+      position: fixed; inset: 0 auto 0 0; height: 100vh; height: 100dvh; z-index: 60;
       box-shadow: var(--sidebar-shadow);
       transition: transform .24s ease;
     }
@@ -343,7 +343,7 @@
     .nav-dot.locked { background: rgba(255,255,255,.22); }
     .nav-item.active .nav-dot.locked { background: var(--nav-active-dot-locked); }
 
-    .sidebar-foot { padding: 14px 16px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; }
+    .sidebar-foot { padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; }
     .sidebar-user { font-weight: 700; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sidebar-meta { color: rgba(226,238,252,.72); font-size: 11px; margin-bottom: 10px; }
     .sidebar-signout { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; }
@@ -607,18 +607,313 @@
     .toast.err { background: var(--toast-err-bg); border-color: rgba(248,113,113,.35); }
     .footer { margin-top: 22px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.5; }
 
+    /* Desktop defaults for Option A status strip & Liquid Glass mobile pill */
+    .mobile-status-strip { display: none; }
+    .mobile-pill-nav { display: none; }
+    .tb-ico { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: 0 0 16px; }
+    .tb-ico svg { width: 16px; height: 16px; display: block; }
+    .spin-ico svg { animation: ckSpin .7s linear infinite; }
+    @keyframes ckSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .dash-greet-head { margin-bottom: 10px; }
+    .dash-greet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
+    .dash-greet-top h2 { margin: 0; min-width: 0; }
+    .dash-greet-top .pill { flex: 0 0 auto; white-space: nowrap; }
+
+    /* ================== MOBILE LAYOUT & LIQUID GLASS PILL (<= 900px) ================== */
     @media (max-width: 900px) {
+      .login-shell { width: calc(100% - 20px); margin: 14px auto calc(40px + env(safe-area-inset-bottom)); }
+      .hero { padding: 20px 18px; border-radius: 18px; }
       .login-grid, .dash-grid, .form-2col, .form-3col, .choice-cards { grid-template-columns: 1fr; }
-      .stepper, .stepper.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stepper, .stepper.five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .info-grid { grid-template-columns: 1fr; }
       .info.span-2 { grid-column: span 1; }
       .sidebar { transform: translateX(-100%); }
       .app-shell.mobile-open .sidebar { transform: translateX(0); }
-      .sidebar-close { display: inline-flex; align-items: center; justify-content: center; }
+      .sidebar-close { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
       .main-area { margin-left: 0 !important; }
-      .content-wrap { width: calc(100% - 24px); }
-      .topbar { padding: 11px 14px; }
+      .content-wrap { width: calc(100% - 20px); margin: 12px auto calc(104px + env(safe-area-inset-bottom)); }
+      .card { padding: 16px; border-radius: 16px; }
+      .card + .card { margin-top: 12px; }
       .theme-btn-hero { margin-left: 0; }
+
+      /* Option A: Slim 1-row sticky topbar + non-sticky status strip beneath */
+      .topbar {
+        min-height: 56px;
+        padding: 8px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .topbar-left { min-width: 0; flex: 1 1 auto; gap: 10px; }
+      .hamburger { flex: 0 0 40px; width: 40px; height: 40px; }
+      .topbar-title {
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .topbar-right { flex: 0 0 auto; flex-wrap: nowrap; gap: 6px; }
+      .topbar-right .pill { display: none; }
+      #topThemeBtn, #topRefreshBtn {
+        width: 40px; height: 40px; min-height: 40px;
+        padding: 0; flex: 0 0 40px; border-radius: 11px; gap: 0;
+      }
+      #topThemeBtn .tb-lbl, #topRefreshBtn .tb-lbl { display: none; }
+      .tb-ico, .tb-ico svg { width: 18px; height: 18px; }
+
+      .mobile-status-strip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 10px 12px 0;
+      }
+      .mobile-status-strip .pill { padding: 5px 11px; font-size: 11.5px; }
+
+      /* Prevent iOS Safari auto-zoom on form field focus */
+      input[type="text"], input[type="email"], input[type="url"],
+      input[type="date"], input[type="number"], input[type="password"],
+      select, textarea {
+        font-size: 16px;
+      }
+
+      /* Swipeable single-row section bar in Division Queries */
+      .sec-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 2px 0 6px;
+        gap: 8px;
+      }
+      .sec-bar::-webkit-scrollbar { display: none; }
+      .sec-pill { flex: 0 0 auto; white-space: nowrap; padding: 8px 13px; }
+
+      /* Roomier mobile tap targets & cleaner action buttons */
+      button, .button-link { min-height: 44px; }
+      .scale-btn { min-height: 42px; }
+      .compact { min-height: 40px; }
+      .actions { gap: 8px; }
+      #view-dashboard .actions button,
+      #view-dashboard .actions .button-link { flex: 1 1 auto; }
+      .dash-greet-top h2 { font-size: 18px; }
+      .dash-greet-top .pill { font-size: 11px; padding: 5px 10px; }
+
+      /* Keep toast cleanly above floating bottom pill */
+      .toast {
+        left: 14px; right: 14px; max-width: none;
+        bottom: calc(86px + env(safe-area-inset-bottom));
+      }
+
+      /* Liquid Glass Collapsing Floating Bottom Pill */
+      .mobile-pill-nav {
+        position: fixed;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        left: calc(50% - min(160px, calc(50vw - 12px)));
+        width: min(320px, calc(100vw - 24px));
+        height: 60px;
+        padding: 5px;
+        border-radius: 999px;
+        z-index: 52;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        background: rgba(255,255,255,.68);
+        -webkit-backdrop-filter: blur(22px) saturate(185%);
+        backdrop-filter: blur(22px) saturate(185%);
+        border: 1px solid rgba(255,255,255,.82);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.94),
+          inset 0 -1px 0 rgba(18,116,181,.12),
+          0 12px 32px rgba(27,54,93,.20);
+        transition:
+          left .38s cubic-bezier(.22, 1, .36, 1),
+          width .38s cubic-bezier(.22, 1, .36, 1),
+          height .38s cubic-bezier(.22, 1, .36, 1),
+          opacity .22s ease,
+          transform .24s cubic-bezier(.22, 1, .36, 1),
+          box-shadow .22s ease;
+      }
+      .mobile-pill-nav::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.06) 45%, rgba(255,255,255,0) 100%);
+        z-index: 0;
+      }
+      html[data-theme="dark"] .mobile-pill-nav {
+        background: rgba(11,22,38,.58);
+        border-color: rgba(190,220,255,.22);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.25),
+          inset 0 -1px 0 rgba(0,0,0,.36),
+          0 14px 36px rgba(0,0,0,.64);
+      }
+      html[data-theme="dark"] .mobile-pill-nav::before {
+        background: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.02) 48%, rgba(255,255,255,0) 100%);
+      }
+
+      /* Collapsed single-icon circle anchored bottom-left (Instagram-style) */
+      .mobile-pill-nav.collapsed {
+        left: 14px;
+        width: 56px;
+        height: 56px;
+        touch-action: manipulation;
+        cursor: pointer;
+      }
+      .mobile-pill-nav.collapsed:active { transform: scale(.92); }
+
+      /* Auto-hide on keyboard focus or when drawer is open */
+      .app-shell.mobile-open .mobile-pill-nav,
+      .mobile-pill-nav.pill-hidden {
+        opacity: 0;
+        transform: translateY(28px) scale(.92);
+        pointer-events: none;
+      }
+
+      .pill-track {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+      }
+      .pill-bubble {
+        position: absolute;
+        top: 0; left: 0;
+        height: 100%;
+        width: 20%;
+        border-radius: 999px;
+        pointer-events: none;
+        z-index: 0;
+        will-change: transform, width;
+        background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(210,235,252,.78) 100%);
+        border: 1px solid rgba(255,255,255,.96);
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 4px 14px rgba(18,116,181,.18);
+        transition:
+          transform .36s cubic-bezier(.22, 1, .36, 1),
+          width .36s cubic-bezier(.22, 1, .36, 1),
+          opacity .20s ease,
+          border-color .18s ease,
+          box-shadow .18s ease;
+      }
+      html[data-theme="dark"] .pill-bubble {
+        background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(45,126,238,.26) 100%);
+        border-color: rgba(255,255,255,.28);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.38),
+          0 4px 16px rgba(0,0,0,.38);
+      }
+      .mobile-pill-nav.dragging .pill-bubble {
+        transition: none;
+        border-color: rgba(18,116,181,.45);
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 8px 22px rgba(18,116,181,.26);
+      }
+      html[data-theme="dark"] .mobile-pill-nav.dragging .pill-bubble {
+        border-color: rgba(147,197,253,.58);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.50),
+          0 8px 24px rgba(37,99,235,.40);
+      }
+      .mobile-pill-nav.collapsed .pill-bubble { opacity: 0; }
+
+      .mp-btn {
+        position: relative;
+        z-index: 1;
+        flex: 1 1 0;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: #465d78;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          color .18s ease,
+          opacity .22s ease,
+          transform .22s cubic-bezier(.22, 1, .36, 1),
+          flex .32s cubic-bezier(.22, 1, .36, 1);
+      }
+      html[data-theme="dark"] .mp-btn { color: rgba(218,232,248,.66); }
+      .mp-btn.active, .mp-btn.gliding-over { color: #1b365d; }
+      html[data-theme="dark"] .mp-btn.active,
+      html[data-theme="dark"] .mp-btn.gliding-over { color: #ffffff; }
+      .mp-btn.gliding-over .mp-ico-wrap { transform: scale(1.12); }
+
+      .mp-ico-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px; height: 24px;
+        transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+      }
+      .mp-ico-wrap svg { width: 21px; height: 21px; display: block; }
+      .mp-lbl {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 9.5px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: .01em;
+        white-space: nowrap;
+        transition: opacity .15s ease;
+      }
+      .mp-dot {
+        position: absolute;
+        top: -1px; right: -3px;
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: transparent;
+        transition: opacity .15s ease;
+      }
+      .mp-dot.done { background: #22c55e; }
+      .mp-dot.pending { background: #f59e0b; }
+      .mp-dot.locked { background: rgba(148,163,184,.65); }
+
+      /* Collapse non-active buttons cleanly into single active circle */
+      .mobile-pill-nav.collapsed .mp-btn:not(.active) {
+        flex: 0 0 0;
+        opacity: 0;
+        transform: scale(.4);
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .mobile-pill-nav.collapsed .mp-btn.active {
+        flex: 1 1 100%;
+        gap: 0;
+        opacity: 1;
+        transform: scale(1);
+      }
+      .mobile-pill-nav.collapsed .mp-lbl {
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .mobile-pill-nav.collapsed .mp-dot { opacity: 0; }
+      .mobile-pill-nav.collapsed .mp-ico-wrap svg { width: 22px; height: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-pill-nav, .pill-bubble, .mp-btn, .mp-ico-wrap { transition-duration: .01ms !important; }
+      .spin-ico svg { animation: none; }
     }
   </style>
 </head>
@@ -631,7 +926,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.4</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.5</span>
         <button class="theme-btn-hero" data-theme-toggle type="button" aria-pressed="false" title="Switch to AMOLED dark mode">🌙 Dark</button>
       </div>
       <h1>UP Circuit Membership Portal</h1>
@@ -676,7 +971,7 @@
         </div>
       </div>
     </section>
-    <p class="footer">V6.2.4 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
+    <p class="footer">V6.2.5 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
   </main>
 
   <!-- ==================== FORM 1B IN-PORTAL WIZARD ==================== -->
@@ -1046,7 +1341,7 @@
       <div class="sidebar-brand">
         <div>
           <div class="brand-title">UP Circuit Portal</div>
-          <div id="sidebarSem" class="brand-sub">V6.2.4 Prototype</div>
+          <div id="sidebarSem" class="brand-sub">V6.2.5 Prototype</div>
         </div>
         <button id="sidebarCloseBtn" class="sidebar-close" type="button" aria-label="Close menu">×</button>
       </div>
@@ -1098,10 +1393,14 @@
         <div class="topbar-right">
           <span id="topLifecyclePill" class="pill gray">Lifecycle</span>
           <span id="topStandingPill" class="pill amber">Status</span>
-          <button id="topThemeBtn" class="ghost compact" data-theme-toggle type="button" aria-pressed="false" title="Switch to AMOLED dark mode">🌙 Dark</button>
-          <button id="topRefreshBtn" class="ghost compact" type="button">↻ Refresh</button>
+          <button id="topThemeBtn" class="ghost compact" data-theme-toggle type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="tb-lbl">Dark</span></button>
+          <button id="topRefreshBtn" class="ghost compact" type="button" aria-label="Refresh portal data" title="Refresh"><span id="topRefreshIco" class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="tb-lbl">Refresh</span></button>
         </div>
       </header>
+      <div id="mobileStatusStrip" class="mobile-status-strip" aria-label="Account status">
+        <span id="mobLifecyclePill" class="pill gray">Lifecycle</span>
+        <span id="mobStandingPill" class="pill amber">Status</span>
+      </div>
 
       <div class="content-wrap">
 
@@ -1118,12 +1417,12 @@
         <!-- ===== VIEW 1: DASHBOARD ===== -->
         <section id="view-dashboard" class="view">
           <div class="card">
-            <div class="card-head">
-              <div>
+            <div class="dash-greet-head">
+              <div class="dash-greet-top">
                 <h2 id="welcomeName">Hello, Circuiteer!</h2>
-                <p id="statusMessage" class="muted" style="margin:0;"></p>
+                <span id="memberTypePill" class="pill blue hidden"></span>
               </div>
-              <span id="memberTypePill" class="pill blue hidden"></span>
+              <p id="statusMessage" class="muted" style="margin:4px 0 0;"></p>
             </div>
             <div id="possibleAlumni" class="notice warn hidden" style="margin-top:12px;">Your expected graduation semester has passed. You remain Active until confirmed by the Renewals Core Team.</div>
             <div id="publicRemark" class="notice hidden" style="margin-top:12px;"></div>
@@ -1527,6 +1826,46 @@
 
       </div>
     </div>
+
+    <!-- Mobile Liquid Glass Collapsing Pill Nav -->
+    <nav id="mobilePillNav" class="mobile-pill-nav" aria-label="Mobile navigation">
+      <div id="mobilePillTrack" class="pill-track">
+        <div id="mobilePillBubble" class="pill-bubble" aria-hidden="true"></div>
+        <button class="mp-btn active" data-pill="dashboard" type="button" aria-label="Dashboard">
+          <span class="mp-ico-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5h3V21H18a1 1 0 0 0 1-1V9.5"/></svg>
+          </span>
+          <span class="mp-lbl">Home</span>
+        </button>
+        <button class="mp-btn" data-pill="renew" type="button" aria-label="Renewals">
+          <span class="mp-ico-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8.5 13.5h7"/><path d="M8.5 17h4.5"/></svg>
+            <span id="mpDot-renew" class="mp-dot pending"></span>
+          </span>
+          <span class="mp-lbl">Renew</span>
+        </button>
+        <button class="mp-btn" data-pill="queries" type="button" aria-label="Division Queries">
+          <span class="mp-ico-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span id="mpDot-queries" class="mp-dot locked"></span>
+          </span>
+          <span class="mp-lbl">Queries</span>
+        </button>
+        <button class="mp-btn" data-pill="profile" type="button" aria-label="My Profile">
+          <span class="mp-ico-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></svg>
+            <span id="mpDot-profile" class="mp-dot"></span>
+          </span>
+          <span class="mp-lbl">Profile</span>
+        </button>
+        <button class="mp-btn" data-pill="more" type="button" aria-label="More menu (Resubmissions, History, Sign out)">
+          <span class="mp-ico-wrap">
+            <span id="mpMoreIco" style="display:inline-flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg></span>
+          </span>
+          <span class="mp-lbl">More</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <!-- Idle Auto-Logout Warning Modal -->
@@ -1544,7 +1883,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.4 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.5 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -1561,10 +1900,20 @@
       else document.documentElement.removeAttribute('data-theme');
       const metaTheme = document.getElementById('metaThemeColor');
       if (metaTheme) metaTheme.setAttribute('content', isDark ? '#000000' : '#f3fafe');
+      const SVG_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const SVG_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
       document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
-        btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        const ico = btn.querySelector('.tb-ico');
+        const lbl = btn.querySelector('.tb-lbl');
+        if (ico && lbl) {
+          ico.innerHTML = isDark ? SVG_SUN : SVG_MOON;
+          lbl.textContent = isDark ? 'Light' : 'Dark';
+        } else {
+          btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        }
         btn.setAttribute('aria-pressed', String(isDark));
-        btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to AMOLED dark mode');
+        btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       });
       if (persist) {
         try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
@@ -1919,6 +2268,7 @@
       $('topbarTitle').textContent = VIEW_TITLES[view] || 'Portal';
       $('appShell').classList.remove('mobile-open');
       $('sidebarOverlay').classList.remove('show');
+      if (typeof syncMobilePill === 'function') syncMobilePill(view, true);
       if (view === 'queries' && portalData && portalData.canOpenForm2 && portalData.inPortalRenewals !== false && !f2Loaded) {
         loadForm2Questions();
       }
@@ -1949,7 +2299,7 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.4 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.5 Prototype`;
       $('sidebarUser').textContent = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
       $('sidebarSessionMode').textContent = data.rememberDevice
@@ -1961,6 +2311,10 @@
       $('topStandingPill').className = 'pill ' + statusColor(data.phase1Status || data.standing);
       const phase1Label = data.phase1Path === 'new_member' ? 'New Member' : 'Renewal';
       $('topStandingPill').textContent = `${phase1Label} · ${data.phase1Status}`;
+      $('mobLifecyclePill').className = $('topLifecyclePill').className;
+      $('mobLifecyclePill').textContent = $('topLifecyclePill').textContent;
+      $('mobStandingPill').className = $('topStandingPill').className;
+      $('mobStandingPill').textContent = $('topStandingPill').textContent;
 
       const paused = data.inPortalRenewals === false || meta.inPortalRenewals === false;
       $('fallbackKillSwitchBanner').classList.toggle('hidden', !paused);
@@ -1974,6 +2328,10 @@
       $('dot-renew').className = 'nav-dot ' + ((p1Done || data.lifecycle === 'Alumni') ? 'done' : 'pending');
       $('dot-queries').className = 'nav-dot ' + (data.form2Answered ? 'done' : (data.canOpenForm2 ? 'pending' : 'locked'));
       $('dot-profile').className = 'nav-dot ' + ((data.missingProfileFields || []).length ? 'pending' : 'done');
+      $('mpDot-renew').className = 'mp-dot ' + ((p1Done || data.lifecycle === 'Alumni') ? 'done' : 'pending');
+      $('mpDot-queries').className = 'mp-dot ' + (data.form2Answered ? 'done' : (data.canOpenForm2 ? 'pending' : 'locked'));
+      $('mpDot-profile').className = 'mp-dot ' + ((data.missingProfileFields || []).length ? 'pending' : 'done');
+      if (typeof syncMobilePill === 'function') syncMobilePill(activeView, false);
 
       $('welcomeName').textContent = 'Hello, ' + (m.preferredName || m.fullName || 'Circuiteer') + '!';
       const isNew = data.phase1Path === 'new_member';
@@ -3002,6 +3360,9 @@
       }
     });
     $('topRefreshBtn').addEventListener('click', async () => {
+      const ico = $('topRefreshIco');
+      if (ico) ico.classList.add('spin-ico');
+      $('topRefreshBtn').disabled = true;
       try {
         renderPortal(await callServer('getPortalData', currentToken()));
         if (activeView === 'queries' && portalData.canOpenForm2 && portalData.inPortalRenewals !== false) {
@@ -3012,6 +3373,9 @@
       } catch (err) {
         if (/expired|invalid or expired secure token/i.test(String(err.message))) performLogout(err.message, false);
         else showToast(err.message, 'err');
+      } finally {
+        if (ico) ico.classList.remove('spin-ico');
+        $('topRefreshBtn').disabled = false;
       }
     });
     $('logoutBtn').addEventListener('click', () => performLogout('You have been signed out.', true));
@@ -3050,6 +3414,228 @@
         $('otpIntro').textContent = err.message;
       }
     }
+
+    // ==================== MOBILE LIQUID GLASS COLLAPSING PILL ====================
+    const PILL_SLOTS = ['dashboard', 'renew', 'queries', 'profile', 'more'];
+    const MORE_SVG = {
+      dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg>',
+      requirements: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+      history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg>',
+    };
+    const pillNav = $('mobilePillNav');
+    const pillTrack = $('mobilePillTrack');
+    const pillBubble = $('mobilePillBubble');
+    const pillBtns = Array.from(document.querySelectorAll('#mobilePillNav .mp-btn'));
+    let pillLastScrollY = 0;
+    let pillScrollAccum = 0;
+    let pillIgnoreScrollUntil = 0;
+    let pillDragPointerId = null;
+    let pillDragStartX = 0;
+    let pillIsDragging = false;
+    let pillJustDragged = false;
+    let pillDragRaf = null;
+    let pillHoverIdx = -1;
+    let pillBlurTimer = null;
+
+    function getActivePillSlot(view) {
+      return PILL_SLOTS.includes(view) ? view : 'more';
+    }
+    function syncMorePillIcon(view, isCollapsed) {
+      const icoEl = $('mpMoreIco');
+      if (!icoEl) return;
+      if (isCollapsed && view === 'requirements') icoEl.innerHTML = MORE_SVG.requirements;
+      else if (isCollapsed && view === 'history') icoEl.innerHTML = MORE_SVG.history;
+      else icoEl.innerHTML = MORE_SVG.dots;
+    }
+    function getTargetExpandedTrackWidth() {
+      // Exact match to CSS: width: min(320px, calc(100vw - 24px)), padding: 5px left+right, border: 1px left+right
+      return Math.max(200, Math.min(320, window.innerWidth - 24) - 12);
+    }
+    function positionPillBubble(slot, instant) {
+      if (!pillTrack || !pillBubble || window.innerWidth > 900 || $('appShell').classList.contains('hidden')) return;
+      if (pillNav.classList.contains('collapsed')) return;
+      const targetW = getTargetExpandedTrackWidth();
+      const idx = Math.max(0, PILL_SLOTS.indexOf(slot));
+      const slotW = targetW / PILL_SLOTS.length;
+      if (instant) pillBubble.style.transition = 'none';
+      pillBubble.style.width = `${slotW}px`;
+      pillBubble.style.transform = `translate3d(${idx * slotW}px, 0, 0)`;
+      if (instant) {
+        void pillBubble.offsetWidth;
+        pillBubble.style.transition = '';
+      }
+    }
+    function expandMobilePill() {
+      if (!pillNav) return;
+      pillNav.classList.remove('collapsed');
+      pillScrollAccum = 0;
+      pillIgnoreScrollUntil = Date.now() + 260;
+      syncMorePillIcon(activeView, false);
+      requestAnimationFrame(() => positionPillBubble(getActivePillSlot(activeView), true));
+    }
+    pillNav.addEventListener('transitionend', e => {
+      if (e.target === pillNav && e.propertyName === 'width' && !pillNav.classList.contains('collapsed')) {
+        positionPillBubble(getActivePillSlot(activeView), true);
+      }
+    });
+    function collapseMobilePill() {
+      if (!pillNav || pillIsDragging) return;
+      pillNav.classList.add('collapsed');
+      syncMorePillIcon(activeView, true);
+    }
+    function syncMobilePill(view, shouldExpand) {
+      if (!pillNav) return;
+      const wasCollapsed = pillNav.classList.contains('collapsed');
+      const slot = getActivePillSlot(view);
+      pillBtns.forEach(b => b.classList.toggle('active', b.dataset.pill === slot));
+      if (shouldExpand && wasCollapsed) {
+        expandMobilePill();
+        return;
+      }
+      if (shouldExpand) {
+        pillScrollAccum = 0;
+        pillIgnoreScrollUntil = Date.now() + 260;
+      }
+      syncMorePillIcon(view, pillNav.classList.contains('collapsed'));
+      requestAnimationFrame(() => positionPillBubble(slot, false));
+    }
+    function activatePillSlot(slot) {
+      if (slot === 'more') {
+        $('appShell').classList.add('mobile-open');
+        $('sidebarOverlay').classList.add('show');
+        return;
+      }
+      navigate(slot);
+    }
+    function getScrollY() {
+      return Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    }
+    function onPillScroll() {
+      if (window.innerWidth > 900 || $('appShell').classList.contains('hidden') || pillIsDragging) return;
+      if ($('appShell').classList.contains('mobile-open') || pillNav.classList.contains('pill-hidden')) return;
+      const y = getScrollY();
+      const delta = y - pillLastScrollY;
+      pillLastScrollY = y;
+      if (Date.now() < pillIgnoreScrollUntil) return;
+      if (y <= 52) {
+        if (pillNav.classList.contains('collapsed')) expandMobilePill();
+        pillScrollAccum = 0;
+        return;
+      }
+      const nearBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 6;
+      if ((delta > 0 && pillScrollAccum < 0) || (delta < 0 && pillScrollAccum > 0)) pillScrollAccum = 0;
+      pillScrollAccum += delta;
+      if (pillScrollAccum >= 24 && y > 84 && !pillNav.classList.contains('collapsed')) {
+        collapseMobilePill();
+        pillScrollAccum = 0;
+      } else if (pillScrollAccum <= -18 && !nearBottom && pillNav.classList.contains('collapsed')) {
+        expandMobilePill();
+      }
+    }
+    window.addEventListener('scroll', onPillScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 900 && !$('appShell').classList.contains('hidden')) {
+        positionPillBubble(getActivePillSlot(activeView), true);
+      }
+    });
+
+    pillBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (pillJustDragged) { pillJustDragged = false; return; }
+        if (pillNav.classList.contains('collapsed')) {
+          expandMobilePill();
+          return;
+        }
+        activatePillSlot(btn.dataset.pill);
+      });
+    });
+
+    pillNav.addEventListener('click', e => {
+      if (pillNav.classList.contains('collapsed') && e.target === pillNav) {
+        expandMobilePill();
+      }
+    });
+
+    function clearPillHover() {
+      pillBtns.forEach(b => b.classList.remove('gliding-over'));
+      pillHoverIdx = -1;
+    }
+    pillTrack.addEventListener('pointerdown', e => {
+      if (window.innerWidth > 900 || pillNav.classList.contains('collapsed')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pillDragPointerId = e.pointerId;
+      pillDragStartX = e.clientX;
+      pillIsDragging = false;
+    });
+    pillTrack.addEventListener('pointermove', e => {
+      if (pillDragPointerId === null || e.pointerId !== pillDragPointerId) return;
+      const dx = e.clientX - pillDragStartX;
+      if (!pillIsDragging && Math.abs(dx) > 6) {
+        pillIsDragging = true;
+        pillNav.classList.add('dragging');
+        try { pillTrack.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (!pillIsDragging) return;
+      const rect = pillTrack.getBoundingClientRect();
+      const slotW = rect.width / PILL_SLOTS.length;
+      const clampedX = Math.max(0, Math.min(rect.width - slotW, e.clientX - rect.left - slotW / 2));
+      const idx = Math.max(0, Math.min(PILL_SLOTS.length - 1, Math.floor((e.clientX - rect.left) / slotW)));
+      if (idx !== pillHoverIdx) {
+        pillBtns.forEach((b, i) => b.classList.toggle('gliding-over', i === idx));
+        pillHoverIdx = idx;
+      }
+      if (pillDragRaf) cancelAnimationFrame(pillDragRaf);
+      pillDragRaf = requestAnimationFrame(() => {
+        pillBubble.style.width = `${slotW}px`;
+        pillBubble.style.transform = `translate3d(${clampedX}px, 0, 0) scaleX(1.06) scaleY(1.10)`;
+      });
+    });
+    function finishPillDrag(e, cancelled) {
+      if (pillDragPointerId === null || (e && e.pointerId !== pillDragPointerId)) return;
+      const wasDragging = pillIsDragging;
+      const finalIdx = pillHoverIdx;
+      const pid = pillDragPointerId;
+      pillDragPointerId = null;
+      pillIsDragging = false;
+      if (pillDragRaf) { cancelAnimationFrame(pillDragRaf); pillDragRaf = null; }
+      try { if (wasDragging) pillTrack.releasePointerCapture(pid); } catch (err) {}
+      pillNav.classList.remove('dragging');
+      clearPillHover();
+      if (wasDragging && !cancelled && finalIdx >= 0) {
+        pillJustDragged = true;
+        setTimeout(() => { pillJustDragged = false; }, 100);
+        activatePillSlot(PILL_SLOTS[finalIdx]);
+      } else if (wasDragging) {
+        positionPillBubble(getActivePillSlot(activeView), false);
+      }
+    }
+    pillTrack.addEventListener('pointerup', e => finishPillDrag(e, false));
+    pillTrack.addEventListener('pointercancel', e => finishPillDrag(e, true));
+
+    // Hide floating pill while typing so it never floats above mobile keyboard
+    function isTextInputEl(el) {
+      if (!el || !el.tagName) return false;
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'textarea' || tag === 'select') return true;
+      if (tag !== 'input') return false;
+      const t = String(el.type || 'text').toLowerCase();
+      return !['checkbox', 'radio', 'file', 'button', 'submit', 'reset', 'range', 'color'].includes(t);
+    }
+    document.addEventListener('focusin', e => {
+      if (window.innerWidth > 900 || $('appShell').classList.contains('hidden')) return;
+      if (isTextInputEl(e.target)) {
+        clearTimeout(pillBlurTimer);
+        pillNav.classList.add('pill-hidden');
+      }
+    });
+    document.addEventListener('focusout', e => {
+      if (!isTextInputEl(e.target)) return;
+      clearTimeout(pillBlurTimer);
+      pillBlurTimer = setTimeout(() => {
+        if (!isTextInputEl(document.activeElement)) pillNav.classList.remove('pill-hidden');
+      }, 140);
+    });
+
     init();
   </script>
 </body>
