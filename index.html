@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal — V6.2.3 Prototype</title>
+  <title>UP Circuit Membership Portal — V6.2.4 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -133,111 +133,128 @@
       --div-eb:   #DB2777; --div-eb-bg:   #fce7f3; --div-eb-fg:   #9d174d;
     }
 
-    /* ================== TRUE AMOLED DARK MODE (#000000) ================== */
+    /* ================== MIDNIGHT-NAVY + AMOLED BLACK DARK MODE ================== */
     html[data-theme="dark"] {
       color-scheme: dark;
-      --blue: #38a3f1;
-      --blue-soft: rgba(56,163,241,.16);
-      --sky: #071220;
+      --blue: #2964e4;
+      --blue-soft: #112d63;
+      --sky: #0c1829;
       --ink: #edf4fc;
-      --heading-ink: #f0f6fc;
-      --label-ink: #c7d7ea;
-      --accent-ink: #5cb8ff;
-      --nda-ink: #c2d1e5;
-      --muted: #8ea3bd;
-      --line: #1f334b;
-      --line-soft: #162436;
-      --surface: #000000;
+      --heading-ink: #f4f8fd;
+      --label-ink: #c7d8ee;
+      --accent-ink: #6cb6ff;
+      --nda-ink: #c6d5e8;
+      --muted: #8ea6c4;
+      --line: #1d3350;
+      --line-soft: #182b44;
+      --surface: #0a1423;
       --bg: #000000;
-      --bg-image: radial-gradient(rgba(56,189,248,.07) 1px, transparent 1px);
-      --bg-size: 22px 22px;
+      --bg-image: none;
+      --bg-size: auto;
 
-      --card-bg: #000000;
-      --card-shadow: none;
-      --surface-soft: #000000;
-      --surface-subtle: #000000;
-      --surface-info: #000000;
-      --surface-alt: #000000;
-      --surface-muted: #000000;
-      --surface-step: #000000;
-      --surface-notice: #020812;
-      --topbar-bg: rgba(0,0,0,.92);
+      /* AMOLED outer canvas + Midnight-Navy elevated cards */
+      --card-bg: #0a1423;
+      --card-shadow: 0 18px 40px rgba(0,0,0,.65);
+      --surface-soft: #0c1829;
+      --surface-subtle: #0c1829;
+      --surface-info: #0c1829;
+      --surface-alt: #0c1829;
+      --surface-muted: #08101c;
+      --surface-step: #0c1829;
+      --surface-notice: #0d1d33;
+      --topbar-bg: rgba(5,11,19,.94);
 
-      --sidebar-bg: #000000;
-      --sidebar-shadow: none;
-      --sidebar-border: #19283b;
-      --hero-bg: linear-gradient(135deg, #000000 0%, #061c33 58%, #0b4168 100%);
-      --hero-shadow: none;
-      --hero-border: #1d3550;
-      --banner-border: #1f334b;
-      --banner-shadow: none;
+      /* Retained UP Circuit Navy Sidebar & Hero */
+      --sidebar-bg: linear-gradient(180deg, #11223c 0%, #12233f 58%, #0f233c 100%);
+      --sidebar-shadow: 6px 0 28px rgba(0,0,0,.55);
+      --sidebar-border: #1d3556;
+      --hero-bg: linear-gradient(135deg, #11223c 0%, #124075 58%, #1d5fae 100%);
+      --hero-shadow: 0 16px 36px rgba(0,0,0,.55);
+      --hero-border: #204068;
+      --banner-border: #1d3556;
+      --banner-shadow: 0 16px 36px rgba(0,0,0,.55);
       --banner-filter: brightness(.92) contrast(1.03);
       --overlay-bg: rgba(0,0,0,.78);
 
-      --input-bg: #000000;
-      --input-border: #253d59;
-      --input-disabled-bg: #050a12;
-      --focus-ring: rgba(56,163,241,.28);
-      --btn-primary-bg: linear-gradient(135deg, #1274b5, #0f5285);
-      --btn-primary-hover: linear-gradient(135deg, #1a86ce, #15629e);
-      --btn-primary-shadow: 0 6px 18px rgba(18,116,181,.26);
-      --btn-secondary-bg: rgba(56,163,241,.14);
-      --btn-secondary-ink: #8ad0ff;
-      --btn-secondary-border: #1e4b73;
-      --btn-secondary-hover: rgba(56,163,241,.24);
-      --btn-ghost-bg: #000000;
-      --btn-ghost-ink: #5cb8ff;
-      --btn-ghost-border: #1e354f;
-      --btn-ghost-hover: #061626;
-      --nav-active-bg: rgba(56,163,241,.16);
+      /* Controls & Buttons */
+      --input-bg: #07101d;
+      --input-border: #234066;
+      --input-disabled-bg: #060d17;
+      --focus-ring: rgba(41,100,228,.32);
+      --btn-primary-bg: linear-gradient(135deg, #2563eb, #1a3881);
+      --btn-primary-hover: linear-gradient(135deg, #3b82f6, #1e429f);
+      --btn-primary-shadow: 0 6px 18px rgba(37,99,235,.32);
+      --btn-secondary-bg: #112d63;
+      --btn-secondary-ink: #dbeafe;
+      --btn-secondary-border: #2450a1;
+      --btn-secondary-hover: #173b7d;
+      --btn-ghost-bg: #0b192c;
+      --btn-ghost-ink: #c7dcf7;
+      --btn-ghost-border: #223e63;
+      --btn-ghost-hover: #122846;
+      --nav-active-bg: linear-gradient(135deg, #21469c 0%, #1a3881 100%);
       --nav-active-ink: #ffffff;
-      --nav-active-border: #2d95e0;
-      --nav-active-shadow: none;
-      --nav-active-dot-locked: #334a66;
+      --nav-active-border: rgba(96,165,250,.38);
+      --nav-active-shadow: 0 6px 18px rgba(0,0,0,.35);
+      --nav-active-dot-locked: rgba(255,255,255,.38);
 
-      --green-bg: rgba(22,163,74,.16); --green: #4ade80;
-      --amber-bg: rgba(245,158,11,.16); --amber: #fbbf24;
-      --red-bg: rgba(239,68,68,.16); --red: #f87171;
-      --gray-bg: rgba(148,163,184,.14); --gray: #cbd5e1;
+      /* Subtle tinted banners (notice boxes, step states, mini checks) */
+      --green-bg: #0f3337; --green: #6ee7b7;
+      --amber-bg: rgba(180,105,8,.28); --amber: #fde68a;
+      --red-bg: rgba(220,38,38,.22); --red: #fca5a5;
+      --gray-bg: #1a2738; --gray: #d1dce9;
       --pill-border: rgba(255,255,255,.10);
       --req-star: #f87171;
 
-      --step-done-bg: rgba(22,163,74,.12); --step-done-border: #1e5c36;
-      --step-active-bg: rgba(56,163,241,.14); --step-active-border: #286e9e;
-      --step-dot-bg: #101b2a;
-      --req-done-bg: rgba(22,163,74,.09); --req-done-border: #1b4d2e;
-      --choice-hover-border: #38a3f1;
-      --choice-sel-bg: rgba(56,163,241,.14);
-      --choice-warn-bg: rgba(245,158,11,.12); --choice-warn-border: #d97706;
-      --notice-border: #1e4b73;
-      --notice-err-border: #7f1d1d;
-      --notice-ok-border: #14532d;
-      --notice-warn-border: #78350f;
-      --progress-track: #0d1826;
-      --file-border: #23476b; --file-hover-bg: #04101d;
-      --sec-pill-bg: #000000;
-      --sec-pill-active-bg: #1274b5; --sec-pill-active-ink: #ffffff;
-      --q-invalid-bg: rgba(217,48,37,.10); --q-invalid-border: #ef4444;
-      --prefill-bg: rgba(37,99,235,.22); --prefill-ink: #93c5fd;
-      --missing-bg: rgba(234,179,8,.08); --missing-border: #ca8a04;
-      --chk-mini-bg: #0c1420; --chk-mini-ink: #94a3b8;
-      --tab-active-bg: rgba(56,163,241,.18); --tab-active-ink: #ffffff;
-      --tab-active-shadow: none;
-      --modal-bg: #02050a; --modal-backdrop: rgba(0,0,0,.84);
+      /* Component Tokens */
+      --step-done-bg: rgba(14,150,110,.16); --step-done-border: #196b53;
+      --step-active-bg: rgba(37,99,235,.22); --step-active-border: #2d66cc;
+      --step-dot-bg: #14243b;
+      --req-done-bg: rgba(14,150,110,.12); --req-done-border: #185c47;
+      --choice-hover-border: #3b82f6;
+      --choice-sel-bg: rgba(37,99,235,.20);
+      --choice-warn-bg: rgba(180,105,8,.20); --choice-warn-border: #d97706;
+      --notice-border: #254b7a;
+      --notice-err-border: #991b1b;
+      --notice-ok-border: #15803d;
+      --notice-warn-border: #92400e;
+      --progress-track: #102036;
+      --file-border: #274c7d; --file-hover-bg: #0e1f36;
+      --sec-pill-bg: #0c1829;
+      --sec-pill-active-bg: #2563eb; --sec-pill-active-ink: #ffffff;
+      --q-invalid-bg: rgba(217,48,37,.14); --q-invalid-border: #ef4444;
+      --prefill-bg: #112d63; --prefill-ink: #bfdbfe;
+      --missing-bg: rgba(234,179,8,.10); --missing-border: #ca8a04;
+      --chk-mini-bg: #132236; --chk-mini-ink: #94a3b8;
+      --tab-active-bg: #1a3881; --tab-active-ink: #ffffff;
+      --tab-active-shadow: 0 2px 8px rgba(0,0,0,.35);
+      --modal-bg: #0a1423; --modal-backdrop: rgba(0,0,0,.82);
       --modal-shadow: 0 24px 60px rgba(0,0,0,.88);
-      --ref-bg: rgba(56,163,241,.12); --ref-border: #2d95e0;
-      --toast-bg: #06182c; --toast-border: #25507a;
-      --toast-ok-bg: #14532d; --toast-err-bg: #7f1d1d;
+      --ref-bg: #0e203a; --ref-border: #3b82f6;
+      --toast-bg: #112d63; --toast-border: #2c5bb0;
+      --toast-ok-bg: #0c8561; --toast-err-bg: #991b1b;
 
-      /* Official 7-Color Division Palette adapted for AMOLED #000 */
-      --div-acad: #D93025; --div-acad-bg: rgba(217,48,37,.18); --div-acad-fg: #fca5a5;
-      --div-exte: #EA580C; --div-exte-bg: rgba(234,88,12,.18); --div-exte-fg: #fdba74;
-      --div-fin:  #EAB308; --div-fin-bg:  rgba(234,179,8,.18); --div-fin-fg:  #fde047;
-      --div-inte: #16A34A; --div-inte-bg: rgba(22,163,74,.18); --div-inte-fg: #86efac;
-      --div-mem:  #2563EB; --div-mem-bg:  rgba(37,99,235,.20); --div-mem-fg:  #93c5fd;
-      --div-pub:  #7C3AED; --div-pub-bg:  rgba(124,58,237,.22); --div-pub-fg: #c4b5fd;
-      --div-eb:   #DB2777; --div-eb-bg:   rgba(219,39,119,.20); --div-eb-fg:   #f9a8d4;
+      /* Official 7-Color Division Palette — Solid Vibrant Chips */
+      --div-acad: #ffffff; --div-acad-bg: #D93025; --div-acad-fg: #ffffff;
+      --div-exte: #ffffff; --div-exte-bg: #c2410c; --div-exte-fg: #ffffff;
+      --div-fin:  #1d2945; --div-fin-bg:  #EAB308; --div-fin-fg:  #1d2945;
+      --div-inte: #ffffff; --div-inte-bg: #15803d; --div-inte-fg: #ffffff;
+      --div-mem:  #ffffff; --div-mem-bg:  #2563EB; --div-mem-fg:  #ffffff;
+      --div-pub:  #ffffff; --div-pub-bg:  #7C3AED; --div-pub-fg:  #ffffff;
+      --div-eb:   #ffffff; --div-eb-bg:   #d12876; --div-eb-fg:   #ffffff;
     }
+
+    /* Dark-mode solid status pills & refined controls (leaves Light Mode untouched) */
+    html[data-theme="dark"] .pill.green { background: #0c8561; color: #ffffff; border-color: rgba(110,231,183,.25); }
+    html[data-theme="dark"] .pill.amber { background: #6f490d; color: #fde68a; border-color: rgba(251,191,36,.42); }
+    html[data-theme="dark"] .pill.red   { background: #991b1b; color: #ffffff; border-color: rgba(248,113,113,.35); }
+    html[data-theme="dark"] .pill.gray  { background: #1a2738; color: #d1dce9; border-color: #2a3e58; }
+    html[data-theme="dark"] .pill.blue  { background: #112d63; color: #bfdbfe; border-color: #1e4a9a; }
+    html[data-theme="dark"] .badge-chip { border-color: rgba(255,255,255,.14); }
+    html[data-theme="dark"] .badge-chip.div-fin { border-color: rgba(29,41,69,.25); }
+    html[data-theme="dark"] .chk-mini.ok { background: #0f3337; color: #6ee7b7; border: 1px solid rgba(110,231,183,.24); }
+    html[data-theme="dark"] .requirement.done .mark { background: #0c8561; color: #ffffff; }
+    html[data-theme="dark"] .step.done .step-dot { background: #0c8561; color: #ffffff; }
 
     * { box-sizing: border-box; }
     body {
@@ -266,9 +283,9 @@
     }
     .theme-btn-hero:hover { background: rgba(255,255,255,.26); }
     html[data-theme="dark"] .theme-btn-hero {
-      background: rgba(0,0,0,.45); border-color: rgba(138,208,255,.38); color: #e6f4ff;
+      background: rgba(10,20,35,.55); border-color: rgba(147,197,253,.38); color: #e6f4ff;
     }
-    html[data-theme="dark"] .theme-btn-hero:hover { background: rgba(56,163,241,.22); }
+    html[data-theme="dark"] .theme-btn-hero:hover { background: rgba(37,99,235,.32); }
 
     /* ================== LOGIN & FORM 1B SHELL ================== */
     .login-shell { width: min(1060px, calc(100% - 28px)); margin: 22px auto 48px; }
@@ -318,7 +335,7 @@
     .nav-item-left { display: flex; align-items: center; gap: 10px; }
     .nav-icon { font-size: 16px; width: 22px; text-align: center; flex: 0 0 22px; }
     .nav-item:hover { background: rgba(255,255,255,.10); color: #fff; }
-    html[data-theme="dark"] .nav-item:hover { background: rgba(56,163,241,.08); }
+    html[data-theme="dark"] .nav-item:hover { background: rgba(255,255,255,.09); }
     .nav-item.active { background: var(--nav-active-bg); color: var(--nav-active-ink); border-color: var(--nav-active-border); font-weight: 700; box-shadow: var(--nav-active-shadow); }
     .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; background: rgba(255,255,255,.3); }
     .nav-dot.done { background: #22c55e; }
@@ -331,8 +348,8 @@
     .sidebar-meta { color: rgba(226,238,252,.72); font-size: 11px; margin-bottom: 10px; }
     .sidebar-signout { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; }
     .sidebar-signout:hover { background: rgba(255,255,255,.18); }
-    html[data-theme="dark"] .sidebar-signout { background: #000000; border-color: #263f5c; }
-    html[data-theme="dark"] .sidebar-signout:hover { background: #071929; border-color: #38a3f1; }
+    html[data-theme="dark"] .sidebar-signout { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.26); }
+    html[data-theme="dark"] .sidebar-signout:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.42); }
 
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: var(--overlay-bg); z-index: 55; backdrop-filter: blur(2px); }
     .sidebar-overlay.show { display: block; }
@@ -614,7 +631,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.3</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.4</span>
         <button class="theme-btn-hero" data-theme-toggle type="button" aria-pressed="false" title="Switch to AMOLED dark mode">🌙 Dark</button>
       </div>
       <h1>UP Circuit Membership Portal</h1>
@@ -659,7 +676,7 @@
         </div>
       </div>
     </section>
-    <p class="footer">V6.2.3 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
+    <p class="footer">V6.2.4 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
   </main>
 
   <!-- ==================== FORM 1B IN-PORTAL WIZARD ==================== -->
@@ -1029,7 +1046,7 @@
       <div class="sidebar-brand">
         <div>
           <div class="brand-title">UP Circuit Portal</div>
-          <div id="sidebarSem" class="brand-sub">V6.2.3 Prototype</div>
+          <div id="sidebarSem" class="brand-sub">V6.2.4 Prototype</div>
         </div>
         <button id="sidebarCloseBtn" class="sidebar-close" type="button" aria-label="Close menu">×</button>
       </div>
@@ -1527,7 +1544,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.3 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.4 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -1932,7 +1949,7 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.3 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.4 Prototype`;
       $('sidebarUser').textContent = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
       $('sidebarSessionMode').textContent = data.rememberDevice
