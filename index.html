@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UP Circuit Membership Portal — Web Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1b365d;
+      --blue: #1274b5;
+      --blue-soft: #ddf1fc;
+      --sky: #e6eff7;
+      --ink: #1d2945;
+      --muted: #5a6b82;
+      --line: #c6dcef;
+      --line-soft: #dce9f5;
+      --surface: #ffffff;
+      --bg: #f3fafe;
+      --sidebar-w: 258px;
+
+      --green-bg: #dcfce7; --green: #166534;
+      --amber-bg: #fef3c7; --amber: #92400e;
+      --red-bg: #fee2e2;   --red: #991b1b;
+      --gray-bg: #eef2f6;  --gray: #475467;
+
+      /* Official 7-Color Division Palette */
+      --div-acad-bg: #fde8e8; --div-acad-fg: #991b1b;
+      --div-exte-bg: #ffedd5; --div-exte-fg: #9a3412;
+      --div-fin-bg:  #fef9c3; --div-fin-fg:  #854d0e;
+      --div-inte-bg: #dcfce7; --div-inte-fg: #166534;
+      --div-mem-bg:  #dbeafe; --div-mem-fg:  #1e40af;
+      --div-pub-bg:  #ede9fe; --div-pub-fg:  #5b21b6;
+      --div-eb-bg:   #fce7f3; --div-eb-fg:   #9d174d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(18,116,181,.08) 1px, transparent 1px),
+        radial-gradient(circle at top left, rgba(117,195,235,.34), transparent 38%),
+        linear-gradient(180deg, #cde7f9 0, #ecf7fd 360px, var(--bg) 100%);
+      background-size: 22px 22px, 100% 100%, 100% 100%;
+      font-family: 'Roboto', Arial, Helvetica, sans-serif;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .eyebrow, button, .button-link, .pill, .badge-chip, .nav-item, .sec-pill, .tab-btn, .step-label, .info .key, label {
+      font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+    }
+    input, select, textarea { font-family: 'Roboto', Arial, Helvetica, sans-serif; font-size: 14.5px; }
+    .hidden { display: none !important; }
+
+    /* ================== LOGIN VIEW ================== */
+    .login-shell { width: min(1060px, calc(100% - 28px)); margin: 22px auto 48px; }
+    .banner { display: block; width: 100%; height: auto; border-radius: 20px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,.7); box-shadow: 0 18px 42px rgba(27,54,93,.16); }
+    .hero {
+      position: relative; overflow: hidden; border-radius: 22px; padding: 26px 28px; color: #fff;
+      background: linear-gradient(135deg, #1b365d 0%, #1274b5 62%, #3b93ca 100%);
+      box-shadow: 0 18px 40px rgba(27,54,93,.20);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle at 90% 20%, rgba(255,255,255,.15) 0, rgba(255,255,255,.15) 2px, transparent 2px),
+                        linear-gradient(120deg, transparent 60%, rgba(255,255,255,.06) 60.2%, transparent 61%);
+      background-size: 20px 20px, 100% 100%;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); font-size: 12px; font-weight: 700; }
+    .eyebrow.proto { background: rgba(254,243,199,.22); border-color: rgba(254,243,199,.5); }
+    .hero h1 { margin: 14px 0 8px; font-size: clamp(24px, 4.2vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; }
+    .hero p { margin: 0; max-width: 720px; color: rgba(255,255,255,.92); line-height: 1.55; }
+    .login-grid { display: grid; grid-template-columns: .94fr 1.06fr; gap: 18px; margin-top: 18px; align-items: start; }
+
+    /* ================== APP SHELL (SIDEBAR + HAMBURGER) ================== */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
+      background: linear-gradient(180deg, #162e50 0%, #1b365d 55%, #194570 100%);
+      color: #e8f1fa; display: flex; flex-direction: column;
+      position: fixed; inset: 0 auto 0 0; z-index: 60;
+      box-shadow: 6px 0 28px rgba(15,32,58,.18);
+      transition: transform .24s ease;
+    }
+    .sidebar-brand { padding: 20px 18px 16px; border-bottom: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; color: #fff; letter-spacing: -.02em; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: rgba(226,238,252,.78); margin-top: 3px; font-weight: 600; }
+    .sidebar-close { display: none; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 9px; width: 34px; height: 34px; font-size: 18px; cursor: pointer; }
+
+    .nav-list { padding: 14px 12px; display: grid; gap: 5px; flex: 1; overflow-y: auto; }
+    .nav-section-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: rgba(226,238,252,.55); font-weight: 700; padding: 10px 10px 4px; font-family: 'Montserrat', sans-serif; }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 12px; border-radius: 12px; border: 0; cursor: pointer; text-align: left;
+      background: transparent; color: rgba(235,244,255,.88); font-size: 13px; font-weight: 600;
+      transition: background .15s ease, color .15s ease, transform .12s ease;
+    }
+    .nav-item-left { display: flex; align-items: center; gap: 10px; }
+    .nav-icon { font-size: 16px; width: 22px; text-align: center; flex: 0 0 22px; }
+    .nav-item:hover { background: rgba(255,255,255,.10); color: #fff; }
+    .nav-item.active { background: #ffffff; color: var(--navy); font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.16); }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; background: rgba(255,255,255,.3); }
+    .nav-dot.done { background: #22c55e; }
+    .nav-dot.pending { background: #f59e0b; }
+    .nav-dot.locked { background: rgba(255,255,255,.22); }
+    .nav-item.active .nav-dot.locked { background: #cbd5e1; }
+
+    .sidebar-foot { padding: 14px 16px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; }
+    .sidebar-user { font-weight: 700; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-meta { color: rgba(226,238,252,.72); font-size: 11px; margin-bottom: 10px; }
+    .sidebar-signout { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .sidebar-signout:hover { background: rgba(255,255,255,.18); }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15,28,50,.48); z-index: 55; backdrop-filter: blur(2px); }
+    .sidebar-overlay.show { display: block; }
+
+    .main-area { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 24px; background: rgba(255,255,255,.90); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger {
+      width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: #fff;
+      color: var(--navy); font-size: 20px; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+    }
+    .hamburger:hover { background: var(--sky); }
+    .topbar-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--navy); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .content-wrap { width: min(980px, calc(100% - 36px)); margin: 22px auto 48px; }
+    .app-shell.collapsed .sidebar { transform: translateX(-100%); }
+    .app-shell.collapsed .main-area { margin-left: 0; }
+
+    /* ================== CARDS, FORMS, BUTTONS ================== */
+    .card {
+      padding: 23px; border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(255,255,255,.96); box-shadow: 0 10px 26px rgba(27,54,93,.07);
+    }
+    .card + .card { margin-top: 16px; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    h2 { margin: 0 0 10px; font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+    .card-head h2 { margin-bottom: 0; }
+    h3 { margin: 16px 0 8px; font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .dash-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    label.field-lbl { display: block; margin: 0 0 6px; color: #2f4162; font-size: 12.5px; font-weight: 700; }
+    .req-star { color: #d93025; margin-left: 3px; }
+    .opt-tag { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 11px; color: var(--muted); background: var(--gray-bg); padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+    .prefill-tag { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 11px; color: #1e40af; background: #dbeafe; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+
+    input[type="text"], input[type="email"], input[type="url"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%; margin: 0 0 13px; padding: 11px 13px;
+      border: 1.5px solid #bdd9eb; border-radius: 11px; color: var(--ink); background: #fff; outline: 0;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    textarea { min-height: 86px; resize: vertical; line-height: 1.45; }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(18,116,181,.15); }
+
+    button, .button-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 0; border-radius: 11px; padding: 11px 16px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer; transition: all .15s ease;
+    }
+    .primary { color: #fff; background: linear-gradient(135deg, #1274b5, #1b5c99); box-shadow: 0 7px 16px rgba(18,116,181,.22); }
+    .primary:hover { background: linear-gradient(135deg, #0e669f, #174e82); transform: translateY(-1px); }
+    .secondary { color: var(--navy); background: var(--blue-soft); border: 1px solid #b3d9f0; }
+    .secondary:hover { background: #c8e8fa; }
+    .ghost { color: var(--blue); background: #edf7fc; border: 1px solid #cfe6f5; }
+    .ghost:hover { background: #ddf1fc; }
+    .compact { padding: 8px 12px; font-size: 12.5px; }
+    .full { width: 100%; }
+    button:disabled { opacity: .55; cursor: wait; transform: none !important; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .tiny { color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+    .notice { padding: 12px 14px; border-radius: 12px; color: var(--ink); background: #f4fbff; border: 1px dashed #a4cfe9; line-height: 1.5; font-size: 13.5px; margin-bottom: 12px; }
+    .notice.error { color: var(--red); background: var(--red-bg); border: 1px solid #f5b7b7; }
+    .notice.success { color: var(--green); background: var(--green-bg); border: 1px solid #9ae6b4; }
+    .notice.warn { color: var(--amber); background: var(--amber-bg); border: 1px solid #f6d38b; }
+
+    /* Pills & Chips */
+    .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .pill, .badge-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill.green { color: var(--green); background: var(--green-bg); }
+    .pill.amber { color: var(--amber); background: var(--amber-bg); }
+    .pill.red { color: var(--red); background: var(--red-bg); }
+    .pill.gray { color: var(--gray); background: var(--gray-bg); }
+    .pill.blue { color: var(--navy); background: var(--blue-soft); }
+    .div-acad { color: var(--div-acad-fg); background: var(--div-acad-bg); }
+    .div-exte { color: var(--div-exte-fg); background: var(--div-exte-bg); }
+    .div-fin  { color: var(--div-fin-fg);  background: var(--div-fin-bg); }
+    .div-inte { color: var(--div-inte-fg); background: var(--div-inte-bg); }
+    .div-mem  { color: var(--div-mem-fg);  background: var(--div-mem-bg); }
+    .div-pub  { color: var(--div-pub-fg);  background: var(--div-pub-bg); }
+    .div-eb   { color: var(--div-eb-fg);   background: var(--div-eb-bg); }
+    .div-default { color: var(--gray); background: var(--gray-bg); }
+
+    /* Progress & Stepper */
+    .stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .step { display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 12px; background: #f4f8fc; border: 1px solid var(--line-soft); font-size: 12px; color: var(--muted); }
+    .step.done { background: #effaf3; border-color: #bfe6cd; color: var(--green); }
+    .step.active { background: #eaf5fc; border-color: #7cc0e8; color: var(--navy); }
+    .step-dot { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #e1e8f0; font-weight: 800; font-size: 11px; color: var(--muted); }
+    .step.done .step-dot { background: #dcfce7; color: #166534; }
+    .step.active .step-dot { background: var(--blue); color: #fff; }
+    .step-label { font-weight: 700; line-height: 1.25; }
+
+    .progress-wrap { margin: 10px 0 12px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .progress-track { height: 9px; border-radius: 999px; background: #e3eef6; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1274b5, #16a34a); transition: width .35s ease; }
+
+    .requirements { display: grid; gap: 7px; }
+    .requirement { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 11px; background: #fafdff; font-size: 13.5px; }
+    .requirement.done { background: #f5fcf7; border-color: #cdebd7; }
+    .mark { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: 12px; font-weight: 800; }
+    .done .mark { color: var(--green); background: var(--green-bg); }
+    .missing .mark { color: var(--amber); background: var(--amber-bg); }
+
+    /* Intent Choice Cards */
+    .choice-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .choice-card {
+      display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 13px;
+      border: 2px solid var(--line-soft); background: #fafdff; cursor: pointer; transition: all .15s ease;
+    }
+    .choice-card:hover { border-color: #82bee3; }
+    .choice-card.selected { border-color: var(--blue); background: #edf7fd; }
+    .choice-card.selected-warn { border-color: #d97706; background: #fffbeb; }
+    .choice-card input { margin-top: 3px; width: auto; }
+
+    /* Scrollable NDA Box */
+    .nda-box {
+      max-height: 170px; overflow-y: auto; padding: 13px 15px; margin-bottom: 10px;
+      border: 1.5px solid var(--line); border-radius: 12px; background: #f9fcff;
+      font-size: 13px; line-height: 1.55; color: #334155;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 14px; font-size: 13.5px; cursor: pointer; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 18px; accent-color: var(--blue); }
+
+    /* File Uploader Box */
+    .file-drop {
+      border: 1.5px dashed #8cbdde; border-radius: 12px; padding: 13px 14px; background: #f7fbff;
+      margin-bottom: 13px; transition: border-color .15s ease, background .15s ease;
+    }
+    .file-drop:hover { border-color: var(--blue); background: #eef7fd; }
+    .file-drop input[type="file"] { width: 100%; font-size: 13px; margin: 6px 0 0; }
+    .file-status { font-size: 12px; margin-top: 6px; color: var(--green); font-weight: 500; }
+    .file-preview { max-height: 120px; border-radius: 9px; margin-top: 8px; border: 1px solid var(--line); display: block; }
+
+    /* Form 2 Section Pills & Question Cards */
+    .sec-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 16px; }
+    .sec-pill {
+      padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+      color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .sec-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sec-pill .cnt { opacity: .75; margin-left: 4px; font-weight: 600; }
+
+    .q-card {
+      padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 14px; background: #fcfdff;
+      margin-bottom: 12px; transition: border-color .15s ease;
+    }
+    .q-card.invalid { border: 2px solid #d93025; background: #fff7f7; }
+    .q-code { font-size: 11px; font-weight: 700; color: var(--blue); font-family: 'Montserrat', sans-serif; margin-bottom: 5px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .scale-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .scale-btn {
+      width: 44px; height: 42px; border-radius: 10px; border: 1.5px solid #bdd9eb; background: #fff;
+      color: var(--navy); font-weight: 800; font-size: 15px; cursor: pointer; padding: 0;
+    }
+    .scale-btn.sel { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .opt-grid { display: grid; gap: 7px; margin-top: 6px; }
+    .opt-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border: 1px solid var(--line-soft); border-radius: 10px; background: #fff; cursor: pointer; font-size: 13.5px; }
+    .opt-item:hover { border-color: #82bee3; }
+    .opt-item input { width: 17px; height: 17px; margin-top: 1px; accent-color: var(--blue); flex: 0 0 17px; }
+
+    /* Profile & History */
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .info { padding: 11px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: #f7fbff; overflow-wrap: anywhere; }
+    .info.span-2 { grid-column: span 2; }
+    .info.missing-val { border-style: dashed; border-color: #eab308; background: #fffdf4; }
+    .info .key { margin-bottom: 4px; color: var(--muted); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .info .value { font-weight: 500; font-size: 14px; }
+    .info .value a { color: var(--blue); text-decoration: none; }
+
+    .history-list { display: grid; gap: 8px; }
+    .history-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 12px; background: #f9fcff; }
+    .history-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .history-sem { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13.5px; color: var(--navy); min-width: 44px; }
+    .history-checks { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; }
+    .chk-mini { padding: 3px 8px; border-radius: 999px; background: #eef2f6; color: #5b6b7d; }
+    .chk-mini.ok { background: var(--green-bg); color: var(--green); }
+
+    .tab-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: var(--sky); margin-bottom: 14px; }
+    .tab-btn { padding: 9px 10px; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; border: 0; cursor: pointer; }
+    .tab-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(27,54,93,.10); }
+
+    details.locked-note { margin-top: 14px; padding: 10px 12px; border-radius: 11px; background: #f4f7fb; border: 1px solid var(--line-soft); font-size: 12.5px; color: var(--muted); }
+    details.locked-note summary { cursor: pointer; font-weight: 700; color: var(--navy); font-family: 'Montserrat', sans-serif; }
+
+    /* Toast */
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 99; max-width: 350px;
+      padding: 13px 16px; border-radius: 13px; color: #fff; background: var(--navy);
+      box-shadow: 0 14px 30px rgba(27,54,93,.28); font-size: 13.5px; line-height: 1.4;
+      opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .22s ease, transform .22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.ok { background: #166534; }
+    .toast.err { background: #991b1b; }
+    .footer { margin-top: 22px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.5; }
+
+    @media (max-width: 900px) {
+      .login-grid, .dash-grid, .form-2col, .choice-cards { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-grid { grid-template-columns: 1fr; }
+      .info.span-2 { grid-column: span 1; }
+      .sidebar { transform: translateX(-100%); }
+      .app-shell.mobile-open .sidebar { transform: translateX(0); }
+      .sidebar-close { display: inline-flex; align-items: center; justify-content: center; }
+      .main-area { margin-left: 0 !important; }
+      .content-wrap { width: calc(100% - 24px); }
+      .topbar { padding: 11px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <main id="loginView" class="login-shell">
+    <img class="banner" src="https://lh3.googleusercontent.com/d/1M1iUt11qvh6iFeVgJusRhEbGrFpkHBDk=w1600" alt="UP Circuit header" decoding="async">
+    <section class="hero">
+      <div class="eyebrow-row">
+        <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
+        <span id="deadlineBadge" class="eyebrow hidden"></span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.1</span>
+      </div>
+      <h1>UP Circuit Membership Portal</h1>
+      <p>Welcome, Circuiteer! Renew, answer division queries, upload requirements, and manage your profile right inside this website — no switching between Google Forms tabs. Circuit Hayt!</p>
+    </section>
+
+    <section class="login-grid">
+      <div class="card">
+        <h2>Verify your identity</h2>
+        <form id="identityForm">
+          <label class="field-lbl" for="studentNo">Student Number</label>
+          <input id="studentNo" type="text" autocomplete="username" placeholder="e.g., 2021-00001 or 202100001" required>
+          <label class="field-lbl" for="email">Official UP / EEE Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="name@up.edu.ph" required>
+          <button id="sendCodeBtn" class="primary full" type="submit">Send verification code</button>
+        </form>
+        <p class="muted" style="margin:12px 0 0;">For privacy, the portal displays the same initial message whether or not the account matches our masterlist.</p>
+      </div>
+
+      <div class="card">
+        <div id="otpIntro" class="notice" aria-live="polite">Enter your Student Number and official UP/EEE email first. We'll send a 6-digit code to your saved email.</div>
+        <form id="otpForm" class="hidden">
+          <h2>Enter the 6-digit code</h2>
+          <label class="field-lbl" for="otpCode">Verification code</label>
+          <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+          <button id="verifyCodeBtn" class="primary full" type="submit">Open my portal</button>
+        </form>
+        <div class="actions">
+          <a id="newMemberLink" class="button-link secondary hidden" target="_blank" rel="noopener">I'm a new member (Form 1B) ↗</a>
+          <a id="paymentLink" class="button-link ghost hidden" target="_blank" rel="noopener">Payment instructions ↗</a>
+        </div>
+        <p class="tiny" style="margin:12px 0 0;">Newly promoted members still apply via <strong>Google Form 1B</strong> first. Returning members sign in above to renew right inside this portal.</p>
+      </div>
+    </section>
+    <p class="footer">Prototype mode: runs against your separate test spreadsheet &amp; Drive uploads folder.</p>
+  </main>
+
+  <!-- ==================== AUTHENTICATED APP SHELL ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside class="sidebar" aria-label="Portal navigation">
+      <div class="sidebar-brand">
+        <div>
+          <div class="brand-title">UP Circuit Portal</div>
+          <div id="sidebarSem" class="brand-sub">V6.1 Prototype</div>
+        </div>
+        <button id="sidebarCloseBtn" class="sidebar-close" type="button" aria-label="Close menu">×</button>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-section-lbl">Semester Tasks</div>
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-item-left"><span class="nav-icon">🏠</span><span>Dashboard</span></span>
+          <span id="dot-dashboard" class="nav-dot done"></span>
+        </button>
+        <button class="nav-item" data-view="renew" type="button">
+          <span class="nav-item-left"><span class="nav-icon">📝</span><span>Renewals (1A)</span></span>
+          <span id="dot-renew" class="nav-dot pending"></span>
+        </button>
+        <button class="nav-item" data-view="queries" type="button">
+          <span class="nav-item-left"><span class="nav-icon">💬</span><span>Division Queries (2)</span></span>
+          <span id="dot-queries" class="nav-dot locked"></span>
+        </button>
+        <button class="nav-item" data-view="requirements" type="button">
+          <span class="nav-item-left"><span class="nav-icon">📎</span><span>Requirements (3)</span></span>
+          <span id="dot-requirements" class="nav-dot"></span>
+        </button>
+
+        <div class="nav-section-lbl">Account</div>
+        <button class="nav-item" data-view="profile" type="button">
+          <span class="nav-item-left"><span class="nav-icon">👤</span><span>My Profile</span></span>
+          <span id="dot-profile" class="nav-dot"></span>
+        </button>
+        <button class="nav-item" data-view="history" type="button">
+          <span class="nav-item-left"><span class="nav-icon">🗂️</span><span>History</span></span>
+          <span class="nav-dot"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div id="sidebarUser" class="sidebar-user">Member</div>
+        <div id="sidebarMeta" class="sidebar-meta">Student No.</div>
+        <button id="logoutBtn" class="sidebar-signout" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="hamburgerBtn" class="hamburger" type="button" aria-label="Toggle menu">☰</button>
+          <span id="topbarTitle" class="topbar-title">Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <span id="topLifecyclePill" class="pill gray">Lifecycle</span>
+          <span id="topStandingPill" class="pill amber">Status</span>
+          <button id="topRefreshBtn" class="ghost compact" type="button">↻ Refresh</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+
+        <!-- ===== VIEW 1: DASHBOARD ===== -->
+        <section id="view-dashboard" class="view">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="welcomeName">Hello, Circuiteer!</h2>
+                <p id="statusMessage" class="muted" style="margin:0;"></p>
+              </div>
+              <span id="memberTypePill" class="pill blue hidden"></span>
+            </div>
+            <div id="possibleAlumni" class="notice warn hidden" style="margin-top:12px;">Your expected graduation semester has passed. You remain Active until confirmed by the Renewals Team.</div>
+            <div id="publicRemark" class="notice hidden" style="margin-top:12px;"></div>
+            <div class="stepper">
+              <div id="step1" class="step done"><span class="step-dot">✓</span><span class="step-label">1. Identity<br>Verified</span></div>
+              <div id="step2" class="step"><span class="step-dot">2</span><span class="step-label">2. Phase 1<br>Form 1A / 1B</span></div>
+              <div id="step3" class="step"><span class="step-dot">3</span><span class="step-label">3. Phase 2<br>Queries (2)</span></div>
+              <div id="step4" class="step"><span class="step-dot">4</span><span class="step-label">4. Renewed<br>All Set!</span></div>
+            </div>
+          </div>
+
+          <div class="dash-grid" style="margin-top:16px;">
+            <div class="card" style="margin-top:0;">
+              <h2 id="phase1Title">Phase 1 checklist</h2>
+              <div class="progress-wrap">
+                <div class="progress-meta"><span id="reqProgressLabel">Checklist</span><span id="reqProgressPct">0%</span></div>
+                <div class="progress-track"><div id="reqProgressBar" class="progress-fill" style="width:0%"></div></div>
+              </div>
+              <div id="requirements" class="requirements"></div>
+              <div class="actions">
+                <button id="dashGoRenew" class="primary" type="button">Go to Renewals (1A) →</button>
+                <button id="dashGoQueries" class="secondary hidden" type="button">Answer Division Queries (2) →</button>
+                <button id="dashGoReq3" class="ghost" type="button">Upload Follow-up (3)</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:0;">
+              <h2>Quick Snapshot</h2>
+              <div id="dashQuickGrid" class="info-grid"></div>
+              <div id="dashMissingNotice" class="notice warn hidden" style="margin-top:12px;margin-bottom:0;"></div>
+              <div class="actions">
+                <button class="ghost compact" data-goto="profile" type="button">Update My Profile</button>
+                <button class="ghost compact" data-goto="history" type="button">View History</button>
+                <a id="dashPaymentLink" class="button-link secondary compact hidden" target="_blank" rel="noopener">Payment Info ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== VIEW 2: RENEWALS (FORM 1A IN-PORTAL) ===== -->
+        <section id="view-renew" class="view hidden">
+          <div id="renewBlockedCard" class="card hidden">
+            <h2 id="renewBlockedTitle">Renewals (Form 1A)</h2>
+            <p id="renewBlockedMsg" class="muted" style="margin:0;"></p>
+            <div class="actions">
+              <button class="secondary" data-goto="requirements" type="button">Go to Requirements (3)</button>
+              <button class="primary" data-goto="queries" type="button">Go to Division Queries (2)</button>
+            </div>
+          </div>
+
+          <form id="renewalForm" class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="renewFormHeading">Semester Reaffirmation (Form 1A)</h2>
+                <p class="muted" style="margin:0;">Prefilled from your verified account — no Google Form needed.</p>
+              </div>
+              <span id="renewIdBadge" class="pill gray">ID status</span>
+            </div>
+
+            <div id="renewIdentityStrip" class="info-grid" style="margin-bottom:14px;"></div>
+
+            <label class="check-row">
+              <input id="rConstitution" type="checkbox" required>
+              <span>I have read and reaffirm my duties and responsibilities under <strong>Article III, Section 7</strong> of the 2015 UP Circuit Constitution. <span class="req-star">*</span></span>
+            </label>
+
+            <label class="field-lbl">Renewal Intent <span class="req-star">*</span></label>
+            <div class="choice-cards">
+              <label class="choice-card selected" id="cardIntentYes">
+                <input type="radio" name="rIntent" value="Yes" checked>
+                <div><strong>Yes, I am renewing</strong><div class="tiny">Proceed to category, NDA, Form 5 &amp; payment</div></div>
+              </label>
+              <label class="choice-card" id="cardIntentNo">
+                <input type="radio" name="rIntent" value="No">
+                <div><strong>No, not renewing this sem</strong><div class="tiny">Skips NDA, Form 5, ID &amp; payment</div></div>
+              </label>
+            </div>
+
+            <!-- NON-RENEWING BRANCH -->
+            <div id="branchNo" class="hidden">
+              <div class="form-2col">
+                <div>
+                  <label class="field-lbl" for="rReason">Reason for Not Renewing <span class="req-star">*</span></label>
+                  <select id="rReason">
+                    <option value="">Select reason</option>
+                    <option>Academic Workload</option>
+                    <option>Personal circumstances</option>
+                    <option>Financial reasons</option>
+                    <option>Currently cross-enrolled</option>
+                    <option>LOA / Not enrolled</option>
+                    <option>Graduating / Completing requirements</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl" for="rReturn">Do you intend to return next semester? <span class="req-star">*</span></label>
+                  <select id="rReturn">
+                    <option value="">Select option</option>
+                    <option>Yes</option>
+                    <option>Unsure</option>
+                    <option>No</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- RENEWING BRANCH -->
+            <div id="branchYes">
+              <div class="form-2col">
+                <div>
+                  <label class="field-lbl" for="rCategory">Membership Category <span class="req-star">*</span></label>
+                  <select id="rCategory">
+                    <option value="Regular">Regular</option>
+                    <option value="Graduating">Graduating</option>
+                    <option value="ConApp">ConApp</option>
+                    <option value="ProbiApp">ProbiApp (Fee Waived)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl" for="rAcadStatus">Academic Status <span class="req-star">*</span></label>
+                  <select id="rAcadStatus">
+                    <option value="Regularly Enrolled">Regularly Enrolled</option>
+                    <option value="Graduating">Graduating</option>
+                    <option value="On Leave of Absence">On Leave of Absence</option>
+                    <option value="Not Enrolled">Not Enrolled</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl" for="rDiv1">1st Division <span class="req-star">*</span></label>
+                  <select id="rDiv1">
+                    <option value="Academic Affairs">Academic Affairs</option>
+                    <option value="External Affairs">External Affairs</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Internal Affairs">Internal Affairs</option>
+                    <option value="Membership">Membership</option>
+                    <option value="Publicity">Publicity</option>
+                    <option value="Executive Board">Executive Board</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl" for="rDiv2">2nd Division <span class="opt-tag">Optional</span></label>
+                  <select id="rDiv2">
+                    <option value="N/A">N/A</option>
+                    <option value="Academic Affairs">Academic Affairs</option>
+                    <option value="External Affairs">External Affairs</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Internal Affairs">Internal Affairs</option>
+                    <option value="Membership">Membership</option>
+                    <option value="Publicity">Publicity</option>
+                    <option value="President">President</option>
+                    <option value="Executive Vice President">Executive Vice President</option>
+                  </select>
+                </div>
+              </div>
+
+              <h3>Non-Disclosure Agreement (NDA)</h3>
+              <div class="nda-box">
+                <strong>UP Circuit Member Non-Disclosure Agreement (<span id="ndaVerText">V6</span>)</strong><br><br>
+                As a renewing member of the University of the Philippines Circuit, I agree to keep confidential all internal organization records, member personal data, executive deliberations, financial ledgers, event plans, and applicant evaluation records shared with me in connection with my membership. I will not disclose, copy, distribute, or repurpose confidential organization materials outside authorized UP Circuit channels without written consent from the Executive Board. This obligation continues after my term or membership ends.
+              </div>
+              <label class="check-row">
+                <input id="rNda" type="checkbox">
+                <span>I agree to the UP Circuit Non-Disclosure Agreement above. <span class="req-star">*</span></span>
+              </label>
+
+              <h3>Academic Proof (Form 5 / Form 5A)</h3>
+              <div class="form-2col">
+                <div>
+                  <label class="field-lbl" for="rForm5Type">Which file are you uploading? <span class="req-star">*</span></label>
+                  <select id="rForm5Type">
+                    <option value="Form 5 (Enrolled for this semester)">Form 5 (Enrolled for this semester)</option>
+                    <option value="Form 5A (Not yet enrolled for this semester)">Form 5A (Not yet enrolled for this semester)</option>
+                  </select>
+                </div>
+                <div class="file-drop">
+                  <label class="field-lbl" for="rForm5File" style="margin-bottom:2px;">Upload Form 5 / 5A <span class="req-star">*</span></label>
+                  <span class="tiny">PDF, JPG, PNG, or WEBP · max 5 MB</span>
+                  <input id="rForm5File" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                  <div id="rForm5Status" class="file-status"></div>
+                </div>
+              </div>
+
+              <h3>Student / Valid ID</h3>
+              <div id="rIdOnFileBox" class="notice success hidden"></div>
+              <div class="file-drop">
+                <label class="field-lbl" for="rIdFile" style="margin-bottom:2px;"><span id="rIdLabel">Upload UP ID or Valid ID</span></label>
+                <span class="tiny">Images are auto-compressed before upload (max 5 MB)</span>
+                <input id="rIdFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                <div id="rIdStatus" class="file-status"></div>
+              </div>
+
+              <h3>Payment Details</h3>
+              <div id="rProbiWaiverBox" class="notice success hidden"><strong>ProbiApp Fee Waiver Applied!</strong> No payment proof or amount is required for Probationary Applicants.</div>
+              <div id="rPaymentFields">
+                <div class="form-2col">
+                  <div>
+                    <label class="field-lbl" for="rAmount">Amount Paid (PHP) <span class="req-star">*</span></label>
+                    <input id="rAmount" type="number" step="0.01" min="0" placeholder="e.g., 190">
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="rPayMode">Mode of Payment <span class="req-star">*</span></label>
+                    <select id="rPayMode">
+                      <option value="">Select mode</option>
+                      <option value="GCash">GCash</option>
+                      <option value="Maya">Maya</option>
+                      <option value="Cash">Cash</option>
+                    </select>
+                  </div>
+                </div>
+                <label class="field-lbl" for="rPayRef">Reference No. <span class="opt-tag">Required if no receipt uploaded</span></label>
+                <input id="rPayRef" type="text" placeholder="GCash / Maya reference number">
+                <div class="file-drop">
+                  <label class="field-lbl" for="rReceiptFile" style="margin-bottom:2px;">Upload Payment Receipt <span class="req-star">*</span></label>
+                  <span class="tiny">Screenshot or PDF · auto-compressed, max 5 MB</span>
+                  <input id="rReceiptFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                  <div id="rReceiptStatus" class="file-status"></div>
+                </div>
+              </div>
+            </div>
+
+            <label class="field-lbl" for="rComments">Questions, comments, or suggestions <span class="opt-tag">Optional</span></label>
+            <textarea id="rComments" placeholder="Anything you'd like the Renewals Team to note?"></textarea>
+
+            <label class="check-row">
+              <input id="rCert" type="checkbox" required>
+              <span>I certify that all information and attachments submitted above are true and accurate. <span class="req-star">*</span></span>
+            </label>
+
+            <div class="actions">
+              <button id="submitRenewBtn" class="primary" type="submit">Submit Renewal (1A)</button>
+              <a id="renewPaymentLink" class="button-link ghost hidden" target="_blank" rel="noopener">View Payment Instructions ↗</a>
+            </div>
+            <div id="renewSubmitMsg" class="muted" style="margin-top:8px;"></div>
+          </form>
+        </section>
+
+        <!-- ===== VIEW 3: DIVISION QUERIES (SHEET-DRIVEN FORM 2!) ===== -->
+        <section id="view-queries" class="view hidden">
+          <div id="f2LockedCard" class="card hidden">
+            <h2>Division Queries (Form 2)</h2>
+            <div class="notice warn"><strong>Locked until Phase 1 is cleared.</strong> Finish your Form 1A renewal (and wait for verification) or get your Form 1B approved first to unlock this page.</div>
+            <button class="primary" data-goto="renew" type="button">Go to Renewals (1A)</button>
+          </div>
+
+          <div id="f2ActiveWrap" class="hidden">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 id="f2Heading">Division-Related Queries</h2>
+                  <p class="muted" style="margin:0;">Loaded dynamically from the <strong>FORM_2_QUESTIONS</strong> sheet tab. Drafts auto-save in your browser.</p>
+                </div>
+                <span id="f2DraftBadge" class="pill blue">Auto-saving draft</span>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-meta"><span id="f2ProgressLabel">0 required completed</span><span id="f2ProgressPct">0%</span></div>
+                <div class="progress-track"><div id="f2ProgressBar" class="progress-fill" style="width:0%"></div></div>
+              </div>
+              <div id="f2SectionBar" class="sec-bar"></div>
+              <div id="f2QuestionsArea"></div>
+
+              <div class="actions" style="justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:16px;">
+                <div style="display:flex;gap:8px;">
+                  <button id="f2PrevBtn" class="ghost compact" type="button">← Previous Section</button>
+                  <button id="f2NextBtn" class="secondary compact" type="button">Next Section →</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button id="f2ClearDraftBtn" class="ghost compact" type="button">Clear Draft</button>
+                  <button id="f2SubmitBtn" class="primary" type="button">Submit Division Queries</button>
+                </div>
+              </div>
+              <div id="f2SubmitMsg" class="muted" style="margin-top:8px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== VIEW 4: REQUIREMENTS COMPLETION (FORM 3) ===== -->
+        <section id="view-requirements" class="view hidden">
+          <form id="req3Form" class="card">
+            <h2>Follow-up Requirements (Form 3)</h2>
+            <p class="muted" style="margin-top:0;">Tick only the requirement(s) you need to submit — hidden sections are skipped automatically.</p>
+
+            <label class="check-row"><input id="q3DoF5" type="checkbox"><span><strong>Enrolled Form 5</strong> (replacing Form 5A or late upload)</span></label>
+            <div id="q3BoxF5" class="hidden" style="padding:14px;border:1px solid var(--line-soft);border-radius:12px;background:#f9fcff;margin-bottom:14px;">
+              <label class="field-lbl" for="q3F5Type">File type <span class="req-star">*</span></label>
+              <select id="q3F5Type">
+                <option value="Form 5 (Enrolled for this semester)">Form 5 (Enrolled for this semester)</option>
+                <option value="Form 5A (Not yet enrolled for this semester)">Form 5A (Not yet enrolled for this semester)</option>
+              </select>
+              <div class="file-drop" style="margin-bottom:0;">
+                <label class="field-lbl" for="q3F5File">Upload Form 5 <span class="req-star">*</span></label>
+                <input id="q3F5File" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                <div id="q3F5Status" class="file-status"></div>
+              </div>
+            </div>
+
+            <label class="check-row"><input id="q3DoPay" type="checkbox"><span><strong>Remaining Balance / Additional Payment Proof</strong></span></label>
+            <div id="q3BoxPay" class="hidden" style="padding:14px;border:1px solid var(--line-soft);border-radius:12px;background:#f9fcff;margin-bottom:14px;">
+              <div class="form-2col">
+                <div>
+                  <label class="field-lbl" for="q3Amt">Additional Amount Paid (PHP) <span class="req-star">*</span></label>
+                  <input id="q3Amt" type="number" step="0.01" min="0" placeholder="e.g., 50">
+                </div>
+                <div>
+                  <label class="field-lbl" for="q3Mode">Mode of Payment <span class="req-star">*</span></label>
+                  <select id="q3Mode">
+                    <option value="">Select mode</option>
+                    <option value="GCash">GCash</option>
+                    <option value="Maya">Maya</option>
+                    <option value="Cash">Cash</option>
+                  </select>
+                </div>
+              </div>
+              <label class="field-lbl" for="q3Ref">Reference No. <span class="opt-tag">Optional if receipt uploaded</span></label>
+              <input id="q3Ref" type="text">
+              <div class="file-drop" style="margin-bottom:0;">
+                <label class="field-lbl" for="q3PayFile">Upload Receipt <span class="req-star">*</span></label>
+                <input id="q3PayFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                <div id="q3PayStatus" class="file-status"></div>
+              </div>
+            </div>
+
+            <label class="check-row"><input id="q3DoId" type="checkbox"><span><strong>Replacement UP ID / Valid ID</strong></span></label>
+            <div id="q3BoxId" class="hidden" style="padding:14px;border:1px solid var(--line-soft);border-radius:12px;background:#f9fcff;margin-bottom:14px;">
+              <div class="file-drop" style="margin-bottom:0;">
+                <label class="field-lbl" for="q3IdFile">Upload Replacement ID <span class="req-star">*</span></label>
+                <input id="q3IdFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                <div id="q3IdStatus" class="file-status"></div>
+              </div>
+            </div>
+
+            <label class="check-row"><input id="q3Cert" type="checkbox" required><span>I certify that these follow-up attachments are authentic and belong to my record. <span class="req-star">*</span></span></label>
+            <button id="q3SubmitBtn" class="primary" type="submit">Submit Follow-up Requirement(s)</button>
+            <div id="q3Msg" class="muted" style="margin-top:8px;"></div>
+          </form>
+        </section>
+
+        <!-- ===== VIEW 5: MY PROFILE ===== -->
+        <section id="view-profile" class="view hidden">
+          <div class="dash-grid">
+            <div class="card" style="margin-top:0;">
+              <div class="card-head">
+                <div>
+                  <h2>Saved profile</h2>
+                  <span id="profileMetaLabel" class="tiny"></span>
+                </div>
+                <button id="confirmProfileBtn" class="ghost compact" type="button">Looks good · Confirm</button>
+              </div>
+              <div id="missingFieldsAlert" class="notice warn hidden"></div>
+              <div id="profileInfo" class="info-grid"></div>
+            </div>
+
+            <div class="card" style="margin-top:0;">
+              <h2>Update my details</h2>
+              <div class="tab-bar">
+                <button id="tabDirect" class="tab-btn active" type="button">Instant Self-Edit</button>
+                <button id="tabReview" class="tab-btn" type="button">Request Change</button>
+              </div>
+              <div id="panelDirect">
+                <form id="directForm">
+                  <label class="field-lbl" for="directField">Field</label>
+                  <select id="directField" required>
+                    <option value="">Select a field</option>
+                    <option>Preferred Name</option><option>Pronouns</option><option>Contact Number</option>
+                    <option>Facebook Name</option><option>Facebook Link</option><option>Discord Username</option>
+                    <option>Personal Email</option><option>Birthday</option><option>Address</option>
+                    <option>Allergies</option><option>PTCICOE</option><option>Expected Graduation Semester</option>
+                  </select>
+                  <div id="directCurrent" class="notice muted hidden"></div>
+                  <label class="field-lbl">New value</label>
+                  <div id="directInputSlot"><input id="directValueInput" type="text" placeholder="Select a field above"></div>
+                  <label class="field-lbl" for="directNote">Note <span class="opt-tag">Optional</span></label>
+                  <input id="directNote" type="text">
+                  <button id="saveDirectBtn" class="primary full" type="submit">Save immediately</button>
+                </form>
+                <div id="directMessage" class="muted" style="margin-top:8px;"></div>
+              </div>
+              <div id="panelReview" class="hidden">
+                <form id="updateForm">
+                  <label class="field-lbl" for="updateField">Field to request change</label>
+                  <select id="updateField" required>
+                    <option value="">Select a field</option>
+                    <option>Degree Program</option><option>Membership Category</option>
+                    <option>1st Division</option><option>2nd Division</option>
+                    <option>UP Mail</option><option>EEE Email</option>
+                  </select>
+                  <div id="currentValue" class="notice muted hidden"></div>
+                  <label class="field-lbl" for="newValue">Requested new value</label>
+                  <textarea id="newValue" required></textarea>
+                  <label class="field-lbl" for="reason">Reason <span class="opt-tag">Optional</span></label>
+                  <textarea id="reason" style="min-height:68px;"></textarea>
+                  <button id="submitUpdateBtn" class="secondary full" type="submit">Submit for Renewals Team review</button>
+                </form>
+                <div id="updateMessage" class="muted" style="margin-top:8px;"></div>
+              </div>
+              <details class="locked-note">
+                <summary>Which fields are locked?</summary>
+                <p style="margin:6px 0 0;">Member ID, Student No., Application Batch, lifecycle status, ID verification, payment verification, and past semester logs are Renewals Team/Finance-controlled.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== VIEW 6: HISTORY ===== -->
+        <section id="view-history" class="view hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>My renewal history</h2>
+              <span id="historyCountBadge" class="pill gray">0 semesters</span>
+            </div>
+            <p class="tiny" style="margin-top:-4px;">Past semester records on file (excludes internal Renewals Team notes).</p>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Paste your deployed V6.1 Prototype Apps Script Web App /exec URL below!
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
+
+    let meta = {};
+    let portalData = null;
+    let sessionToken = localStorage.getItem('upCircuitProtoSession') || '';
+    let activeView = 'dashboard';
+
+    // Form 2 dynamic state
+    let f2Questions = [];
+    let f2Sections = [];
+    let f2SectionIdx = 0;
+    let f2Answers = {};
+    let f2Files = {};
+    let f2Loaded = false;
+
+    // Uploaded file buffers for Form 1A & Form 3
+    const uploadBuf = {};
+
+    const $ = id => document.getElementById(id);
+    const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const safeUrl = v => /^https:\/\//i.test(String(v || '')) ? String(v) : '';
+
+    function showToast(msg, kind = '') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (kind ? ' ' + kind : '');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.className = 'toast', 4000);
+    }
+
+    async function callServer(action, ...args) {
+      if (!/^https:\/\/script\.google\.com\//i.test(SCRIPT_URL)) {
+        throw new Error('Paste your deployed Apps Script /exec URL into SCRIPT_URL in index.html first.');
+      }
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST', credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, args }),
+        redirect: 'follow', cache: 'no-store',
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error('Server returned HTTP ' + res.status);
+      let json;
+      try { json = JSON.parse(text); } catch (e) { throw new Error('Unexpected server response. Refresh and try again.'); }
+      if (json.error) throw new Error(json.error);
+      return json.data;
+    }
+
+    function setBusy(btn, busy, busyTxt, idleTxt) {
+      btn.disabled = busy;
+      btn.textContent = busy ? busyTxt : idleTxt;
+    }
+    function showMsg(el, txt, isErr = false) {
+      el.textContent = txt || '';
+      el.classList.toggle('error', Boolean(isErr));
+    }
+    function statusColor(s) {
+      const v = String(s || '').toLowerCase();
+      if (['renewed','active','completed','approved','created','verified'].includes(v)) return 'green';
+      if (v.includes('action') || v.includes('reactivation') || v.includes('verification') || v.includes('due') || v.includes('review') || v.includes('ready')) return 'amber';
+      if (v === 'inactive' || v === 'denied' || v === 'rejected') return 'red';
+      return 'gray';
+    }
+    function divClass(n) {
+      const v = String(n || '').toLowerCase();
+      if (v.includes('academic')) return 'div-acad';
+      if (v.includes('external')) return 'div-exte';
+      if (v.includes('finance')) return 'div-fin';
+      if (v.includes('internal')) return 'div-inte';
+      if (v.includes('membership')) return 'div-mem';
+      if (v.includes('publicity')) return 'div-pub';
+      if (v.includes('executive') || v === 'president') return 'div-eb';
+      return 'div-default';
+    }
+    function divChip(n) {
+      const lbl = String(n || '').trim();
+      return (!lbl || lbl === 'N/A') ? '<span class="muted">—</span>' : `<span class="badge-chip ${divClass(lbl)}">${escapeHtml(lbl)}</span>`;
+    }
+    function configureLink(el, url) {
+      const s = safeUrl(url);
+      el.classList.toggle('hidden', !s);
+      if (s) el.href = s;
+    }
+
+    // Client-side image compression + base64 encoder (keeps Drive uploads snappy & < 5 MB!)
+    function compressAndReadFile(file, maxMb = 5) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        const okTypes = ['application/pdf','image/jpeg','image/jpg','image/png','image/webp'];
+        if (!okTypes.includes((file.type || '').toLowerCase())) {
+          return reject(new Error('Upload PDF, JPG, PNG, or WEBP only.'));
+        }
+        if (file.type === 'application/pdf') {
+          if (file.size > maxMb * 1024 * 1024) return reject(new Error('PDF exceeds ' + maxMb + ' MB limit.'));
+          const fr = new FileReader();
+          fr.onload = () => resolve({ name: file.name, mimeType: 'application/pdf', base64: fr.result.split(',')[1], bytes: file.size });
+          fr.onerror = () => reject(new Error('Could not read file.'));
+          return fr.readAsDataURL(file);
+        }
+        // Compress images via canvas (max 1600px side, JPEG quality 0.80)
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1600;
+          let { width: w, height: h } = img;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.80);
+          const b64 = dataUrl.split(',')[1];
+          const bytes = Math.floor(b64.length * 0.75);
+          if (bytes > maxMb * 1024 * 1024) return reject(new Error('Image still exceeds ' + maxMb + ' MB after compression.'));
+          resolve({ name: file.name, mimeType: 'image/jpeg', base64: b64, bytes, previewUrl: dataUrl });
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not process image.')); };
+        img.src = url;
+      });
+    }
+
+    function bindFileInput(inputId, statusId, key, onReady) {
+      $(inputId).addEventListener('change', async e => {
+        const file = e.target.files[0];
+        const stEl = $(statusId);
+        if (!file) { delete uploadBuf[key]; stEl.textContent = ''; return; }
+        stEl.style.color = '#5a6b82'; stEl.textContent = 'Preparing file…';
+        try {
+          const obj = await compressAndReadFile(file, meta.maxUploadMb || 5);
+          uploadBuf[key] = obj;
+          stEl.style.color = '#166534';
+          stEl.textContent = `✓ Ready: ${file.name} (${(obj.bytes / 1024).toFixed(0)} KB)`;
+          if (onReady) onReady(obj);
+        } catch (err) {
+          delete uploadBuf[key]; e.target.value = '';
+          stEl.style.color = '#991b1b'; stEl.textContent = err.message;
+        }
+      });
+    }
+
+    // Sidebar & View Router
+    const VIEW_TITLES = {
+      dashboard: 'Dashboard', renew: 'Renewals (Form 1A)', queries: 'Division Queries (Form 2)',
+      requirements: 'Follow-up Requirements (Form 3)', profile: 'My Profile', history: 'My Renewal History',
+    };
+    function navigate(view) {
+      activeView = view;
+      document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
+      $('view-' + view).classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      $('topbarTitle').textContent = VIEW_TITLES[view] || 'Portal';
+      // Close drawer on mobile
+      $('appShell').classList.remove('mobile-open');
+      $('sidebarOverlay').classList.remove('show');
+      if (view === 'queries' && portalData && portalData.canOpenForm2 && !f2Loaded) loadForm2Questions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => navigate(b.dataset.view)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.goto)));
+    $('dashGoRenew').addEventListener('click', () => navigate('renew'));
+    $('dashGoQueries').addEventListener('click', () => navigate('queries'));
+    $('dashGoReq3').addEventListener('click', () => navigate('requirements'));
+
+    $('hamburgerBtn').addEventListener('click', () => {
+      if (window.innerWidth <= 900) {
+        $('appShell').classList.toggle('mobile-open');
+        $('sidebarOverlay').classList.toggle('show');
+      } else {
+        $('appShell').classList.toggle('collapsed');
+      }
+    });
+    $('sidebarCloseBtn').addEventListener('click', () => { $('appShell').classList.remove('mobile-open'); $('sidebarOverlay').classList.remove('show'); });
+    $('sidebarOverlay').addEventListener('click', () => { $('appShell').classList.remove('mobile-open'); $('sidebarOverlay').classList.remove('show'); });
+
+    // ==================== RENDER PORTAL ====================
+    function renderPortal(data) {
+      portalData = data;
+      $('loginView').classList.add('hidden');
+      $('appShell').classList.remove('hidden');
+
+      const m = data.member;
+      $('sidebarSem').textContent = `${data.semester} · V6.1 Prototype`;
+      $('sidebarUser').textContent = m.preferredName || m.fullName || 'Circuiteer';
+      $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
+
+      $('topLifecyclePill').className = 'pill ' + statusColor(data.lifecycle);
+      $('topLifecyclePill').textContent = data.lifecycle;
+      $('topStandingPill').className = 'pill ' + statusColor(data.phase1Status || data.standing);
+      $('topStandingPill').textContent = `${data.phase1Form} · ${data.phase1Status}`;
+
+      // Nav dots
+      const p1Done = data.phase1Status === 'Renewed' || data.phase1Status === 'Approved';
+      $('dot-renew').className = 'nav-dot ' + ((p1Done || data.lifecycle === 'Alumni') ? 'done' : 'pending');
+      $('dot-queries').className = 'nav-dot ' + (data.form2Answered ? 'done' : (data.canOpenForm2 ? 'pending' : 'locked'));
+      $('dot-profile').className = 'nav-dot ' + ((data.missingProfileFields || []).length ? 'pending' : 'done');
+
+      // Dashboard
+      $('welcomeName').textContent = 'Hello, ' + (m.preferredName || m.fullName || 'Circuiteer') + '!';
+      const isNew = data.phase1Path === 'new_member';
+      let msg = isNew
+        ? `Your Form 1B covers Phase 1 for ${data.semester} (Application Batch: ${m.applicationBatch || '—'}). Head to Division Queries once approved.`
+        : `Complete your ${data.semester} reaffirmation right inside this portal.`;
+      if (data.lifecycle === 'Alumni') msg = 'You are recorded as Alumni. Semester renewal is not required.';
+      else if (data.lifecycle === 'Inactive') msg = 'You are recorded as Inactive (2+ missed regular semesters). Submitting Form 1A acts as your reactivation request.';
+      else if (data.standing === 'Not Renewing') msg = `Your non-renewal for ${data.semester} is recorded.`;
+      else if (data.form2Answered && p1Done) msg = `All set for ${data.semester}! Both Phase 1 and Division Queries are complete.`;
+      else if (p1Done) msg = `Phase 1 is cleared! Complete Division Queries (2) in the left menu.`;
+      $('statusMessage').textContent = msg;
+      $('possibleAlumni').classList.toggle('hidden', !data.isPossibleAlumni);
+      $('publicRemark').classList.toggle('hidden', !data.publicMemberRemark);
+      $('publicRemark').textContent = data.publicMemberRemark || '';
+      if (m.memberType) {
+        $('memberTypePill').classList.remove('hidden');
+        $('memberTypePill').textContent = m.memberType + (m.ebRole ? ' · ' + m.ebRole : '');
+      } else $('memberTypePill').classList.add('hidden');
+
+      const setStep = (id, num, st) => {
+        const el = $(id); el.className = 'step' + (st ? ' ' + st : '');
+        el.querySelector('.step-dot').textContent = st === 'done' ? '✓' : String(num);
+      };
+      setStep('step1', 1, 'done');
+      setStep('step2', 2, (p1Done || data.lifecycle === 'Alumni') ? 'done' : 'active');
+      setStep('step3', 3, (data.form2Answered || data.lifecycle === 'Alumni') ? 'done' : (p1Done ? 'active' : ''));
+      setStep('step4', 4, ((p1Done && data.form2Answered) || data.lifecycle === 'Alumni') ? 'done' : '');
+
+      const reqs = data.requirements || [];
+      const doneCnt = reqs.filter(r => r.done).length;
+      const pct = reqs.length ? Math.round((doneCnt / reqs.length) * 100) : 0;
+      $('phase1Title').textContent = isNew ? 'Phase 1 · Form 1B checklist' : `Phase 1 · ${data.semester} Form 1A checklist`;
+      $('reqProgressLabel').textContent = `${doneCnt} of ${reqs.length} complete`;
+      $('reqProgressPct').textContent = pct + '%';
+      $('reqProgressBar').style.width = pct + '%';
+      $('requirements').innerHTML = reqs.map(i => `<div class="requirement ${i.done ? 'done' : 'missing'}"><span class="mark">${i.done ? '✓' : '!'}</span><span>${escapeHtml(i.label)}</span></div>`).join('');
+      $('dashGoRenew').classList.toggle('hidden', !data.canSubmitRenewal);
+      $('dashGoQueries').classList.toggle('hidden', !data.canOpenForm2);
+      $('dashGoQueries').textContent = data.form2Answered ? 'Review Division Queries (2) →' : 'Answer Division Queries (2) →';
+
+      $('dashQuickGrid').innerHTML = [
+        ['1st Division', divChip(m.firstDivision)],
+        ['Category', escapeHtml(m.membershipCategory || '—')],
+        ['ID on File', `<span class="pill ${statusColor(m.idStatus)}">${escapeHtml(m.idStatus)}</span>`],
+        ['Division Queries', `<span class="pill ${statusColor(data.form2Status)}">${escapeHtml(data.form2Status)}</span>`],
+      ].map(([k, v]) => `<div class="info"><div class="key">${escapeHtml(k)}</div><div class="value">${v}</div></div>`).join('');
+      configureLink($('dashPaymentLink'), meta.paymentInstructionsUrl);
+
+      const miss = data.missingProfileFields || [];
+      $('dashMissingNotice').classList.toggle('hidden', !miss.length);
+      if (miss.length) $('dashMissingNotice').innerHTML = `<strong>${miss.length} blank profile field(s):</strong> ${escapeHtml(miss.join(', '))}`;
+
+      // Renewals (Form 1A) View
+      if (!data.canSubmitRenewal) {
+        $('renewalForm').classList.add('hidden');
+        $('renewBlockedCard').classList.remove('hidden');
+        $('renewBlockedTitle').textContent = `${data.semester} Reaffirmation (Form 1A)`;
+        $('renewBlockedMsg').textContent = data.lifecycle === 'Alumni'
+          ? 'You are recorded as Alumni — no renewal needed.'
+          : isNew ? `Your Form 1B application covers Phase 1 for ${data.semester}.`
+          : `Already submitted! Current standing: ${data.standing}. Use Requirements (3) if you need to submit a late Form 5, balance proof, or replacement ID.`;
+      } else {
+        $('renewalForm').classList.remove('hidden');
+        $('renewBlockedCard').classList.add('hidden');
+        $('renewFormHeading').textContent = `${data.semester} Reaffirmation (Form 1A)`;
+        $('ndaVerText').textContent = data.ndaVersion || data.semester;
+        $('renewIdentityStrip').innerHTML = [
+          ['Full Name', escapeHtml(m.fullName)], ['Student No.', escapeHtml(m.studentNo)],
+          ['UP Mail', escapeHtml(m.email)], ['App Batch', escapeHtml(m.applicationBatch || '—')],
+        ].map(([k, v]) => `<div class="info"><div class="key">${k}</div><div class="value">${v}</div></div>`).join('');
+        $('rCategory').value = ['Regular','Graduating','ConApp','ProbiApp'].includes(m.membershipCategory) ? m.membershipCategory : 'Regular';
+        if (m.firstDivision) $('rDiv1').value = m.firstDivision;
+        $('rDiv2').value = m.secondDivision || 'N/A';
+        $('renewIdBadge').className = 'pill ' + (m.hasVerifiedId ? 'green' : 'amber');
+        $('renewIdBadge').textContent = m.hasVerifiedId ? `Verified ID (${m.idSourceSemester || 'on file'})` : 'ID upload needed';
+        $('rIdOnFileBox').classList.toggle('hidden', !m.hasVerifiedId);
+        if (m.hasVerifiedId) {
+          $('rIdOnFileBox').textContent = `✓ Verified ID on file from ${m.idSourceSemester || 'a prior semester'} — uploading a new ID is optional.`;
+          $('rIdLabel').innerHTML = 'Replace UP ID / Valid ID <span class="opt-tag">Optional</span>';
+        } else {
+          $('rIdLabel').innerHTML = 'Upload UP ID / Valid ID <span class="req-star">*</span>';
+        }
+        syncRenewBranchUi();
+        configureLink($('renewPaymentLink'), meta.paymentInstructionsUrl);
+      }
+
+      // Division Queries (Form 2) Lock State
+      $('f2LockedCard').classList.toggle('hidden', data.canOpenForm2);
+      $('f2ActiveWrap').classList.toggle('hidden', !data.canOpenForm2);
+
+      // Profile View
+      $('profileMetaLabel').textContent = m.profileLastConfirmed ? 'Last confirmed: ' + m.profileLastConfirmed : 'Review and confirm below';
+      $('missingFieldsAlert').classList.toggle('hidden', !miss.length);
+      if (miss.length) $('missingFieldsAlert').innerHTML = `<strong>${miss.length} blank field(s):</strong> ${escapeHtml(miss.join(', '))}`;
+      const fbSafe = safeUrl(/^https?:\/\//i.test(m.facebookLink) ? m.facebookLink : (m.facebookLink ? 'https://' + m.facebookLink : ''));
+      const fbHtml = (m.facebookName || m.facebookLink) ? `${escapeHtml(m.facebookName || '')}${fbSafe ? ` <a href="${escapeHtml(fbSafe)}" target="_blank" rel="noopener">↗ link</a>` : ''}` : '—';
+      $('profileInfo').innerHTML = [
+        ['Member ID', escapeHtml(m.memberId), false, false], ['Student No.', escapeHtml(m.studentNo), false, false],
+        ['UP Mail', escapeHtml(m.email), false, false], ['EEE Email', escapeHtml(m.eeeEmail || '—'), false, !m.eeeEmail],
+        ['Full Name', escapeHtml(m.fullName), false, false], ['Preferred Name', escapeHtml(m.preferredName || '—'), false, !m.preferredName],
+        ['Pronouns', escapeHtml(m.pronouns || '—'), false, !m.pronouns], ['Birthday', escapeHtml(m.birthday || '—'), false, !m.birthday],
+        ['Contact No.', escapeHtml(m.contactNumber || '—'), false, !m.contactNumber], ['Personal Email', escapeHtml(m.personalEmail || '—'), false, !m.personalEmail],
+        ['Discord', escapeHtml(m.discordUsername || '—'), false, !m.discordUsername], ['Facebook', fbHtml, false, !m.facebookLink],
+        ['Degree Program', escapeHtml(m.degreeProgram || '—'), false, false], ['App Batch', escapeHtml(m.applicationBatch || '—'), false, false],
+        ['Member Type', escapeHtml(m.memberType || '—'), false, false], ['Category', escapeHtml(m.membershipCategory || '—'), false, false],
+        ['1st Division', divChip(m.firstDivision), false, false], ['2nd Division', divChip(m.secondDivision), false, false],
+        ['Expected Grad', escapeHtml(m.expectedGraduation || '—'), false, !m.expectedGraduation],
+        ['Allergies', escapeHtml(m.allergies || '—'), false, !m.allergies],
+        ['Address', escapeHtml(m.address || '—'), true, !m.address],
+        ['Emergency Contact (PTCICOE)', escapeHtml(m.ptcicoe || '—'), true, !m.ptcicoe],
+      ].map(([k, v, sp, ms]) => `<div class="info${sp ? ' span-2' : ''}${ms ? ' missing-val' : ''}"><div class="key">${escapeHtml(k)}</div><div class="value">${v}</div></div>`).join('');
+
+      // History View
+      const hist = data.renewalHistory || [];
+      $('historyCountBadge').textContent = `${hist.length} semester${hist.length === 1 ? '' : 's'}`;
+      $('historyList').innerHTML = hist.length ? hist.map(h => `
+        <div class="history-row">
+          <div class="history-left">
+            <span class="history-sem">${escapeHtml(h.semester)}</span>
+            <span class="pill ${statusColor(h.standing)}">${escapeHtml(h.standing || 'Recorded')}</span>
+            ${h.category ? `<span class="pill gray">${escapeHtml(h.category)}</span>` : ''}
+            ${divChip(h.firstDivision)}
+          </div>
+          <div class="history-checks">
+            <span class="chk-mini${h.form5Done ? ' ok' : ''}">F5 ${h.form5Done ? '✓' : '—'}</span>
+            <span class="chk-mini${h.paymentVerified ? ' ok' : ''}">Paid ${h.paymentVerified ? '✓' : '—'}</span>
+            <span class="chk-mini${h.form2Done ? ' ok' : ''}">F2 ${h.form2Done ? '✓' : '—'}</span>
+          </div>
+        </div>
+      `).join('') : '<div class="notice muted">No past records found yet.</div>';
+    }
+
+    // ==================== RENEWAL (1A) BRANCH LOGIC ====================
+    function syncRenewBranchUi() {
+      const intent = document.querySelector('input[name="rIntent"]:checked').value;
+      const isYes = intent === 'Yes';
+      $('cardIntentYes').classList.toggle('selected', isYes);
+      $('cardIntentNo').classList.toggle('selected-warn', !isYes);
+      $('cardIntentNo').classList.toggle('selected', false);
+      $('branchYes').classList.toggle('hidden', !isYes);
+      $('branchNo').classList.toggle('hidden', isYes);
+
+      const isProbi = $('rCategory').value === 'ProbiApp';
+      $('rProbiWaiverBox').classList.toggle('hidden', !isProbi);
+      $('rPaymentFields').classList.toggle('hidden', isProbi);
+    }
+    document.querySelectorAll('input[name="rIntent"]').forEach(r => r.addEventListener('change', syncRenewBranchUi));
+    $('rCategory').addEventListener('change', syncRenewBranchUi);
+    bindFileInput('rForm5File', 'rForm5Status', 'rForm5');
+    bindFileInput('rIdFile', 'rIdStatus', 'rId');
+    bindFileInput('rReceiptFile', 'rReceiptStatus', 'rReceipt');
+
+    $('renewalForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const intent = document.querySelector('input[name="rIntent"]:checked').value;
+      const btn = $('submitRenewBtn'), msgEl = $('renewSubmitMsg');
+      setBusy(btn, true, 'Uploading & saving…', 'Submit Renewal (1A)');
+      showMsg(msgEl, '');
+      try {
+        const res = await callServer('submitInPortalRenewal', sessionToken, {
+          renewalIntent: intent,
+          constitutionConfirmed: $('rConstitution').checked,
+          certified: $('rCert').checked,
+          reasonNotRenewing: $('rReason').value,
+          returnIntent: $('rReturn').value,
+          membershipCategory: $('rCategory').value,
+          academicStatus: $('rAcadStatus').value,
+          firstDivision: $('rDiv1').value,
+          secondDivision: $('rDiv2').value,
+          ndaAgreed: $('rNda').checked,
+          form5Type: $('rForm5Type').value,
+          form5File: uploadBuf.rForm5 || null,
+          idFile: uploadBuf.rId || null,
+          amountPaid: $('rAmount').value,
+          paymentMode: $('rPayMode').value,
+          referenceNo: $('rPayRef').value,
+          receiptFile: uploadBuf.rReceipt || null,
+          comments: $('rComments').value,
+        });
+        showToast(res.message, 'ok');
+        showMsg(msgEl, res.message);
+        renderPortal(await callServer('getPortalData', sessionToken));
+        navigate('dashboard');
+      } catch (err) {
+        showMsg(msgEl, err.message, true);
+        showToast(err.message, 'err');
+      } finally {
+        setBusy(btn, false, 'Uploading & saving…', 'Submit Renewal (1A)');
+      }
+    });
+
+    // ==================== SHEET-DRIVEN FORM 2 ENGINE ====================
+    function draftKey() {
+      return `upCircuitF2Draft_${portalData ? portalData.semester : 'X'}_${portalData ? portalData.member.studentNo : 'X'}`;
+    }
+    function saveF2Draft() {
+      try { localStorage.setItem(draftKey(), JSON.stringify(f2Answers)); } catch (e) {}
+    }
+    function evalShowIf(expr) {
+      const raw = String(expr || '').trim();
+      if (!raw) return true;
+      const m = raw.match(/^([A-Z]+-\d{2})\s*(<=|>=|!=|=|<|>)\s*(.+)$/i);
+      if (!m) return true;
+      const code = m[1].toUpperCase(), op = m[2];
+      let rhs = m[3].trim();
+      if ((rhs.startsWith('"') && rhs.endsWith('"')) || (rhs.startsWith("'") && rhs.endsWith("'"))) rhs = rhs.slice(1, -1);
+      const val = f2Answers[code];
+      const str = Array.isArray(val) ? val.filter(Boolean).join(', ') : String(val ?? '').trim();
+      if (op === '=') return str.toLowerCase() === rhs.toLowerCase();
+      if (op === '!=') return rhs === '' ? str !== '' : (str !== '' && str.toLowerCase() !== rhs.toLowerCase());
+      const a = Number(str), b = Number(rhs);
+      if (!str || isNaN(a) || isNaN(b)) return false;
+      if (op === '<=') return a <= b;
+      if (op === '>=') return a >= b;
+      if (op === '<') return a < b;
+      if (op === '>') return a > b;
+      return true;
+    }
+
+    async function loadForm2Questions() {
+      $('f2QuestionsArea').innerHTML = '<div class="notice">Loading questions from FORM_2_QUESTIONS…</div>';
+      try {
+        const data = await callServer('getForm2Questions', sessionToken);
+        f2Questions = data.questions || [];
+        f2Loaded = true;
+        $('f2Heading').textContent = `${data.semester} Division-Related Queries (${f2Questions.length} active)`;
+        // Load saved draft OR server prefill/current values
+        let savedDraft = {};
+        try { savedDraft = JSON.parse(localStorage.getItem(draftKey()) || '{}'); } catch (e) {}
+        f2Answers = {};
+        f2Questions.forEach(q => {
+          if (savedDraft[q.code] !== undefined) f2Answers[q.code] = savedDraft[q.code];
+          else if (q.prefillValue) {
+            f2Answers[q.code] = q.inputType === 'checkbox'
+              ? String(q.prefillValue).split(',').map(s => s.trim()).filter(Boolean)
+              : q.prefillValue;
+          }
+        });
+        f2Sections = [...new Set(f2Questions.map(q => q.sectionLabel))];
+        f2SectionIdx = 0;
+        renderF2();
+      } catch (err) {
+        $('f2QuestionsArea').innerHTML = `<div class="notice error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function updateF2Progress() {
+      const visReq = f2Questions.filter(q => q.required && evalShowIf(q.showIf));
+      const done = visReq.filter(q => {
+        const v = f2Answers[q.code];
+        return Array.isArray(v) ? v.length > 0 : String(v ?? '').trim() !== '';
+      }).length;
+      const pct = visReq.length ? Math.round((done / visReq.length) * 100) : 100;
+      $('f2ProgressLabel').textContent = `${done} of ${visReq.length} required completed`;
+      $('f2ProgressPct').textContent = pct + '%';
+      $('f2ProgressBar').style.width = pct + '%';
+    }
+
+    function renderF2() {
+      $('f2SectionBar').innerHTML = f2Sections.map((sec, i) => {
+        const cnt = f2Questions.filter(q => q.sectionLabel === sec && evalShowIf(q.showIf)).length;
+        return `<button class="sec-pill${i === f2SectionIdx ? ' active' : ''}" type="button" data-sec="${i}">${escapeHtml(sec)}<span class="cnt">(${cnt})</span></button>`;
+      }).join('');
+      document.querySelectorAll('.sec-pill').forEach(b => b.addEventListener('click', () => { f2SectionIdx = Number(b.dataset.sec); renderF2(); }));
+
+      const curSec = f2Sections[f2SectionIdx];
+      const list = f2Questions.filter(q => q.sectionLabel === curSec && evalShowIf(q.showIf));
+      $('f2QuestionsArea').innerHTML = list.map(q => {
+        const val = f2Answers[q.code];
+        const tag = q.required ? '<span class="req-star">*</span>' : '<span class="opt-tag">Optional</span>';
+        const pTag = q.prefillSource === 'last_sem' ? '<span class="prefill-tag">From last sem</span>' : (q.prefillSource === 'current' ? '<span class="prefill-tag">Saved</span>' : '');
+        const scopeTag = q.semScope !== 'BOTH' ? `<span class="opt-tag">${q.semScope}-sem only</span>` : '';
+        let control = '';
+        if (q.inputType === 'scale') {
+          control = `<div class="scale-row">${q.options.map(o => `<button type="button" class="scale-btn${String(val) === o ? ' sel' : ''}" data-q="${q.code}" data-v="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')}</div>`;
+        } else if (q.inputType === 'radio' || q.inputType === 'consent') {
+          control = `<div class="opt-grid">${q.options.map(o => `<label class="opt-item"><input type="radio" name="f2_${q.code}" value="${escapeHtml(o)}" data-q="${q.code}"${String(val) === o ? ' checked' : ''}><span>${escapeHtml(o)}</span></label>`).join('')}</div>`;
+        } else if (q.inputType === 'checkbox') {
+          const arr = Array.isArray(val) ? val : [];
+          control = `<div class="opt-grid">${q.options.map(o => `<label class="opt-item"><input type="checkbox" value="${escapeHtml(o)}" data-q="${q.code}" data-multi="1"${arr.includes(o) ? ' checked' : ''}><span>${escapeHtml(o)}</span></label>`).join('')}</div>`;
+        } else if (q.inputType === 'select') {
+          control = `<select data-q="${q.code}"><option value="">Select an option</option>${q.options.map(o => `<option value="${escapeHtml(o)}"${String(val) === o ? ' selected' : ''}>${escapeHtml(o)}</option>`).join('')}</select>`;
+        } else if (q.inputType === 'textarea') {
+          control = `<textarea data-q="${q.code}" placeholder="${escapeHtml(q.help || '')}">${escapeHtml(val || '')}</textarea>`;
+        } else if (q.inputType === 'file') {
+          const existingLink = safeUrl(val);
+          control = `<div class="file-drop" style="margin-bottom:0;"><input type="file" data-file-q="${q.code}" accept="image/jpeg,image/png,image/webp"><div id="f2f_${q.code}" class="file-status">${f2Files[q.code] ? '✓ New photo ready' : (existingLink ? `<a href="${escapeHtml(existingLink)}" target="_blank" rel="noopener">Current uploaded photo ↗</a>` : '')}</div></div>`;
+        } else {
+          const t = q.inputType === 'number' ? 'text' : (q.inputType === 'email' ? 'email' : 'text');
+          control = `<input type="${t}" data-q="${q.code}" value="${escapeHtml(val || '')}" placeholder="${escapeHtml(q.help || '')}">`;
+        }
+        return `<div class="q-card" id="qcard_${q.code}">
+          <div class="q-code">${escapeHtml(q.code)} ${tag} ${pTag} ${scopeTag}</div>
+          <label class="field-lbl" style="font-size:14px;color:var(--ink);margin-bottom:4px;">${escapeHtml(q.question)}</label>
+          ${q.help && !['text','textarea','email','number'].includes(q.inputType) ? `<div class="tiny" style="margin-bottom:6px;">${escapeHtml(q.help)}</div>` : ''}
+          ${control}
+        </div>`;
+      }).join('') || '<div class="notice muted">No active questions in this section right now.</div>';
+
+      // Bind interactive listeners
+      document.querySelectorAll('#f2QuestionsArea .scale-btn').forEach(b => b.addEventListener('click', () => {
+        f2Answers[b.dataset.q] = b.dataset.v; saveF2Draft(); renderF2();
+      }));
+      document.querySelectorAll('#f2QuestionsArea input[data-q], #f2QuestionsArea select[data-q], #f2QuestionsArea textarea[data-q]').forEach(el => {
+        const evt = (el.type === 'radio' || el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+        el.addEventListener(evt, () => {
+          const code = el.dataset.q;
+          if (el.dataset.multi) {
+            const arr = Array.isArray(f2Answers[code]) ? [...f2Answers[code]] : [];
+            if (el.checked && !arr.includes(el.value)) arr.push(el.value);
+            else if (!el.checked) { const i = arr.indexOf(el.value); if (i >= 0) arr.splice(i, 1); }
+            f2Answers[code] = arr;
+          } else f2Answers[code] = el.value;
+          saveF2Draft();
+          updateF2Progress();
+          // Re-render only when conditional dependencies might toggle!
+          if (f2Questions.some(q => q.showIf && q.showIf.toUpperCase().startsWith(code))) renderF2();
+        });
+      });
+      document.querySelectorAll('#f2QuestionsArea input[data-file-q]').forEach(inp => inp.addEventListener('change', async () => {
+        const code = inp.dataset.fileQ, st = $('f2f_' + code);
+        if (!inp.files[0]) { delete f2Files[code]; return; }
+        st.textContent = 'Compressing photo…';
+        try {
+          const obj = await compressAndReadFile(inp.files[0], meta.maxUploadMb || 5);
+          f2Files[code] = obj;
+          st.innerHTML = `✓ Ready (${(obj.bytes / 1024).toFixed(0)} KB)` + (obj.previewUrl ? `<img class="file-preview" src="${obj.previewUrl}" alt="preview">` : '');
+        } catch (err) {
+          delete f2Files[code]; inp.value = ''; st.style.color = '#991b1b'; st.textContent = err.message;
+        }
+      }));
+
+      $('f2PrevBtn').disabled = f2SectionIdx <= 0;
+      $('f2NextBtn').disabled = f2SectionIdx >= f2Sections.length - 1;
+      updateF2Progress();
+    }
+
+    $('f2PrevBtn').addEventListener('click', () => { if (f2SectionIdx > 0) { f2SectionIdx--; renderF2(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+    $('f2NextBtn').addEventListener('click', () => { if (f2SectionIdx < f2Sections.length - 1) { f2SectionIdx++; renderF2(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+    $('f2ClearDraftBtn').addEventListener('click', () => {
+      localStorage.removeItem(draftKey()); f2Files = {}; loadForm2Questions(); showToast('Draft cleared.');
+    });
+
+    $('f2SubmitBtn').addEventListener('click', async () => {
+      // Client-side required check across ALL sections (matching visible Show If rules!)
+      const miss = f2Questions.filter(q => {
+        if (!q.required || !evalShowIf(q.showIf)) return false;
+        const v = f2Answers[q.code];
+        return Array.isArray(v) ? v.length === 0 : String(v ?? '').trim() === '';
+      });
+      if (miss.length) {
+        const first = miss[0];
+        f2SectionIdx = Math.max(0, f2Sections.indexOf(first.sectionLabel));
+        renderF2();
+        const card = $('qcard_' + first.code);
+        if (card) { card.classList.add('invalid'); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        showMsg($('f2SubmitMsg'), `Missing ${miss.length} required item(s): ${first.code}`, true);
+        showToast(`Complete required item ${first.code} first.`, 'err');
+        return;
+      }
+      setBusy($('f2SubmitBtn'), true, 'Submitting…', 'Submit Division Queries');
+      showMsg($('f2SubmitMsg'), '');
+      try {
+        const res = await callServer('submitInPortalForm2', sessionToken, { answers: f2Answers, files: f2Files });
+        localStorage.removeItem(draftKey());
+        f2Files = {};
+        showToast(res.message, 'ok');
+        showMsg($('f2SubmitMsg'), res.message);
+        renderPortal(await callServer('getPortalData', sessionToken));
+        navigate('dashboard');
+      } catch (err) {
+        showMsg($('f2SubmitMsg'), err.message, true);
+        showToast(err.message, 'err');
+      } finally {
+        setBusy($('f2SubmitBtn'), false, 'Submitting…', 'Submit Division Queries');
+      }
+    });
+
+    // ==================== REQUIREMENTS (FORM 3) ====================
+    [['q3DoF5','q3BoxF5'],['q3DoPay','q3BoxPay'],['q3DoId','q3BoxId']].forEach(([chk, box]) => {
+      $(chk).addEventListener('change', () => $(box).classList.toggle('hidden', !$(chk).checked));
+    });
+    bindFileInput('q3F5File', 'q3F5Status', 'q3F5');
+    bindFileInput('q3PayFile', 'q3PayStatus', 'q3Pay');
+    bindFileInput('q3IdFile', 'q3IdStatus', 'q3Id');
+    $('req3Form').addEventListener('submit', async e => {
+      e.preventDefault();
+      setBusy($('q3SubmitBtn'), true, 'Uploading…', 'Submit Follow-up Requirement(s)');
+      showMsg($('q3Msg'), '');
+      try {
+        const res = await callServer('submitInPortalForm3', sessionToken, {
+          submitForm5: $('q3DoF5').checked, form5Type: $('q3F5Type').value, form5File: uploadBuf.q3F5 || null,
+          submitPayment: $('q3DoPay').checked, amountPaid: $('q3Amt').value, paymentMode: $('q3Mode').value, referenceNo: $('q3Ref').value, receiptFile: uploadBuf.q3Pay || null,
+          submitId: $('q3DoId').checked, idFile: uploadBuf.q3Id || null,
+          certified: $('q3Cert').checked,
+        });
+        showToast(res.message, 'ok');
+        showMsg($('q3Msg'), res.message);
+        $('req3Form').reset();
+        ['q3BoxF5','q3BoxPay','q3BoxId'].forEach(id => $(id).classList.add('hidden'));
+        ['q3F5Status','q3PayStatus','q3IdStatus'].forEach(id => $(id).textContent = '');
+        delete uploadBuf.q3F5; delete uploadBuf.q3Pay; delete uploadBuf.q3Id;
+        renderPortal(await callServer('getPortalData', sessionToken));
+      } catch (err) {
+        showMsg($('q3Msg'), err.message, true);
+        showToast(err.message, 'err');
+      } finally {
+        setBusy($('q3SubmitBtn'), false, 'Uploading…', 'Submit Follow-up Requirement(s)');
+      }
+    });
+
+    // ==================== PROFILE EDITORS ====================
+    function memberVal(f) {
+      const m = (portalData && portalData.member) || {};
+      return ({
+        'Preferred Name': m.preferredName, 'Pronouns': m.pronouns, 'Contact Number': m.contactNumber,
+        'Facebook Name': m.facebookName, 'Facebook Link': m.facebookLink, 'Discord Username': m.discordUsername,
+        'Personal Email': m.personalEmail, 'Birthday': m.birthday, 'Address': m.address, 'Allergies': m.allergies,
+        'PTCICOE': m.ptcicoe, 'Expected Graduation Semester': m.expectedGraduation,
+        'Degree Program': m.degreeProgram, 'Membership Category': m.membershipCategory,
+        '1st Division': m.firstDivision, '2nd Division': m.secondDivision, 'UP Mail': m.email, 'EEE Email': m.eeeEmail,
+      })[f] || '';
+    }
+    function renderDirectInput(field) {
+      const slot = $('directInputSlot'), cur = memberVal(field);
+      $('directCurrent').classList.toggle('hidden', !field);
+      $('directCurrent').textContent = field ? ('Current: ' + (cur || '—')) : '';
+      if (field === 'Pronouns') {
+        const opts = ['', 'She/Her', 'He/Him', 'They/Them', 'She/They', 'He/They', 'Rather not say'];
+        slot.innerHTML = `<select id="directValueInput">${opts.map(o => `<option value="${escapeHtml(o)}"${o === cur ? ' selected' : ''}>${o || 'Select'}</option>`).join('')}</select>`;
+      } else if (field === 'Expected Graduation Semester') {
+        const codes = ['', '26B','26M','27A','27B','27M','28A','28B','28M','29A','29B','29M','30A','30B','31B'];
+        slot.innerHTML = `<select id="directValueInput">${codes.map(c => `<option value="${c}"${c === cur ? ' selected' : ''}>${c || 'Select code'}</option>`).join('')}</select>`;
+      } else if (field === 'Birthday') {
+        slot.innerHTML = `<input id="directValueInput" type="date" value="${escapeHtml(/^\d{4}-\d{2}-\d{2}$/.test(cur) ? cur : '')}">`;
+      } else if (field === 'Personal Email') {
+        slot.innerHTML = `<input id="directValueInput" type="email" value="${escapeHtml(cur)}">`;
+      } else if (['Address','PTCICOE','Allergies'].includes(field)) {
+        slot.innerHTML = `<textarea id="directValueInput">${escapeHtml(cur)}</textarea>`;
+      } else {
+        slot.innerHTML = `<input id="directValueInput" type="${field === 'Facebook Link' ? 'url' : 'text'}" value="${escapeHtml(cur)}">`;
+      }
+    }
+    $('tabDirect').addEventListener('click', () => {
+      $('tabDirect').classList.add('active'); $('tabReview').classList.remove('active');
+      $('panelDirect').classList.remove('hidden'); $('panelReview').classList.add('hidden');
+    });
+    $('tabReview').addEventListener('click', () => {
+      $('tabReview').classList.add('active'); $('tabDirect').classList.remove('active');
+      $('panelReview').classList.remove('hidden'); $('panelDirect').classList.add('hidden');
+    });
+    $('directField').addEventListener('change', () => { renderDirectInput($('directField').value); showMsg($('directMessage'), ''); });
+    $('directForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      setBusy($('saveDirectBtn'), true, 'Saving…', 'Save immediately');
+      try {
+        const res = await callServer('saveProfileField', sessionToken, { field: $('directField').value, newValue: $('directValueInput').value, note: $('directNote').value });
+        showToast(res.message, 'ok'); showMsg($('directMessage'), res.message); $('directNote').value = '';
+        renderPortal(await callServer('getPortalData', sessionToken));
+      } catch (err) { showMsg($('directMessage'), err.message, true); showToast(err.message, 'err'); }
+      finally { setBusy($('saveDirectBtn'), false, 'Saving…', 'Save immediately'); }
+    });
+    $('updateField').addEventListener('change', () => {
+      const f = $('updateField').value, c = memberVal(f);
+      $('currentValue').classList.toggle('hidden', !f); $('currentValue').textContent = f ? ('Current: ' + (c || '—')) : ''; $('newValue').value = c;
+    });
+    $('updateForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      setBusy($('submitUpdateBtn'), true, 'Submitting…', 'Submit for Renewals Team review');
+      try {
+        const res = await callServer('submitProfileUpdate', sessionToken, { field: $('updateField').value, newValue: $('newValue').value, reason: $('reason').value });
+        showToast(res.message, 'ok'); showMsg($('updateMessage'), res.message);
+        $('updateForm').reset(); $('currentValue').classList.add('hidden'); $('currentValue').textContent = '';
+      } catch (err) { showMsg($('updateMessage'), err.message, true); }
+      finally { setBusy($('submitUpdateBtn'), false, 'Submitting…', 'Submit for Renewals Team review'); }
+    });
+    $('confirmProfileBtn').addEventListener('click', async () => {
+      setBusy($('confirmProfileBtn'), true, 'Confirming…', 'Looks good · Confirm');
+      try {
+        const res = await callServer('confirmProfile', sessionToken);
+        showToast(res.message, 'ok'); renderPortal(await callServer('getPortalData', sessionToken));
+      } catch (err) { showToast(err.message, 'err'); }
+      finally { setBusy($('confirmProfileBtn'), false, 'Confirming…', 'Looks good · Confirm'); }
+    });
+
+    // ==================== LOGIN / LOGOUT / BOOT ====================
+    $('identityForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      setBusy($('sendCodeBtn'), true, 'Sending…', 'Send verification code');
+      try {
+        const res = await callServer('requestOtp', { studentNo: $('studentNo').value, email: $('email').value });
+        $('otpForm').classList.remove('hidden');
+        $('otpIntro').className = res.ok ? 'notice' : 'notice error';
+        $('otpIntro').textContent = res.message;
+        if (res.ok) $('otpCode').focus();
+      } catch (err) { $('otpIntro').className = 'notice error'; $('otpIntro').textContent = err.message; }
+      finally { setBusy($('sendCodeBtn'), false, 'Sending…', 'Send verification code'); }
+    });
+    $('otpForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      setBusy($('verifyCodeBtn'), true, 'Verifying…', 'Open my portal');
+      try {
+        if (!sessionToken) {
+          const res = await callServer('verifyOtp', { studentNo: $('studentNo').value, email: $('email').value, code: $('otpCode').value });
+          if (!res.ok) throw new Error(res.message);
+          sessionToken = res.sessionToken; localStorage.setItem('upCircuitProtoSession', sessionToken);
+        }
+        renderPortal(await callServer('getPortalData', sessionToken));
+        navigate('dashboard');
+        showToast('Welcome to the Web Portal Prototype!', 'ok');
+      } catch (err) {
+        if (/expired|invalid or expired secure token|member record changed/i.test(String(err.message))) {
+          localStorage.removeItem('upCircuitProtoSession'); sessionToken = '';
+        }
+        $('otpIntro').className = 'notice error'; $('otpIntro').textContent = err.message;
+      } finally { setBusy($('verifyCodeBtn'), false, 'Verifying…', 'Open my portal'); }
+    });
+    $('topRefreshBtn').addEventListener('click', async () => {
+      try { renderPortal(await callServer('getPortalData', sessionToken)); showToast('Synced!', 'ok'); }
+      catch (err) { showToast(err.message, 'err'); }
+    });
+    $('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('upCircuitProtoSession');
+      sessionToken = ''; portalData = null; f2Loaded = false;
+      $('appShell').classList.add('hidden'); $('loginView').classList.remove('hidden');
+      $('otpForm').classList.add('hidden'); $('identityForm').reset(); $('otpForm').reset();
+      $('otpIntro').className = 'notice'; $('otpIntro').textContent = 'Enter your Student Number and official UP/EEE email first.';
+    });
+
+    async function init() {
+      try {
+        const [mRes, pRes] = await Promise.allSettled([
+          callServer('getPortalMeta'),
+          sessionToken ? callServer('getPortalData', sessionToken) : Promise.resolve(null),
+        ]);
+        if (mRes.status !== 'fulfilled') throw mRes.reason;
+        meta = mRes.value;
+        $('orgName').textContent = meta.orgName || 'UP Circuit';
+        $('semesterBadge').textContent = `${meta.currentSemester || 'Current'}${meta.academicYear ? ' · AY ' + meta.academicYear : ''}`;
+        if (meta.renewalDeadline) { $('deadlineBadge').textContent = 'Deadline: ' + meta.renewalDeadline; $('deadlineBadge').classList.remove('hidden'); }
+        configureLink($('newMemberLink'), meta.newMemberFormUrl);
+        configureLink($('paymentLink'), meta.paymentInstructionsUrl);
+        if (sessionToken && pRes.status === 'fulfilled' && pRes.value) {
+          renderPortal(pRes.value);
+          navigate('dashboard');
+        } else if (sessionToken && pRes.status === 'rejected') {
+          localStorage.removeItem('upCircuitProtoSession'); sessionToken = '';
+        }
+      } catch (err) {
+        $('otpIntro').className = 'notice error';
+        $('otpIntro').textContent = err.message;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
