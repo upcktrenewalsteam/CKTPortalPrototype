@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal | V6.2.10 Prototype</title>
+  <title>UP Circuit Membership Portal | V6.2.11 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -583,6 +583,22 @@
       color: var(--heading-ink); margin-bottom: 4px;
     }
     .pay-fee-box strong { color: var(--heading-ink); font-weight: 700; }
+    .pay-fee-box.active-tier { border-color: #16a34a; background: var(--req-done-bg); }
+    .pay-fee-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tier-badge { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #16a34a; color: #ffffff; letter-spacing: .02em; }
+    details.pay-accordion { border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface-subtle); padding: 10px 13px; }
+    details.pay-accordion summary { cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; color: var(--heading-ink); }
+    details.pay-accordion .pay-fee-box { margin-top: 8px; border-style: solid; border-width: 1px; }
+    .nda-legal-box { max-height: 260px; overflow-y: auto; padding: 15px 17px; margin-bottom: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-subtle); font-size: 13px; line-height: 1.58; color: var(--nda-ink); }
+    .nda-legal-box h4 { margin: 0 0 8px; font-size: 14px; color: var(--heading-ink); }
+    .nda-legal-box p { margin: 0 0 9px; }
+    .nda-legal-box ul { margin: 4px 0 9px; padding-left: 20px; }
+    .nda-legal-box li { margin-bottom: 3px; }
+    .nda-legal-box a { color: var(--accent-ink); font-weight: 600; }
+    .nda-sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); text-align: center; font-size: 12px; }
+    .nda-sig-img { max-height: 54px; max-width: 180px; object-fit: contain; display: block; margin: 4px auto; }
+    .nda-sig-line { border-top: 1px solid var(--ink); width: 78%; margin: 6px auto 4px; }
+    @media (max-width: 900px) { .nda-sig-grid { grid-template-columns: 1fr; } }
     .pay-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .pay-card {
       padding: 13px 14px; border-radius: 13px;
@@ -1148,7 +1164,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.10</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.11</span>
       </div>
       <h1>UP Circuit Membership Portal</h1>
       <p>Welcome, Circuiteer! Renew, apply as a new member, answer division queries, upload resubmissions, and manage your profile, all right inside this website. Circuit Hayt!</p>
@@ -1283,7 +1299,7 @@
 
         <h3>UP Circuit Constitution 2015: Article III, Section 7</h3>
         <div class="nda-box" style="max-height:210px;">
-          <strong>UP Circuit Constitution 2015:</strong> <a href="https://tinyurl.com/CKT2015Constitution" target="_blank" rel="noopener">https://tinyurl.com/CKT2015Constitution ↗</a><br><br>
+          <strong>UP Circuit Constitution 2015:</strong> <a id="f1bConstLink" href="https://tinyurl.com/CKT2015Constitution" target="_blank" rel="noopener">https://tinyurl.com/CKT2015Constitution ↗</a><br><br>
           <strong>Duties and Responsibilities of Members</strong><br>
           The following are the duties and responsibilities of all members:<br><br>
           <strong>A.</strong> Every member shall know, abide by, and uphold this Constitution.<br><br>
@@ -1304,7 +1320,7 @@
         <div class="choice-cards single" style="margin-bottom:6px;">
           <label class="choice-card selected" id="f1bCardIntentYes">
             <input type="radio" name="f1bIntent" value="Yes" checked>
-            <div><strong>Yes, I am proceeding</strong><div class="tiny">Proceed with your new-member application and reaffirmation</div></div>
+            <div><strong>Yes, I am proceeding</strong><div class="tiny">Proceed with your new member application and reaffirmation</div></div>
           </label>
         </div>
         <p class="tiny" style="margin:0 0 14px;">Unable to proceed this semester? Please message the Renewals Core Team so we can note your status.</p>
@@ -1484,13 +1500,11 @@
         <h2>Step 4: NDA &amp; Uploads</h2>
 
         <h3>Non-Disclosure Agreement (NDA)</h3>
-        <div class="nda-box">
-          <strong>UP Circuit Member Non-Disclosure Agreement (<span id="f1bNdaVer">—</span>)</strong><br><br>
-          <span id="f1bNdaText">Loading NDA…</span>
-        </div>
+        <div id="f1bNdaBox" class="nda-legal-box">Loading NDA…</div>
+        <p class="tiny" style="margin:0 0 6px;">For <strong>III. LIABILITY</strong>, see the <a id="f1bCodLink" href="https://docs.google.com/document/d/1Bsw-DLu-QIOcXEbISeT7azm4fN3MIng3hyHL5W3AvKQ/edit?usp=sharing" target="_blank" rel="noopener">UP Circuit Code of Discipline ↗</a>.</p>
         <label class="check-row">
           <input id="f1bNda" type="checkbox">
-          <span>I agree to the UP Circuit Non-Disclosure Agreement above. <span class="req-star">*</span></span>
+          <span>I agree to sign as the <strong>RECEIVING PARTY</strong> to the Non-Disclosure Agreement above. <span class="req-star">*</span></span>
         </label>
 
         <h3>Academic Proof (Form 5 / Form 5A)</h3>
@@ -1588,7 +1602,7 @@
           <button id="sidebarBoltBtn" class="brand-bolt-btn" type="button" aria-label="UP Circuit Portal" title="UP Circuit Portal"><span class="bolt-ico" aria-hidden="true">⚡</span><span class="open-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg></span></button>
           <div class="brand-text">
             <div class="brand-title">UP Circuit Portal</div>
-            <div id="sidebarSem" class="brand-sub">V6.2.10 Prototype</div>
+            <div id="sidebarSem" class="brand-sub">V6.2.11 Prototype</div>
           </div>
         </div>
         <button id="railCollapseBtn" class="rail-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
@@ -1743,53 +1757,90 @@
               <span id="renewIdBadge" class="pill gray">ID status</span>
             </div>
 
-            <div id="renewIdentityStrip" class="info-grid" style="margin-bottom:14px;"></div>
-
-            <label class="check-row">
-              <input id="rConstitution" type="checkbox">
-              <span>I have read and reaffirm my duties and responsibilities under <strong>Article III, Section 7</strong> of the 2015 UP Circuit Constitution. <span class="req-star">*</span></span>
-            </label>
-
-            <label class="field-lbl">Renewal Intent <span class="req-star">*</span></label>
-            <div class="choice-cards">
-              <label class="choice-card selected" id="cardIntentYes">
-                <input type="radio" name="rIntent" value="Yes" checked>
-                <div><strong>Yes, I am renewing</strong><div class="tiny">Proceed to category, NDA, Form 5 &amp; payment</div></div>
-              </label>
-              <label class="choice-card" id="cardIntentNo">
-                <input type="radio" name="rIntent" value="No">
-                <div><strong>No, not renewing this sem</strong><div class="tiny">Skips NDA, Form 5, ID &amp; payment</div></div>
-              </label>
+            <div class="progress-wrap" style="margin-top:4px;">
+              <div class="progress-meta"><span id="rStepMeta">Step 1 of 3</span><span id="rStepPct">33%</span></div>
+              <div class="progress-track"><div id="rProgressBar" class="progress-fill" style="width:33%"></div></div>
             </div>
 
-            <div id="branchNo" class="hidden">
-              <div class="form-2col">
-                <div>
-                  <label class="field-lbl" for="rReason">Reason for Not Renewing <span class="req-star">*</span></label>
-                  <select id="rReason">
-                    <option value="">Select reason</option>
-                    <option>Academic Workload</option>
-                    <option>Personal circumstances</option>
-                    <option>Financial reasons</option>
-                    <option>Currently cross-enrolled</option>
-                    <option>LOA / Not enrolled</option>
-                    <option>Graduating / Completing requirements</option>
-                    <option>Other</option>
-                  </select>
+            <div class="stepper" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px;">
+              <div id="rInd1" class="step active"><span class="step-dot">1</span><span class="step-label">Intent &amp;<br>Constitution</span></div>
+              <div id="rInd2" class="step"><span class="step-dot">2</span><span class="step-label">Membership<br>&amp; NDA</span></div>
+              <div id="rInd3" class="step"><span class="step-dot">3</span><span class="step-label">Uploads &amp;<br>Payment</span></div>
+            </div>
+
+            <div id="rInlineErr" class="notice error hidden" role="alert"></div>
+
+            <!-- RENEWAL STEP 1 -->
+            <div id="rStep1" class="r-step">
+              <div id="renewIdentityStrip" class="info-grid" style="margin-bottom:14px;"></div>
+
+              <h3>UP Circuit Constitution 2015: Article III, Section 7</h3>
+              <div class="nda-box" style="max-height:210px;">
+                <strong>UP Circuit Constitution 2015:</strong> <a id="rConstLink" href="https://tinyurl.com/CKT2015Constitution" target="_blank" rel="noopener">https://tinyurl.com/CKT2015Constitution ↗</a><br><br>
+                <strong>Duties and Responsibilities of Members</strong><br>
+                The following are the duties and responsibilities of all members:<br><br>
+                <strong>A.</strong> Every member shall know, abide by, and uphold this Constitution.<br><br>
+                <strong>B.</strong> Every resident and honorary member, with the exception of the President and the Executive Vice President, shall be part of at least one (1) division. All members who reaffirmed their membership shall participate in the activities and fulfill the duties set by the division(s) he/she is part of.<br><br>
+                <strong>C.</strong> All members who are part of a steering committee or an elected officer of the Organization shall fulfill the duties of the said role as stated in this Constitution.<br><br>
+                <strong>D.</strong> Every member who reaffirmed his/her membership is required to be aware and to attend every General Assembly meeting, as well as any division and/or steering committee meeting, to which he/she is a member of.<br><br>
+                <strong>E.</strong> Every member is expected to participate in the activities of the Organization.<br><br>
+                <strong>F.</strong> Every member has the duty to settle all monetary obligations to the Organization.<br><br>
+                <strong>G.</strong> No member shall dishonor the Organization.
+              </div>
+              <label class="check-row">
+                <input id="rConstitution" type="checkbox">
+                <span>I have read and reaffirm my duties and responsibilities under <strong>Article III, Section 7</strong> of the 2015 UP Circuit Constitution. <span class="req-star">*</span></span>
+              </label>
+
+              <label class="field-lbl">Renewal Intent <span class="req-star">*</span></label>
+              <div class="choice-cards">
+                <label class="choice-card selected" id="cardIntentYes">
+                  <input type="radio" name="rIntent" value="Yes" checked>
+                  <div><strong>Yes, I am renewing</strong><div class="tiny">Proceed to category, NDA, Form 5 &amp; payment</div></div>
+                </label>
+                <label class="choice-card" id="cardIntentNo">
+                  <input type="radio" name="rIntent" value="No">
+                  <div><strong>No, not renewing this sem</strong><div class="tiny">Skips NDA, Form 5, ID &amp; payment</div></div>
+                </label>
+              </div>
+
+              <div id="branchNo" class="hidden">
+                <div class="form-2col">
+                  <div>
+                    <label class="field-lbl" for="rReason">Reason for Not Renewing <span class="req-star">*</span></label>
+                    <select id="rReason">
+                      <option value="">Select reason</option>
+                      <option>Academic Workload</option>
+                      <option>Personal circumstances</option>
+                      <option>Financial reasons</option>
+                      <option>Currently cross-enrolled</option>
+                      <option>LOA / Not enrolled</option>
+                      <option>Graduating / Completing requirements</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="rReturn">Do you intend to return next semester? <span class="req-star">*</span></label>
+                    <select id="rReturn">
+                      <option value="">Select option</option>
+                      <option>Yes</option>
+                      <option>Unsure</option>
+                      <option>No</option>
+                    </select>
+                  </div>
                 </div>
-                <div>
-                  <label class="field-lbl" for="rReturn">Do you intend to return next semester? <span class="req-star">*</span></label>
-                  <select id="rReturn">
-                    <option value="">Select option</option>
-                    <option>Yes</option>
-                    <option>Unsure</option>
-                    <option>No</option>
-                  </select>
-                </div>
+                <label class="field-lbl" for="rCommentsNo">Comments <span class="opt-tag">Optional</span></label>
+                <textarea id="rCommentsNo" placeholder="Anything you'd like the Renewals Core Team to note?"></textarea>
+                <label class="check-row">
+                  <input id="rCertNo" type="checkbox">
+                  <span>I certify that the information provided above is true and accurate. <span class="req-star">*</span></span>
+                </label>
               </div>
             </div>
 
-            <div id="branchYes">
+            <!-- RENEWAL STEP 2 -->
+            <div id="rStep2" class="r-step hidden">
+              <h3>Membership &amp; Division</h3>
               <div class="form-2col">
                 <div>
                   <label class="field-lbl" for="rCategory">Membership Category <span class="req-star">*</span></label>
@@ -1815,15 +1866,16 @@
               </div>
 
               <h3>Non-Disclosure Agreement (NDA)</h3>
-              <div class="nda-box">
-                <strong>UP Circuit Member Non-Disclosure Agreement (<span id="ndaVerText">—</span>)</strong><br><br>
-                <span id="ndaBodyText">Loading NDA…</span>
-              </div>
+              <div id="rNdaBox" class="nda-legal-box">Loading NDA…</div>
+              <p class="tiny" style="margin:0 0 6px;">For <strong>III. LIABILITY</strong>, see the <a id="rCodLink" href="https://docs.google.com/document/d/1Bsw-DLu-QIOcXEbISeT7azm4fN3MIng3hyHL5W3AvKQ/edit?usp=sharing" target="_blank" rel="noopener">UP Circuit Code of Discipline ↗</a>.</p>
               <label class="check-row">
                 <input id="rNda" type="checkbox">
-                <span>I agree to the UP Circuit Non-Disclosure Agreement above. <span class="req-star">*</span></span>
+                <span>I agree to sign as the <strong>RECEIVING PARTY</strong> to the Non-Disclosure Agreement above. <span class="req-star">*</span></span>
               </label>
+            </div>
 
+            <!-- RENEWAL STEP 3 -->
+            <div id="rStep3" class="r-step hidden">
               <h3>Academic Proof (Form 5 / Form 5A)</h3>
               <div class="form-2col">
                 <div>
@@ -1854,6 +1906,7 @@
               <h3>Payment Details</h3>
               <div id="rProbiWaiverBox" class="notice success hidden"><strong>Probationary Applicant (ProbiApp) Fee Waiver Applied!</strong> No payment proof or amount is required.</div>
               <div id="rPaymentFields">
+                <p class="tiny" style="margin:0 0 6px;">Kindly settle your renewals fee first before submitting.</p>
                 <div id="rPaymentInfoBox" class="pay-panel hidden"></div>
                 <div class="form-2col">
                   <div>
@@ -1878,19 +1931,23 @@
                   <div id="rReceiptStatus" class="file-status"></div>
                 </div>
               </div>
+
+              <label class="field-lbl" for="rComments">Questions, comments, or suggestions <span class="opt-tag">Optional</span></label>
+              <textarea id="rComments" placeholder="Anything you'd like the Renewals Core Team to note?"></textarea>
+
+              <label class="check-row">
+                <input id="rCert" type="checkbox">
+                <span>I certify that all information and attachments submitted above are true and accurate. <span class="req-star">*</span></span>
+              </label>
             </div>
 
-            <label class="field-lbl" for="rComments">Questions, comments, or suggestions <span class="opt-tag">Optional</span></label>
-            <textarea id="rComments" placeholder="Anything you'd like the Renewals Core Team to note?"></textarea>
-
-            <label class="check-row">
-              <input id="rCert" type="checkbox">
-              <span>I certify that all information and attachments submitted above are true and accurate. <span class="req-star">*</span></span>
-            </label>
-
-            <div class="actions">
-              <button id="submitRenewBtn" class="primary" type="submit">Submit Renewal</button>
-              <a id="renewPaymentLink" class="button-link ghost hidden" target="_blank" rel="noopener">View Payment Instructions ↗</a>
+            <div class="actions" style="justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:14px;margin-top:16px;">
+              <button id="rPrevBtn" class="ghost" type="button">← Back</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a id="renewPaymentLink" class="button-link ghost compact hidden" target="_blank" rel="noopener">Payment Info ↗</a>
+                <button id="rNextBtn" class="primary" type="button">Next Step →</button>
+                <button id="submitRenewBtn" class="primary hidden" type="submit">Submit Renewal</button>
+              </div>
             </div>
             <div id="renewSubmitMsg" class="muted" style="margin-top:8px;"></div>
           </form>
@@ -1900,7 +1957,7 @@
         <section id="view-queries" class="view hidden">
           <div id="f2LockedCard" class="card hidden">
             <h2>Division Queries</h2>
-            <div class="notice warn"><strong>Locked until Phase 1 is cleared.</strong> Finish your renewal (and wait for payment/ID verification) or get your new-member application approved first to unlock this page.</div>
+            <div class="notice warn"><strong>Locked until Phase 1 is cleared.</strong> Finish your renewal (and wait for payment/ID verification) or get your new member application approved first to unlock this page.</div>
             <button class="primary" data-goto="renew" type="button">Go to Renewals</button>
           </div>
 
@@ -2186,7 +2243,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.10 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.11 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2514,6 +2571,71 @@
     }
     $('qrModalCloseBtn').addEventListener('click', () => $('qrModal').classList.add('hidden'));
     $('qrModal').addEventListener('click', e => { if (e.target === $('qrModal')) $('qrModal').classList.add('hidden'); });
+    function formatOrdinalLegalDate(iso) {
+      const s = formatDateIsoClient(iso);
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return 'TBA';
+      const yr = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const mod100 = d % 100;
+      const suf = (mod100 >= 11 && mod100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[d % 10] || 'th');
+      return `${d}${suf} day of ${months[mo - 1]} ${yr}`;
+    }
+    function renderNdaHtml(containerId, partyLabel) {
+      const box = $(containerId);
+      if (!box) return;
+      const sem = escapeHtml(meta.ndaVersion || meta.currentSemester || 'Current');
+      const effDate = escapeHtml(meta.earlyStart ? formatOrdinalLegalDate(meta.earlyStart) : 'the first day of renewals');
+      const vp = escapeHtml(meta.ndaVpName || 'JESWIN B. ARCEO');
+      const codUrl = safeUrl(meta.ndaCodeOfDisciplineUrl || 'https://docs.google.com/document/d/1Bsw-DLu-QIOcXEbISeT7azm4fN3MIng3hyHL5W3AvKQ/edit?usp=sharing');
+      const sigImg = safeUrl(meta.ndaSignatureImageUrl || '');
+      const codHtml = codUrl ? `<a href="${escapeHtml(codUrl)}" target="_blank" rel="noopener">Code of Discipline</a>` : 'Code of Discipline';
+      const sigHtml = sigImg ? `<img class="nda-sig-img" src="${escapeHtml(sigImg)}" alt="VP Membership signature" loading="lazy">` : '';
+      box.innerHTML = `
+        <h4>${sem} Non-Disclosure Agreement</h4>
+        <p><strong><em>KNOW ALL MEN BY THESE PRESENTS:</em></strong></p>
+        <p>The Non-Disclosure Agreement is made effective this <strong><u>${effDate}</u></strong> until the next semester's first day of renewals.</p>
+        <p><strong>BETWEEN:</strong> U.P. CIRCUIT (the "Disclosing Party"), a non-profit student organization duly recognized by the College of Engineering in the University of the Philippines Diliman represented herein by its VICE PRESIDENT for the Membership Division, <strong>${vp}</strong>; and hereinafter referred to as the "ORGANIZATION";</p>
+        <p><strong>AND:</strong> <strong>${escapeHtml(partyLabel)}</strong> (the "Receiving Party"), a student taking up an undergraduate course in the University of the Philippines Diliman; and hereinafter referred to as the "MEMBER".</p>
+        <p>The ORGANIZATION has requested and the MEMBER agrees that the MEMBER will protect the Confidential materials and information which may be disclosed between the ORGANIZATION and the MEMBER. Therefore, the parties agree as follows:</p>
+        <p><strong>I. CONFIDENTIAL INFORMATION.</strong> The term "Confidential Information" means any information and materials which is proprietary to the ORGANIZATION, whether or not owned or developed by the ORGANIZATION, and which the MEMBER may obtain through any direct or indirect contact with the ORGANIZATION. This also covers other forms of sensitive and/or "Confidential Information" as defined by the Executive Board in subsequent memoranda. The nature of the information and the manner of disclosure are such that a reasonable person would understand it to be confidential.</p>
+        <p><strong>A. "Confidential Information" includes but is not limited to the information relating to the following:</strong></p>
+        <ul>
+          <li>UP Circuit's Division and Events Handbooks</li>
+          <li>UP Circuit's Academic Drive and Non-freshie Review Materials</li>
+          <li>UP Circuit's Members' Personal Information (Names, Addresses, Contact Information, and the like) and all databases and documents that contain such</li>
+          <li>Intricacies of UP Circuit's Application Process (e.g. Application Process Handbook, Grading System, Final Rites, Applicants' Personal Information)</li>
+          <li>UP Circuit's Division Databases containing information on logistics, company partners, organization partners, suppliers, customers, alumni members, and all documents containing such.</li>
+          <li>Emails of the UP Circuit External Affairs Gmail account and the information contained therein</li>
+          <li>UP Circuit's Publicity Creative Assets (e.g. Pub Drive, Branding Kits)</li>
+          <li>UP Circuit's Internal Pending Cases (e.g. persons involved, matters that must be resolved within the ORGANIZATION)</li>
+        </ul>
+        <p><strong>B. "Confidential Information" excludes:</strong></p>
+        <ul>
+          <li>Own opinions on organizational matters without the disclosure of confidential information</li>
+          <li>Matters of public knowledge disclosed by the organization.</li>
+          <li>Information disclosed by the member with prior consent from the Executive Board and the concerned body.</li>
+        </ul>
+        <p><strong>II. PROTECTION OF CONFIDENTIAL INFORMATION.</strong> The MEMBER understands and acknowledges that the confidential information may contain personal and sensitive data concerning individuals within the ORGANIZATION and has been developed or obtained by the ORGANIZATION by investing significant time and effort. Confidential Information is a valuable and special asset of the ORGANIZATION which provides the ORGANIZATION with a competitive advantage and needs to be protected from improper disclosure. The MEMBER shall hold the information in confidence and not disclose any confidential information to non-members.</p>
+        <p><strong>III. LIABILITY.</strong> If the ORGANIZATION determines that the MEMBER has breached any provision of this agreement, the ORGANIZATION may, in its sole and absolute discretion, refer the matter to the ${codHtml} for action in accordance with the laws set by the ORGANIZATION.</p>
+        <p><strong>IV. TERMINATION.</strong> This Agreement is terminated once the next semester's renewal period begins. Upon termination, the Executive Board and/or concerning body shall remove all members' access to the confidential information. The MEMBER shall also delete or surrender any copy he or she possesses to the Executive Board.</p>
+        <p>The Agreement shall take effect immediately upon signing and both parties agree to the terms and conditions set forth in this Agreement demonstrated throughout their signatures below. The validity of this agreement shall be governed by the laws of the Republic of the Philippines.</p>
+        <div class="nda-sig-grid">
+          <div><div><strong>THE DISCLOSING PARTY</strong></div>${sigHtml}<div class="nda-sig-line"></div><div><strong>${vp}</strong></div><div>U.P. Circuit, Vice President for Membership Division</div></div>
+          <div><div><strong>THE RECEIVING PARTY</strong></div><div style="height:28px;"></div><div class="nda-sig-line"></div><div>Signature over Printed Name</div><div><em>(Agreed electronically via checkbox below)</em></div></div>
+        </div>`;
+    }
+    function currentRenewalTierKey() {
+      const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' });
+      const eStart = formatDateIsoClient(meta.earlyStart);
+      const eEnd = formatDateIsoClient(meta.earlyEnd);
+      const rStart = formatDateIsoClient(meta.regularStart || (meta.earlyEnd ? computeNextDayIsoClient(meta.earlyEnd) : ''));
+      const rEnd = formatDateIsoClient(meta.renewalDeadline);
+      if (eStart && eEnd && todayIso >= eStart && todayIso <= eEnd) return 'early';
+      if (rStart && rEnd && todayIso >= rStart && todayIso <= rEnd) return 'regular';
+      if (rEnd && todayIso > rEnd) return 'late';
+      return '';
+    }
     function formatFeeLineHtml(rawLine) {
       const safe = escapeHtml(rawLine);
       return safe.replace(/((?:Waived\s*\(\s*)?(?:\bPHP\s*|\bPhp\s*|₱\s*)(?:[\d,]+(?:\.\d{1,2})?|_+)(?:\s*\))?)/g, '<strong>$1</strong>');
@@ -2530,14 +2652,27 @@
         return;
       }
       let out = '';
+      const activeTier = currentRenewalTierKey();
+      const extraFees = [];
       feeItems.forEach(fi => {
+        const mLow = String(fi.method || '').toLowerCase();
+        const isExtra = mLow.includes('downpayment') || mLow.includes('late');
+        const isTierMatch = (activeTier === 'early' && mLow.includes('early'))
+          || (activeTier === 'regular' && mLow.includes('regular'))
+          || (activeTier === 'late' && mLow.includes('late'));
         const lines = String(fi.instructions || '').split('|').map(s => s.trim()).filter(Boolean);
-        out += `<div class="pay-fee-box">
-          <div class="pay-fee-title">${escapeHtml(fi.method)}${fi.accountName ? ': ' + escapeHtml(fi.accountName) : ''}</div>
+        const badge = isTierMatch ? '<span class="tier-badge">Active Now</span>' : '';
+        const cardHtml = `<div class="pay-fee-box${isTierMatch ? ' active-tier' : ''}">
+          <div class="pay-fee-title"><span>${escapeHtml(fi.method)}${fi.accountName ? ': ' + escapeHtml(fi.accountName) : ''}</span>${badge}</div>
           ${lines.map(l => `<div>• ${formatFeeLineHtml(l)}</div>`).join('')}
           ${fi.notes ? `<div class="tiny" style="margin-top:4px;">${escapeHtml(fi.notes)}</div>` : ''}
         </div>`;
+        if (isExtra && !isTierMatch) extraFees.push(cardHtml);
+        else out += cardHtml;
       });
+      if (extraFees.length) {
+        out += `<details class="pay-accordion"><summary>Late renewals &amp; downpayment rules</summary>${extraFees.join('')}</details>`;
+      }
       if (methodItems.length) {
         out += '<div class="pay-cards-grid">' + methodItems.map(it => {
           const qrSrc = safeUrl(it.qrUrl);
@@ -2826,7 +2961,7 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.10 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.11 Prototype`;
       const displayName = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarUser').textContent = displayName;
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
@@ -2870,7 +3005,7 @@
       $('welcomeName').textContent = 'Hello, ' + (m.preferredName || m.fullName || 'Circuiteer') + '!';
       const isNew = data.phase1Path === 'new_member';
       let msg = isNew
-        ? `Your new-member application covers Phase 1 for ${data.semester} (Application Batch: ${m.applicationBatch || '—'}). Head to Division Queries once approved.`
+        ? `Your new member application covers Phase 1 for ${data.semester} (Application Batch: ${m.applicationBatch || '—'}). Head to Division Queries once approved.`
         : `Complete your ${data.semester} reaffirmation right inside this portal.`;
       if (data.lifecycle === 'Alumni') msg = 'You are recorded as Alumni. Semester renewal is not required.';
       else if (data.lifecycle === 'Inactive') msg = 'You are recorded as Inactive (2+ missed regular semesters). Submitting your renewal acts as your reactivation request.';
@@ -2935,14 +3070,15 @@
         $('renewBlockedMsg').textContent = paused
           ? 'In-portal renewals are currently paused. Please use the fallback Google Form 1A link in the banner above.'
           : data.lifecycle === 'Alumni' ? 'You are recorded as Alumni. No renewal needed.'
-          : isNew ? `Your new-member application covers Phase 1 for ${data.semester}.`
+          : isNew ? `Your new member application covers Phase 1 for ${data.semester}.`
           : `Already submitted! Current standing: ${data.standing}. Use Resubmissions if you need to upload a late Form 5, balance proof, or replacement ID.`;
       } else {
         $('renewalForm').classList.remove('hidden');
         $('renewBlockedCard').classList.add('hidden');
         $('renewFormHeading').textContent = `${data.semester} Reaffirmation`;
-        $('ndaVerText').textContent = data.ndaVersion || meta.ndaVersion || data.semester;
-        $('ndaBodyText').textContent = data.ndaText || meta.ndaText || DEFAULT_NDA;
+        if (meta.constitutionUrl && safeUrl(meta.constitutionUrl)) { $('rConstLink').href = safeUrl(meta.constitutionUrl); $('rConstLink').textContent = meta.constitutionUrl + ' ↗'; }
+        if (meta.ndaCodeOfDisciplineUrl && safeUrl(meta.ndaCodeOfDisciplineUrl)) $('rCodLink').href = safeUrl(meta.ndaCodeOfDisciplineUrl);
+        renderNdaHtml('rNdaBox', 'RENEWED MEMBER');
         $('renewIdentityStrip').innerHTML = [
           ['Full Name', escapeHtml(m.fullName)], ['Student No.', escapeHtml(m.studentNo)],
           ['UP Mail', escapeHtml(m.email)], ['App Batch', escapeHtml(m.applicationBatch || '—')],
@@ -2969,6 +3105,7 @@
           $('rIdLabel').innerHTML = 'Upload UP ID / Valid ID <span class="req-star">*</span>';
         }
         syncRenewBranchUi();
+        showRStep(1);
         renderPaymentInfoPanel('rPaymentInfoBox', '1a');
         configureLink($('renewPaymentLink'), meta.paymentInstructionsUrl);
       }
@@ -3031,20 +3168,58 @@
     $('fbLink2').addEventListener('click', () => openFallbackUrl('getPrefilledForm2Url', 'form2Url'));
     $('fbLink3').addEventListener('click', () => openFallbackUrl('getPrefilledForm3Url', 'requirementsFormUrl'));
 
-    // ==================== FORM 1A RENEWAL LOGIC ====================
+    // ==================== FORM 1A RENEWAL LOGIC (3-STEP MINI-STEPPER) ====================
+    let rStep = 1;
+    function rIntentVal() { return document.querySelector('input[name="rIntent"]:checked').value; }
+    function showRErr(msg) {
+      $('rInlineErr').textContent = msg;
+      $('rInlineErr').classList.remove('hidden');
+      $('rInlineErr').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function showRStep(stepNum) {
+      rStep = stepNum;
+      $('rInlineErr').classList.add('hidden');
+      const isNo = rIntentVal() === 'No';
+      for (let i = 1; i <= 3; i++) {
+        $('rStep' + i).classList.toggle('hidden', i !== stepNum);
+        const ind = $('rInd' + i);
+        ind.className = 'step' + (i < stepNum ? ' done' : (i === stepNum ? ' active' : ''));
+        ind.querySelector('.step-dot').textContent = i < stepNum ? '✓' : String(i);
+      }
+      const pct = isNo ? 100 : Math.round((stepNum / 3) * 100);
+      $('rStepMeta').textContent = isNo ? 'Not Renewing Notice' : `Step ${stepNum} of 3`;
+      $('rStepPct').textContent = pct + '%';
+      $('rProgressBar').style.width = pct + '%';
+      $('rPrevBtn').disabled = stepNum <= 1;
+      $('rNextBtn').classList.toggle('hidden', isNo || stepNum >= 3);
+      $('submitRenewBtn').classList.toggle('hidden', !(isNo || stepNum === 3));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     function syncRenewBranchUi() {
-      const intent = document.querySelector('input[name="rIntent"]:checked').value;
-      const isYes = intent === 'Yes';
+      const isYes = rIntentVal() === 'Yes';
       $('cardIntentYes').classList.toggle('selected', isYes);
       $('cardIntentNo').classList.toggle('selected-warn', !isYes);
       $('cardIntentNo').classList.toggle('selected', false);
-      $('branchYes').classList.toggle('hidden', !isYes);
       $('branchNo').classList.toggle('hidden', isYes);
-
       const isProbi = isProbiCat($('rCategory').value);
       $('rProbiWaiverBox').classList.toggle('hidden', !isProbi);
       $('rPaymentFields').classList.toggle('hidden', isProbi);
+      if (!isYes && rStep > 1) showRStep(1);
+      else showRStep(rStep);
     }
+    $('rPrevBtn').addEventListener('click', () => { if (rStep > 1) showRStep(rStep - 1); });
+    $('rNextBtn').addEventListener('click', () => {
+      $('rInlineErr').classList.add('hidden');
+      if (rStep === 1) {
+        if (!$('rConstitution').checked) return showRErr('Confirm your duties under Article III, Section 7 of the 2015 UP Circuit Constitution.');
+        showRStep(2);
+      } else if (rStep === 2) {
+        if (!$('rCategory').value) return showRErr('Select your membership category.');
+        if (!$('rDiv1').value) return showRErr('Select your 1st Division.');
+        if (!$('rNda').checked) return showRErr('Read and agree to sign the Non-Disclosure Agreement.');
+        showRStep(3);
+      }
+    });
     document.querySelectorAll('input[name="rIntent"]').forEach(r => r.addEventListener('change', syncRenewBranchUi));
     $('rCategory').addEventListener('change', syncRenewBranchUi);
     bindPortalUpload('rForm5File', 'rForm5Status', 'rForm5', 'Form5');
@@ -3053,8 +3228,9 @@
 
     $('renewalForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const intent = rIntentVal();
+      if (intent === 'Yes' && rStep < 3) { $('rNextBtn').click(); return; }
       if (portalUploadsBusy > 0) { showToast('Please wait for your file upload to finish first.', 'err'); return; }
-      const intent = document.querySelector('input[name="rIntent"]:checked').value;
       const btn = $('submitRenewBtn'), msgEl = $('renewSubmitMsg');
       setBusy(btn, true, 'Submitting…', 'Submit Renewal');
       showMsg(msgEl, '');
@@ -3062,7 +3238,7 @@
         const res = await callServer('submitInPortalRenewal', currentToken(), {
           renewalIntent: intent,
           constitutionConfirmed: $('rConstitution').checked,
-          certified: $('rCert').checked,
+          certified: intent === 'No' ? $('rCertNo').checked : $('rCert').checked,
           reasonNotRenewing: $('rReason').value,
           returnIntent: $('rReturn').value,
           membershipCategory: $('rCategory').value,
@@ -3077,7 +3253,7 @@
           paymentMode: $('rPayMode').value,
           referenceNo: '',
           receiptUploadRef: portalUploadRefs.rReceipt || '',
-          comments: $('rComments').value,
+          comments: intent === 'No' ? $('rCommentsNo').value : $('rComments').value,
         });
         delete portalUploadRefs.rForm5; delete portalUploadRefs.rId; delete portalUploadRefs.rReceipt;
         ['rForm5Status','rIdStatus','rReceiptStatus'].forEach(id => $(id).textContent = '');
@@ -3276,8 +3452,9 @@
       $('f1bBatchBadge').textContent = `Batch: ${meta.previousRegularSemester || '—'}`;
       $('f1bSemInfo').textContent = meta.currentSemester || '—';
       $('f1bBatchInfo').textContent = meta.previousRegularSemester || '—';
-      $('f1bNdaVer').textContent = meta.ndaVersion || meta.currentSemester || 'Current';
-      $('f1bNdaText').textContent = meta.ndaText || DEFAULT_NDA;
+      if (meta.constitutionUrl && safeUrl(meta.constitutionUrl)) { $('f1bConstLink').href = safeUrl(meta.constitutionUrl); $('f1bConstLink').textContent = meta.constitutionUrl + ' ↗'; }
+      if (meta.ndaCodeOfDisciplineUrl && safeUrl(meta.ndaCodeOfDisciplineUrl)) $('f1bCodLink').href = safeUrl(meta.ndaCodeOfDisciplineUrl);
+      renderNdaHtml('f1bNdaBox', 'NEW MEMBER');
       syncF1BHeroDates();
       renderPaymentInfoPanel('f1bPaymentInfoBox', '1b');
       configureLink($('f1bPaymentLink'), meta.paymentInstructionsUrl);
