@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal — V6.2.6 Prototype</title>
+  <title>UP Circuit Membership Portal — V6.2.8 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -309,7 +309,7 @@
     .hero p { margin: 0; max-width: 720px; color: rgba(255,255,255,.92); line-height: 1.55; }
     .login-grid { display: grid; grid-template-columns: .94fr 1.06fr; gap: 18px; margin-top: 18px; align-items: start; }
 
-    /* ================== APP SHELL (SIDEBAR + HAMBURGER) ================== */
+    /* ================== APP SHELL (GEMINI-STYLE COLLAPSIBLE SIDEBAR) ================== */
     .app-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
     .sidebar {
       width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
@@ -317,23 +317,48 @@
       color: #e8f1fa; display: flex; flex-direction: column;
       position: fixed; inset: 0 auto 0 0; height: 100vh; height: 100dvh; z-index: 60;
       box-shadow: var(--sidebar-shadow);
-      transition: transform .24s ease;
+      transition: width .24s cubic-bezier(.22, 1, .36, 1), transform .24s ease;
     }
-    .sidebar-brand { padding: 20px 18px 16px; border-bottom: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; color: #fff; letter-spacing: -.02em; line-height: 1.2; }
-    .brand-sub { font-size: 11px; color: rgba(226,238,252,.78); margin-top: 3px; font-weight: 600; }
+    .sidebar-brand {
+      padding: 16px 14px; border-bottom: 1px solid rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 68px; overflow: hidden;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-bolt-btn {
+      width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,.20); background: rgba(255,255,255,.10);
+      color: #fff; font-size: 19px; line-height: 1; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .15s ease, transform .15s ease, border-color .15s ease;
+    }
+    .brand-bolt-btn:hover { background: rgba(255,255,255,.20); border-color: rgba(255,255,255,.36); transform: scale(1.04); }
+    .brand-text { min-width: 0; white-space: nowrap; overflow: hidden; transition: opacity .16s ease; }
+    .brand-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15.5px; color: #fff; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: rgba(226,238,252,.78); margin-top: 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rail-collapse-btn {
+      width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,.14); background: transparent; color: rgba(235,244,255,.86);
+      padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+    .rail-collapse-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+    .rail-collapse-btn svg { width: 18px; height: 18px; display: block; }
     .sidebar-close { display: none; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 9px; width: 34px; height: 34px; font-size: 18px; cursor: pointer; }
 
-    .nav-list { padding: 14px 12px; display: grid; gap: 5px; flex: 1; overflow-y: auto; }
-    .nav-section-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: rgba(226,238,252,.55); font-weight: 700; padding: 10px 10px 4px; font-family: 'Montserrat', sans-serif; }
+    .nav-list { padding: 12px 10px; display: grid; gap: 4px; flex: 1; overflow-y: auto; overflow-x: hidden; align-content: start; }
+    .nav-section-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: rgba(226,238,252,.55); font-weight: 700; padding: 10px 10px 4px; font-family: 'Montserrat', sans-serif; white-space: nowrap; overflow: hidden; }
+    .nav-divider { display: none; height: 1px; background: rgba(255,255,255,.12); margin: 8px 10px; }
     .nav-item {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: relative; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 11px 12px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; text-align: left;
-      background: transparent; color: rgba(235,244,255,.88); font-size: 13px; font-weight: 600;
-      transition: background .15s ease, color .15s ease, border-color .15s ease, transform .12s ease;
+      background: transparent; color: rgba(235,244,255,.88); font-size: 13px; font-weight: 600; white-space: nowrap;
+      transition: background .15s ease, color .15s ease, border-color .15s ease, padding .2s ease;
     }
-    .nav-item-left { display: flex; align-items: center; gap: 10px; }
-    .nav-icon { font-size: 16px; width: 22px; text-align: center; flex: 0 0 22px; }
+    .nav-item-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: 0 0 22px; }
+    .nav-icon svg { width: 20px; height: 20px; display: block; }
+    .nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .nav-item:hover { background: rgba(255,255,255,.10); color: #fff; }
     html[data-theme="dark"] .nav-item:hover { background: rgba(255,255,255,.09); }
     .nav-item.active { background: var(--nav-active-bg); color: var(--nav-active-ink); border-color: var(--nav-active-border); font-weight: 700; box-shadow: var(--nav-active-shadow); }
@@ -343,10 +368,23 @@
     .nav-dot.locked { background: rgba(255,255,255,.22); }
     .nav-item.active .nav-dot.locked { background: var(--nav-active-dot-locked); }
 
-    .sidebar-foot { padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; }
-    .sidebar-user { font-weight: 700; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sidebar-meta { color: rgba(226,238,252,.72); font-size: 11px; margin-bottom: 10px; }
-    .sidebar-signout { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .sidebar-foot { padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; }
+    .sidebar-user-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; min-width: 0; }
+    .sidebar-avatar {
+      width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%;
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+      color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .sidebar-user-text { min-width: 0; flex: 1; overflow: hidden; }
+    .sidebar-user { font-weight: 700; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12.5px; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-meta { color: rgba(226,238,252,.72); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-signout {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.32);
+      background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .sidebar-signout svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
     .sidebar-signout:hover { background: rgba(255,255,255,.18); }
     html[data-theme="dark"] .sidebar-signout { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.26); }
     html[data-theme="dark"] .sidebar-signout:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.42); }
@@ -354,7 +392,7 @@
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: var(--overlay-bg); z-index: 55; backdrop-filter: blur(2px); }
     .sidebar-overlay.show { display: block; }
 
-    .main-area { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
+    .main-area { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; transition: margin-left .24s cubic-bezier(.22, 1, .36, 1); }
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -362,18 +400,33 @@
       border-bottom: 1px solid var(--line-soft);
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
-    .hamburger {
-      width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: var(--input-bg);
-      color: var(--heading-ink); font-size: 20px; display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; padding: 0;
-    }
-    .hamburger:hover { background: var(--sky); }
+    .hamburger { display: none; }
     .topbar-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--heading-ink); }
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .content-wrap { width: min(980px, calc(100% - 36px)); margin: 22px auto 48px; }
-    .app-shell.collapsed .sidebar { transform: translateX(-100%); }
-    .app-shell.collapsed .main-area { margin-left: 0; }
+
+    /* Desktop collapsed icon rail (Gemini-style, >= 901px only) */
+    @media (min-width: 901px) {
+      .app-shell.collapsed .sidebar { width: 72px; flex-basis: 72px; }
+      .app-shell.collapsed .main-area { margin-left: 72px; }
+      .app-shell.collapsed .sidebar-brand { justify-content: center; padding: 15px 8px; }
+      .app-shell.collapsed .brand-text,
+      .app-shell.collapsed .rail-collapse-btn,
+      .app-shell.collapsed .nav-section-lbl,
+      .app-shell.collapsed .nav-label,
+      .app-shell.collapsed .sidebar-user-text,
+      .app-shell.collapsed #sidebarSessionMode,
+      .app-shell.collapsed .signout-lbl { display: none; }
+      .app-shell.collapsed .nav-divider { display: block; }
+      .app-shell.collapsed .nav-list { padding: 12px 10px; justify-items: center; }
+      .app-shell.collapsed .nav-item { width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 13px; }
+      .app-shell.collapsed .nav-item-left { gap: 0; justify-content: center; }
+      .app-shell.collapsed .nav-dot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; box-shadow: 0 0 0 2px #12233f; }
+      .app-shell.collapsed .sidebar-foot { padding: 12px 10px calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .app-shell.collapsed .sidebar-user-row { justify-content: center; margin-bottom: 0; }
+      .app-shell.collapsed .sidebar-signout { width: 42px; height: 42px; padding: 0; border-radius: 12px; }
+    }
 
     /* ================== CARDS, FORMS, BUTTONS ================== */
     .card {
@@ -1026,7 +1079,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.6</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.8</span>
         <button class="theme-btn-hero" data-theme-toggle type="button" aria-pressed="false" title="Switch to AMOLED dark mode">🌙 Dark</button>
       </div>
       <h1>UP Circuit Membership Portal</h1>
@@ -1071,7 +1124,7 @@
         </div>
       </div>
     </section>
-    <p class="footer">V6.2.6 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
+    <p class="footer">V6.2.8 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
   </main>
 
   <!-- ==================== FORM 1B IN-PORTAL WIZARD ==================== -->
@@ -1200,12 +1253,17 @@
           </div>
           <div>
             <label class="field-lbl" for="f1bDegreeProgram">Degree Program <span class="req-star">*</span></label>
-            <input id="f1bDegreeProgram" type="text" placeholder="e.g., BS Electronics Engineering">
+            <select id="f1bDegreeProgram"></select>
           </div>
           <div>
             <label class="field-lbl" for="f1bExpGrad">Expected Graduation <span class="req-star">*</span></label>
             <select id="f1bExpGrad"></select>
           </div>
+        </div>
+        <div id="f1bDegreeOtherWrap" class="hidden">
+          <label class="field-lbl" for="f1bDegreeOther">Specify Degree Program <span class="req-star">*</span></label>
+          <input id="f1bDegreeOther" type="text" placeholder="Full program name (e.g., BS Industrial Engineering, B Public Administration)">
+          <div class="tiny" style="margin:-9px 0 12px;">Enter the full official program name (e.g., BS Industrial Engineering, B Public Administration, MS Electrical Engineering).</div>
         </div>
       </div>
 
@@ -1439,55 +1497,69 @@
 
     <aside class="sidebar" aria-label="Portal navigation">
       <div class="sidebar-brand">
-        <div>
-          <div class="brand-title">UP Circuit Portal</div>
-          <div id="sidebarSem" class="brand-sub">V6.2.6 Prototype</div>
+        <div class="brand-left">
+          <button id="sidebarBoltBtn" class="brand-bolt-btn" type="button" aria-label="Toggle sidebar" title="Expand sidebar">⚡</button>
+          <div class="brand-text">
+            <div class="brand-title">UP Circuit Portal</div>
+            <div id="sidebarSem" class="brand-sub">V6.2.8 Prototype</div>
+          </div>
         </div>
+        <button id="railCollapseBtn" class="rail-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
+        </button>
         <button id="sidebarCloseBtn" class="sidebar-close" type="button" aria-label="Close menu">×</button>
       </div>
 
       <nav class="nav-list">
         <div class="nav-section-lbl">Semester Tasks</div>
-        <button class="nav-item active" data-view="dashboard" type="button">
-          <span class="nav-item-left"><span class="nav-icon">🏠</span><span>Dashboard</span></span>
+        <button class="nav-item active" data-view="dashboard" type="button" title="Dashboard" aria-label="Dashboard">
+          <span class="nav-item-left"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5h3V21H18a1 1 0 0 0 1-1V9.5"/></svg></span><span class="nav-label">Dashboard</span></span>
           <span id="dot-dashboard" class="nav-dot done"></span>
         </button>
-        <button class="nav-item" data-view="renew" type="button">
-          <span class="nav-item-left"><span class="nav-icon">📝</span><span>Renewals</span></span>
+        <button class="nav-item" data-view="renew" type="button" title="Renewals" aria-label="Renewals">
+          <span class="nav-item-left"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8.5 13.5h7"/><path d="M8.5 17h4.5"/></svg></span><span class="nav-label">Renewals</span></span>
           <span id="dot-renew" class="nav-dot pending"></span>
         </button>
-        <button class="nav-item" data-view="queries" type="button">
-          <span class="nav-item-left"><span class="nav-icon">💬</span><span>Division Queries</span></span>
+        <button class="nav-item" data-view="queries" type="button" title="Division Queries" aria-label="Division Queries">
+          <span class="nav-item-left"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="nav-label">Division Queries</span></span>
           <span id="dot-queries" class="nav-dot locked"></span>
         </button>
-        <button class="nav-item" data-view="requirements" type="button">
-          <span class="nav-item-left"><span class="nav-icon">📎</span><span>Resubmissions</span></span>
+        <button class="nav-item" data-view="requirements" type="button" title="Resubmissions" aria-label="Resubmissions">
+          <span class="nav-item-left"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span><span class="nav-label">Resubmissions</span></span>
           <span id="dot-requirements" class="nav-dot"></span>
         </button>
 
+        <div class="nav-divider" aria-hidden="true"></div>
         <div class="nav-section-lbl">Account</div>
-        <button class="nav-item" data-view="profile" type="button">
-          <span class="nav-item-left"><span class="nav-icon">👤</span><span>My Profile</span></span>
+        <button class="nav-item" data-view="profile" type="button" title="My Profile" aria-label="My Profile">
+          <span class="nav-item-left"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></svg></span><span class="nav-label">My Profile</span></span>
           <span id="dot-profile" class="nav-dot"></span>
         </button>
-        <button class="nav-item" data-view="history" type="button">
-          <span class="nav-item-left"><span class="nav-icon">🗂️</span><span>History</span></span>
+        <button class="nav-item" data-view="history" type="button" title="History" aria-label="History">
+          <span class="nav-item-left"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="nav-label">History</span></span>
           <span class="nav-dot"></span>
         </button>
       </nav>
 
       <div class="sidebar-foot">
-        <div id="sidebarUser" class="sidebar-user">Member</div>
-        <div id="sidebarMeta" class="sidebar-meta">Student No.</div>
+        <div id="sidebarUserRow" class="sidebar-user-row" title="Member">
+          <span id="sidebarAvatar" class="sidebar-avatar" aria-hidden="true">M</span>
+          <div class="sidebar-user-text">
+            <div id="sidebarUser" class="sidebar-user">Member</div>
+            <div id="sidebarMeta" class="sidebar-meta">Student No.</div>
+          </div>
+        </div>
         <div id="sidebarSessionMode" class="tiny" style="color:rgba(226,238,252,.65);margin-bottom:8px;">Standard session</div>
-        <button id="logoutBtn" class="sidebar-signout" type="button">Sign out</button>
+        <button id="logoutBtn" class="sidebar-signout" type="button" title="Sign out" aria-label="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="signout-lbl">Sign out</span>
+        </button>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button id="hamburgerBtn" class="hamburger" type="button" aria-label="Toggle menu">☰</button>
           <span id="topbarTitle" class="topbar-title">Dashboard</span>
         </div>
         <div class="topbar-right">
@@ -1897,7 +1969,12 @@
                   </select>
                   <div id="currentValue" class="notice muted hidden"></div>
                   <label class="field-lbl" for="newValue">Requested new value</label>
-                  <textarea id="newValue" required></textarea>
+                  <div id="updateInputSlot"><textarea id="newValue" required></textarea></div>
+                  <div id="updateOtherWrap" class="hidden">
+                    <label class="field-lbl" for="updateOtherInput">Specify Degree Program <span class="req-star">*</span></label>
+                    <input id="updateOtherInput" type="text" placeholder="Full program name (e.g., BS Industrial Engineering, B Public Administration)">
+                    <div class="tiny" style="margin:-9px 0 12px;">Enter the full official program name (e.g., BS Industrial Engineering, B Public Administration, MS Electrical Engineering).</div>
+                  </div>
                   <label class="field-lbl" for="reason">Reason <span class="opt-tag">Optional</span></label>
                   <textarea id="reason" style="min-height:68px;"></textarea>
                   <button id="submitUpdateBtn" class="secondary full" type="submit">Submit for Renewals Core Team review</button>
@@ -2006,7 +2083,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.6 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.8 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2050,6 +2127,7 @@
     const DEFAULT_DIV1 = ['Academic Affairs','External Affairs','Finance','Internal Affairs','Membership','Publicity','Executive Board'];
     const DEFAULT_DIV2 = ['N/A','Academic Affairs','External Affairs','Finance','Internal Affairs','Membership','Publicity','President','Executive Vice President'];
     const DEFAULT_CATS = ['Regular','Graduating','ConApp','ProbiApp'];
+    const DEFAULT_DEGREE_PROGRAMS = ['BS Computer Engineering','BS Electronics Engineering','BS Electrical Engineering'];
     const DEFAULT_NDA = 'As a renewing or newly promoted member of the University of the Philippines Circuit, I agree to keep confidential all internal organization records, member personal data, executive deliberations, financial ledgers, event plans, and applicant evaluation records shared with me in connection with my membership. I will not disclose, copy, distribute, or repurpose confidential organization materials outside authorized UP Circuit channels without written consent from the Executive Board. This obligation continues after my term or membership ends.';
 
     let meta = {};
@@ -2254,6 +2332,10 @@
       return String(v || '').trim();
     }
     function isProbiCat(v) { return normalizeCatClient(v) === 'ProbiApp'; }
+    function getDegreeProgramOptions() {
+      if (Array.isArray(meta.degreePrograms) && meta.degreePrograms.length) return meta.degreePrograms;
+      return DEFAULT_DEGREE_PROGRAMS.slice();
+    }
     function getGradOptions() {
       if (Array.isArray(meta.gradSemOptions) && meta.gradSemOptions.length) return meta.gradSemOptions;
       const yr = new Date().getFullYear() % 100;
@@ -2263,6 +2345,49 @@
         list.push(s + 'A', s + 'B', s + 'M');
       }
       return list;
+    }
+    function formatGradLabel(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      if (Array.isArray(meta.gradSemChoices)) {
+        const hit = meta.gradSemChoices.find(c => String(c.value || '').toUpperCase() === s.toUpperCase());
+        if (hit && hit.label) return hit.label;
+      }
+      const m = s.toUpperCase().match(/^(\d{2})([ABM])$/);
+      if (!m) return s;
+      const y1 = 2000 + Number(m[1]);
+      const term = m[2] === 'A' ? '1st Semester, ' : (m[2] === 'B' ? '2nd Semester, ' : 'Midyear, ');
+      return `${term}AY ${y1}-${y1 + 1}`;
+    }
+    function getGradChoices(includeCode) {
+      let choices;
+      if (Array.isArray(meta.gradSemChoices) && meta.gradSemChoices.length) {
+        choices = meta.gradSemChoices.map(c => ({ value: String(c.value || '').trim(), label: String(c.label || formatGradLabel(c.value)) }));
+      } else {
+        choices = getGradOptions().map(c => ({ value: c, label: formatGradLabel(c) }));
+      }
+      if (includeCode && !choices.some(c => c.value.toUpperCase() === String(includeCode).toUpperCase())) {
+        choices.unshift({ value: includeCode, label: formatGradLabel(includeCode) });
+      }
+      return choices;
+    }
+    function formatDateDisplayClient(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T].*)?$/);
+      if (m) return `${String(Number(m[2])).padStart(2, '0')}-${String(Number(m[3])).padStart(2, '0')}-${m[1]}`;
+      m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:[ T].*)?$/);
+      if (m) return `${String(Number(m[1])).padStart(2, '0')}-${String(Number(m[2])).padStart(2, '0')}-${m[3]}`;
+      return s;
+    }
+    function formatDateIsoClient(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T].*)?$/);
+      if (m) return `${m[1]}-${String(Number(m[2])).padStart(2, '0')}-${String(Number(m[3])).padStart(2, '0')}`;
+      m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:[ T].*)?$/);
+      if (m) return `${m[3]}-${String(Number(m[1])).padStart(2, '0')}-${String(Number(m[2])).padStart(2, '0')}`;
+      return '';
     }
     function fillSelect(selEl, items, placeholder, selectedVal) {
       const prev = selectedVal !== undefined ? selectedVal : selEl.value;
@@ -2290,7 +2415,9 @@
       fillSelect($('f1bDiv1'), d1, 'Select 1st Division');
       fillSelect($('f1bDiv2'), d2.includes('N/A') ? d2 : ['N/A', ...d2], null, 'N/A');
       fillSelect($('f1bCategory'), cats, 'Select category');
-      fillSelect($('f1bExpGrad'), getGradOptions(), 'Select semester code');
+      const degChoices = [...getDegreeProgramOptions().map(p => ({ value: p, label: p })), { value: '__OTHER__', label: 'Other (please specify)' }];
+      fillSelect($('f1bDegreeProgram'), degChoices, 'Select degree program');
+      fillSelect($('f1bExpGrad'), getGradChoices(), 'Select expected graduation');
 
       const maxMb = meta.maxUploadMb || 5;
       document.querySelectorAll('.maxMbLbl').forEach(el => el.textContent = String(maxMb));
@@ -2405,12 +2532,36 @@
     $('dashGoQueries').addEventListener('click', () => navigate('queries'));
     $('dashGoReq3').addEventListener('click', () => navigate('requirements'));
 
-    $('hamburgerBtn').addEventListener('click', () => {
-      if (window.innerWidth <= 900) {
-        $('appShell').classList.toggle('mobile-open');
-        $('sidebarOverlay').classList.toggle('show');
-      } else {
-        $('appShell').classList.toggle('collapsed');
+    const SIDEBAR_KEY = 'upCircuitSidebarCollapsed';
+    function setSidebarCollapsed(collapsed, persist = true) {
+      const shell = $('appShell');
+      if (collapsed) shell.classList.add('collapsed');
+      else shell.classList.remove('collapsed');
+      const boltBtn = $('sidebarBoltBtn');
+      const collapseBtn = $('railCollapseBtn');
+      if (boltBtn) {
+        boltBtn.setAttribute('aria-expanded', String(!collapsed));
+        boltBtn.setAttribute('title', collapsed ? 'Expand sidebar' : 'UP Circuit Portal');
+      }
+      if (collapseBtn) {
+        collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+      }
+      if (persist) {
+        try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch (e) {}
+      }
+    }
+    try {
+      setSidebarCollapsed(localStorage.getItem(SIDEBAR_KEY) === '1', false);
+    } catch (e) {
+      setSidebarCollapsed(false, false);
+    }
+    $('railCollapseBtn').addEventListener('click', () => {
+      setSidebarCollapsed(true, true);
+    });
+    $('sidebarBoltBtn').addEventListener('click', () => {
+      if (window.innerWidth <= 900) return;
+      if ($('appShell').classList.contains('collapsed')) {
+        setSidebarCollapsed(false, true);
       }
     });
     $('sidebarCloseBtn').addEventListener('click', () => { $('appShell').classList.remove('mobile-open'); $('sidebarOverlay').classList.remove('show'); });
@@ -2424,9 +2575,12 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.6 Prototype`;
-      $('sidebarUser').textContent = m.preferredName || m.fullName || 'Circuiteer';
+      $('sidebarSem').textContent = `${data.semester} · V6.2.8 Prototype`;
+      const displayName = m.preferredName || m.fullName || 'Circuiteer';
+      $('sidebarUser').textContent = displayName;
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
+      $('sidebarAvatar').textContent = (displayName.trim().charAt(0) || 'M').toUpperCase();
+      $('sidebarUserRow').title = `${displayName} · ${m.studentNo || ''}`;
       const sessLbl = data.rememberDevice
         ? `Personal device · ${meta.idleLongMinutes || 60}m idle`
         : `Standard/shared · ${meta.idleShortMinutes || 30}m idle`;
@@ -2579,13 +2733,13 @@
         ['Member ID', escapeHtml(m.memberId), false, false], ['Student No.', escapeHtml(m.studentNo), false, false],
         ['UP Mail', escapeHtml(m.email), false, false], ['EEE Email', escapeHtml(m.eeeEmail || '—'), false, !m.eeeEmail],
         ['Full Name', escapeHtml(m.fullName), false, false], ['Preferred Name', escapeHtml(m.preferredName || '—'), false, !m.preferredName],
-        ['Pronouns', escapeHtml(m.pronouns || '—'), false, !m.pronouns], ['Birthday', escapeHtml(m.birthday || '—'), false, !m.birthday],
+        ['Pronouns', escapeHtml(m.pronouns || '—'), false, !m.pronouns], ['Birthday', escapeHtml(m.birthdayDisplay || formatDateDisplayClient(m.birthday) || '—'), false, !m.birthday],
         ['Contact No.', escapeHtml(m.contactNumber || '—'), false, !m.contactNumber], ['Personal Email', escapeHtml(m.personalEmail || '—'), false, !m.personalEmail],
         ['Discord', escapeHtml(m.discordUsername || '—'), false, !m.discordUsername], ['Facebook', fbHtml, false, !m.facebookLink],
         ['Degree Program', escapeHtml(m.degreeProgram || '—'), false, false], ['App Batch', escapeHtml(m.applicationBatch || '—'), false, false],
         ['Member Type', escapeHtml(m.memberType || '—'), false, false], ['Category', escapeHtml(m.membershipCategory || '—'), false, false],
         ['1st Division', divChip(m.firstDivision), false, false], ['2nd Division', divChip(m.secondDivision), false, false],
-        ['Expected Grad', escapeHtml(m.expectedGraduation || '—'), false, !m.expectedGraduation],
+        ['Expected Grad', escapeHtml(m.expectedGradDisplay || formatGradLabel(m.expectedGraduation) || m.expectedGradRaw || '—'), false, !m.expectedGraduation],
         ['Allergies', escapeHtml(m.allergies || '—'), false, !m.allergies],
         ['Address', escapeHtml(m.address || '—'), true, !m.address],
         ['Emergency Contact (PTCICOE)', escapeHtml(m.ptcicoe || '—'), true, !m.ptcicoe],
@@ -2689,7 +2843,7 @@
     // ==================== FORM 1B IN-PORTAL 5-STEP WIZARD ====================
     const F1B_TEXT_IDS = [
       'f1bAccessCode','f1bStudentNo','f1bFirstName','f1bMiddleName','f1bLastName','f1bSuffix',
-      'f1bPreferredName','f1bPronouns','f1bBirthday','f1bDegreeProgram','f1bExpGrad',
+      'f1bPreferredName','f1bPronouns','f1bBirthday','f1bDegreeProgram','f1bDegreeOther','f1bExpGrad',
       'f1bUpMail','f1bEeeEmail','f1bPersonalEmail','f1bContact','f1bDiscord','f1bFbName','f1bFbLink',
       'f1bAddrStreet','f1bAddrCity','f1bAddrRegion','f1bPtcName','f1bPtcRel','f1bPtcContact',
       'f1bPtcEmail','f1bPtcAddress','f1bAllergies','f1bAcadStatus','f1bCategory','f1bDiv1','f1bDiv2',
@@ -2706,13 +2860,25 @@
         if (!raw) return;
         const data = JSON.parse(raw);
         F1B_TEXT_IDS.forEach(id => {
-          if (id !== 'f1bAccessCode' && data[id] !== undefined && $(id)) $(id).value = data[id];
+          if (id === 'f1bAccessCode' || data[id] === undefined || !$(id)) return;
+          if (id === 'f1bDegreeProgram') {
+            const dv = String(data[id] || '').trim();
+            if (dv && dv !== '__OTHER__' && ![...$('f1bDegreeProgram').options].some(o => o.value === dv)) {
+              $('f1bDegreeProgram').value = '__OTHER__';
+              $('f1bDegreeOther').value = dv;
+              return;
+            }
+          }
+          $(id).value = data[id];
         });
         if (data.intent === 'No') document.querySelector('input[name="f1bIntent"][value="No"]').checked = true;
         $('f1bPtcSameAddr').checked = Boolean(data.ptcSameAddr);
       } catch (e) {}
     }
     function f1bIntent() { return document.querySelector('input[name="f1bIntent"]:checked').value; }
+    function getF1BDegreeProgramValue() {
+      return $('f1bDegreeProgram').value === '__OTHER__' ? $('f1bDegreeOther').value.trim() : $('f1bDegreeProgram').value.trim();
+    }
     function syncF1BIdentityWatch() {
       const sig = ($('f1bStudentNo').value.trim().replace(/\D/g, '')) + '|' + $('f1bUpMail').value.trim().toLowerCase();
       if (f1bLastIdentitySig && sig !== f1bLastIdentitySig && Object.keys(f1bUploadRefs).length) {
@@ -2731,6 +2897,7 @@
       $('f1bCardIntentNo').classList.toggle('selected-warn', !isYes);
       $('f1bCardIntentNo').classList.toggle('selected', false);
       $('f1bStep1YesExtra').classList.toggle('hidden', !isYes);
+      $('f1bDegreeOtherWrap').classList.toggle('hidden', !(isYes && $('f1bDegreeProgram').value === '__OTHER__'));
       $('f1bStep2YesExtra').classList.toggle('hidden', !isYes);
       $('f1bPtcAddrWrap').classList.toggle('hidden', $('f1bPtcSameAddr').checked);
       const isProbi = isProbiCat($('f1bCategory').value);
@@ -2777,7 +2944,9 @@
       if (isYes) {
         rows.push(
           ['Application Batch', escapeHtml(meta.previousRegularSemester || '—')],
-          ['Degree & Grad', escapeHtml($('f1bDegreeProgram').value.trim() + ' · ' + $('f1bExpGrad').value)],
+          ['Birthday', escapeHtml(formatDateDisplayClient($('f1bBirthday').value) || '—')],
+          ['Degree Program', escapeHtml(getF1BDegreeProgramValue() || '—')],
+          ['Expected Grad', escapeHtml(formatGradLabel($('f1bExpGrad').value) || '—')],
           ['Category', escapeHtml($('f1bCategory').value || '—') + (isProbi ? ' <span class="pill green" style="padding:2px 7px;font-size:10px;">Fee Waived</span>' : '')],
           ['1st / 2nd Division', `${divChip($('f1bDiv1').value)} &nbsp; ${divChip($('f1bDiv2').value)}`],
           ['Form 5 / 5A', f1bUploadRefs.Form5 ? '<span class="pill green">✓ Uploaded</span>' : '<span class="pill red">Missing</span>'],
@@ -2827,7 +2996,7 @@
       if (!el) return;
       el.addEventListener(el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input', () => {
         saveF1BDraft();
-        if (id === 'f1bCategory') syncF1BUi();
+        if (id === 'f1bCategory' || id === 'f1bDegreeProgram') syncF1BUi();
         if (id === 'f1bStudentNo' || id === 'f1bUpMail') syncF1BIdentityWatch();
       });
     });
@@ -2881,7 +3050,8 @@
         if (!$('f1bFirstName').value.trim() || !$('f1bLastName').value.trim()) return showF1BErr('Enter both your First Name and Last Name.');
         if (isYes) {
           if (!$('f1bBirthday').value) return showF1BErr('Enter your birthday.');
-          if (!$('f1bDegreeProgram').value.trim()) return showF1BErr('Enter your degree program.');
+          if (!$('f1bDegreeProgram').value) return showF1BErr('Select your degree program.');
+          if ($('f1bDegreeProgram').value === '__OTHER__' && !$('f1bDegreeOther').value.trim()) return showF1BErr('Enter your full degree program name (e.g., BS Industrial Engineering).');
           if (!$('f1bExpGrad').value) return showF1BErr('Select your expected graduation semester.');
         }
         setBusy(btn, true, 'Checking code…', 'Next Step →');
@@ -2958,7 +3128,7 @@
           middleName: $('f1bMiddleName').value.trim(), lastName: $('f1bLastName').value.trim(),
           suffix: $('f1bSuffix').value.trim(), preferredName: $('f1bPreferredName').value.trim(),
           pronouns: $('f1bPronouns').value, birthday: $('f1bBirthday').value,
-          degreeProgram: $('f1bDegreeProgram').value.trim(), expectedGraduation: $('f1bExpGrad').value,
+          degreeProgram: getF1BDegreeProgramValue(), expectedGraduation: $('f1bExpGrad').value,
           contactNumber: $('f1bContact').value.trim(), facebookName: $('f1bFbName').value.trim(),
           facebookLink: $('f1bFbLink').value.trim(), discordUsername: $('f1bDiscord').value.trim(),
           addrStreet: $('f1bAddrStreet').value.trim(), addrCity: $('f1bAddrCity').value.trim(),
@@ -3101,7 +3271,12 @@
         try { savedDraft = JSON.parse(draftStorage().getItem(draftKey()) || '{}'); } catch (e) {}
         f2Answers = {};
         f2Questions.forEach(q => {
-          if (savedDraft[q.code] !== undefined) f2Answers[q.code] = savedDraft[q.code];
+          let draftVal = savedDraft[q.code];
+          if (q.code === 'ACAD-08' && draftVal !== undefined && q.options && q.options.length && !q.options.includes(String(draftVal))) {
+            const mapped = formatGradLabel(draftVal);
+            draftVal = q.options.includes(mapped) ? mapped : undefined;
+          }
+          if (draftVal !== undefined) f2Answers[q.code] = draftVal;
           else if (q.prefillValue) {
             f2Answers[q.code] = q.inputType === 'checkbox'
               ? String(q.prefillValue).split(',').map(s => s.trim()).filter(Boolean)
@@ -3351,16 +3526,20 @@
     }
     function renderDirectInput(field) {
       const slot = $('directInputSlot'), cur = memberVal(field);
+      const m = (portalData && portalData.member) || {};
+      const curDisplay = field === 'Expected Graduation Semester'
+        ? (m.expectedGradDisplay || formatGradLabel(cur) || '')
+        : (field === 'Birthday' ? (m.birthdayDisplay || formatDateDisplayClient(cur) || '') : cur);
       $('directCurrent').classList.toggle('hidden', !field);
-      $('directCurrent').textContent = field ? ('Current: ' + (cur || '—')) : '';
+      $('directCurrent').textContent = field ? ('Current: ' + (curDisplay || '—')) : '';
       if (field === 'Pronouns') {
         const opts = ['', 'She/Her', 'He/Him', 'They/Them', 'She/They', 'He/They', 'Rather not say'];
         slot.innerHTML = `<select id="directValueInput">${opts.map(o => `<option value="${escapeHtml(o)}"${o === cur ? ' selected' : ''}>${o || 'Select'}</option>`).join('')}</select>`;
       } else if (field === 'Expected Graduation Semester') {
-        const codes = ['', ...getGradOptions()];
-        slot.innerHTML = `<select id="directValueInput">${codes.map(c => `<option value="${escapeHtml(c)}"${c === cur ? ' selected' : ''}>${c || 'Select code'}</option>`).join('')}</select>`;
+        const choices = [{ value: '', label: 'Select expected graduation' }, ...getGradChoices(cur)];
+        slot.innerHTML = `<select id="directValueInput">${choices.map(c => `<option value="${escapeHtml(c.value)}"${c.value === cur ? ' selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}</select>`;
       } else if (field === 'Birthday') {
-        slot.innerHTML = `<input id="directValueInput" type="date" value="${escapeHtml(/^\d{4}-\d{2}-\d{2}$/.test(cur) ? cur : '')}">`;
+        slot.innerHTML = `<input id="directValueInput" type="date" value="${escapeHtml(formatDateIsoClient(cur))}">`;
       } else if (field === 'Personal Email') {
         slot.innerHTML = `<input id="directValueInput" type="email" value="${escapeHtml(cur)}">`;
       } else if (['Address','PTCICOE','Allergies'].includes(field)) {
@@ -3388,17 +3567,63 @@
       } catch (err) { showMsg($('directMessage'), err.message, true); showToast(err.message, 'err'); }
       finally { setBusy($('saveDirectBtn'), false, 'Saving…', 'Save immediately'); }
     });
+    function renderUpdateInput(field) {
+      const slot = $('updateInputSlot');
+      const otherWrap = $('updateOtherWrap');
+      const otherInp = $('updateOtherInput');
+      const cur = memberVal(field);
+      $('currentValue').classList.toggle('hidden', !field);
+      $('currentValue').textContent = field ? ('Current: ' + (cur || '—')) : '';
+      if (field === 'Degree Program') {
+        const std = getDegreeProgramOptions();
+        const isStd = std.some(p => p.toLowerCase() === String(cur || '').trim().toLowerCase());
+        const selVal = !cur ? '' : (isStd ? std.find(p => p.toLowerCase() === cur.trim().toLowerCase()) : '__OTHER__');
+        const opts = [
+          { value: '', label: 'Select degree program' },
+          ...std.map(p => ({ value: p, label: p })),
+          { value: '__OTHER__', label: 'Other (please specify)' },
+        ];
+        slot.innerHTML = `<select id="newValue" required>${opts.map(o => `<option value="${escapeHtml(o.value)}"${o.value === selVal ? ' selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}</select>`;
+        const showOther = selVal === '__OTHER__';
+        otherWrap.classList.toggle('hidden', !showOther);
+        otherInp.value = showOther ? cur : '';
+        otherInp.required = showOther;
+        $('newValue').addEventListener('change', () => {
+          const isOth = $('newValue').value === '__OTHER__';
+          otherWrap.classList.toggle('hidden', !isOth);
+          otherInp.required = isOth;
+          if (isOth) otherInp.focus();
+        });
+      } else {
+        otherWrap.classList.add('hidden');
+        otherInp.value = '';
+        otherInp.required = false;
+        slot.innerHTML = `<textarea id="newValue" required></textarea>`;
+        $('newValue').value = cur;
+      }
+    }
     $('updateField').addEventListener('change', () => {
-      const f = $('updateField').value, c = memberVal(f);
-      $('currentValue').classList.toggle('hidden', !f); $('currentValue').textContent = f ? ('Current: ' + (c || '—')) : ''; $('newValue').value = c;
+      renderUpdateInput($('updateField').value);
+      showMsg($('updateMessage'), '');
     });
     $('updateForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const field = $('updateField').value;
+      const isOtherDeg = field === 'Degree Program' && $('newValue').value === '__OTHER__';
+      const requestedVal = isOtherDeg ? $('updateOtherInput').value.trim() : $('newValue').value.trim();
+      if (!requestedVal) {
+        const msg = isOtherDeg ? 'Enter your full degree program name (e.g., BS Industrial Engineering).' : 'Enter the requested new value.';
+        showMsg($('updateMessage'), msg, true);
+        showToast(msg, 'err');
+        return;
+      }
       setBusy($('submitUpdateBtn'), true, 'Submitting…', 'Submit for Renewals Core Team review');
+      showMsg($('updateMessage'), '');
       try {
-        const res = await callServer('submitProfileUpdate', currentToken(), { field: $('updateField').value, newValue: $('newValue').value, reason: $('reason').value });
+        const res = await callServer('submitProfileUpdate', currentToken(), { field, newValue: requestedVal, reason: $('reason').value });
         showToast(res.message, 'ok'); showMsg($('updateMessage'), res.message);
-        $('updateForm').reset(); $('currentValue').classList.add('hidden'); $('currentValue').textContent = '';
+        $('updateForm').reset();
+        renderUpdateInput('');
       } catch (err) { showMsg($('updateMessage'), err.message, true); }
       finally { setBusy($('submitUpdateBtn'), false, 'Submitting…', 'Submit for Renewals Core Team review'); }
     });
@@ -3531,7 +3756,7 @@
 
         $('orgName').textContent = meta.orgName || 'UP Circuit';
         $('semesterBadge').textContent = `${meta.currentSemester || 'Current'}${meta.academicYear ? ' · AY ' + meta.academicYear : ''}`;
-        if (meta.renewalDeadline) { $('deadlineBadge').textContent = 'Deadline: ' + meta.renewalDeadline; $('deadlineBadge').classList.remove('hidden'); }
+        if (meta.renewalDeadline) { $('deadlineBadge').textContent = 'Deadline: ' + formatDateDisplayClient(meta.renewalDeadline); $('deadlineBadge').classList.remove('hidden'); }
         configureLink($('paymentLink'), meta.paymentInstructionsUrl);
 
         const f1bOpen = meta.form1BEnabled !== false;
