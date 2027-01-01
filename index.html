@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal — V6.2.8 Prototype</title>
+  <title>UP Circuit Membership Portal — V6.2.9 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -441,6 +441,7 @@
     .dash-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
     .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .form-2col > *, .form-3col > * { min-width: 0; }
 
     label.field-lbl { display: block; margin: 0 0 6px; color: var(--label-ink); font-size: 12.5px; font-weight: 700; }
     .req-star { color: var(--req-star); margin-left: 3px; }
@@ -448,9 +449,12 @@
     .prefill-tag { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 11px; color: var(--prefill-ink); background: var(--prefill-bg); padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
 
     input[type="text"], input[type="email"], input[type="url"], input[type="date"], input[type="number"], input[type="password"], select, textarea {
-      width: 100%; margin: 0 0 13px; padding: 11px 13px;
+      width: 100%; max-width: 100%; min-width: 0; margin: 0 0 13px; padding: 11px 13px;
       border: 1.5px solid var(--input-border); border-radius: 11px; color: var(--ink); background: var(--input-bg); outline: 0;
       transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    input[type="date"] {
+      display: block; -webkit-appearance: none; appearance: none; min-height: 43px; line-height: 1.25;
     }
     textarea { min-height: 86px; resize: vertical; line-height: 1.45; }
     input::placeholder, textarea::placeholder { color: var(--muted); opacity: .72; }
@@ -538,6 +542,42 @@
 
     /* Choice Cards & Checkboxes */
     .choice-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .choice-cards.single { grid-template-columns: 1fr; }
+    .nda-box a { color: var(--accent-ink); font-weight: 600; word-break: break-word; }
+
+    /* Embedded Payment Info Cards & QR Lightbox */
+    .pay-panel { margin: 8px 0 14px; display: grid; gap: 10px; }
+    .pay-fee-box {
+      padding: 12px 14px; border-radius: 12px;
+      background: var(--surface-notice); border: 1.5px solid var(--notice-border);
+      font-size: 13px; line-height: 1.55;
+    }
+    .pay-fee-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12.5px;
+      color: var(--heading-ink); margin-bottom: 4px;
+    }
+    .pay-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .pay-card {
+      padding: 13px 14px; border-radius: 13px;
+      background: var(--surface-soft); border: 1.5px solid var(--line);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .pay-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; color: var(--heading-ink);
+    }
+    .pay-acct-name { font-weight: 700; font-size: 13px; color: var(--ink); }
+    .pay-acct-num { font-size: 13px; color: var(--accent-ink); font-weight: 600; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+    .pay-note { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .pay-qr-btn {
+      align-self: flex-start; margin-top: 4px; padding: 6px; border-radius: 11px;
+      border: 1.5px solid var(--line); background: #ffffff; cursor: pointer;
+      display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .pay-qr-btn:hover { border-color: var(--blue); }
+    .pay-qr-thumb { width: 116px; height: 116px; object-fit: contain; border-radius: 6px; display: block; background: #fff; }
+    .pay-qr-cap { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; color: #1b365d; }
+    .qr-modal-img { width: min(320px, 100%); max-height: 60vh; object-fit: contain; display: block; margin: 10px auto 14px; border-radius: 12px; background: #fff; padding: 8px; border: 1px solid var(--line); }
     .choice-card {
       display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 13px;
       border: 2px solid var(--line-soft); background: var(--surface-soft); cursor: pointer; transition: all .15s ease;
@@ -1079,7 +1119,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.8</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.9</span>
         <button class="theme-btn-hero" data-theme-toggle type="button" aria-pressed="false" title="Switch to AMOLED dark mode">🌙 Dark</button>
       </div>
       <h1>UP Circuit Membership Portal</h1>
@@ -1088,7 +1128,7 @@
 
     <section class="login-grid">
       <div class="card">
-        <h2>Returning Member Sign-In</h2>
+        <h2>Member Sign-In</h2>
         <form id="identityForm">
           <label class="field-lbl" for="studentNo">Student Number</label>
           <input id="studentNo" type="text" autocomplete="username" placeholder="e.g., 2021-00001 or 202100001" required>
@@ -1114,7 +1154,7 @@
 
         <div style="border-top:1px solid var(--line-soft);margin-top:16px;padding-top:14px;">
           <h3 style="margin-top:0;">Newly Promoted Member?</h3>
-          <p class="tiny" style="margin:0 0 10px;">Apply using your semester Applicant Access Code (posted in the official newly promoted applicants announcement).</p>
+          <p class="tiny" style="margin:0 0 10px;">Apply using your semester Applicant Access Code (sent via email or Facebook Messenger by the Renewals Team).</p>
           <div class="actions" style="margin-top:0;">
             <button id="openForm1BBtn" class="secondary" type="button">Apply as New Member →</button>
             <a id="newMemberFallbackLink" class="button-link secondary hidden" target="_blank" rel="noopener">Google Form 1B ↗</a>
@@ -1124,7 +1164,7 @@
         </div>
       </div>
     </section>
-    <p class="footer">V6.2.8 Prototype mode: connected to UP_Circuit_V6_WebPortal_Prototype · Uploads are stored in restricted officer-only Drive folders.</p>
+    <p class="footer">Powered by the Renewals Team.<br><span class="tiny">Uploads are stored in restricted officer-only Drive folders.</span></p>
   </main>
 
   <!-- ==================== FORM 1B IN-PORTAL WIZARD ==================== -->
@@ -1139,12 +1179,22 @@
         <h1 style="margin:0;font-size:clamp(22px,3.2vw,30px);">New Member Application</h1>
         <button id="f1bBackToLoginBtn" class="secondary compact" type="button">← Back to Sign-In</button>
       </div>
-      <p style="margin-top:8px;">Welcome to UP Circuit! Complete all 5 steps below. Non-file entries auto-save in this browser tab while you apply.</p>
+      <div id="f1bHeroDesc" style="margin-top:10px;line-height:1.58;font-size:13.8px;color:rgba(255,255,255,.94);">
+        <p style="margin:0 0 8px;">Hello, Circuiteer!</p>
+        <p style="margin:0 0 8px;">This form is for those undergraduate students who have accomplished the Application Process from the previous semester. Returning or previously registered members should use the <strong>Member Sign-In</strong> page.</p>
+        <p style="margin:0 0 8px;">Please read and understand the sections below, and then proceed.</p>
+        <p style="margin:0 0 4px;">Do note of the following dates:</p>
+        <ul style="margin:0 0 8px;padding-left:20px;">
+          <li>The <strong id="f1bDescSemEarly">—</strong> Early Renewals is from <strong id="f1bDescEarlyDates">TBA</strong>.</li>
+          <li>The <strong id="f1bDescSemReg">—</strong> Regular Renewals is from <strong id="f1bDescRegDates">TBA</strong>.</li>
+        </ul>
+        <p style="margin:0;">Thank you! 💙🤍</p>
+      </div>
     </section>
 
     <div id="f1bClosedCard" class="card hidden" style="margin-top:16px;">
       <h2>New Member Applications are currently closed</h2>
-      <p class="muted">New member applications are paused right now. Please check the official announcement or contact the Renewals Core Team.</p>
+      <p class="muted">New member applications are paused right now. Please check your email or Facebook Messenger updates from the Renewals Team.</p>
       <div class="actions">
         <button class="primary" type="button" id="f1bClosedBackBtn">← Back to Sign-In</button>
         <a id="f1bClosedFallback" class="button-link secondary hidden" target="_blank" rel="noopener">Open Google Form 1B ↗</a>
@@ -1180,9 +1230,9 @@
       </div>
 
       <div class="stepper five" style="margin-bottom:18px;">
-        <div id="f1bInd1" class="step active"><span class="step-dot">1</span><span class="step-label">Access &amp;<br>Identity</span></div>
-        <div id="f1bInd2" class="step"><span class="step-dot">2</span><span class="step-label">Emails &amp;<br>Contacts</span></div>
-        <div id="f1bInd3" class="step"><span class="step-dot">3</span><span class="step-label">Placement &amp;<br>Category</span></div>
+        <div id="f1bInd1" class="step active"><span class="step-dot">1</span><span class="step-label">Personal<br>Info</span></div>
+        <div id="f1bInd2" class="step"><span class="step-dot">2</span><span class="step-label">Contact<br>Info</span></div>
+        <div id="f1bInd3" class="step"><span class="step-dot">3</span><span class="step-label">Membership<br>Info</span></div>
         <div id="f1bInd4" class="step"><span class="step-dot">4</span><span class="step-label">NDA &amp;<br>Uploads</span></div>
         <div id="f1bInd5" class="step"><span class="step-dot">5</span><span class="step-label">Review &amp;<br>Submit</span></div>
       </div>
@@ -1191,29 +1241,45 @@
 
       <!-- STEP 1 -->
       <div id="f1bStep1" class="f1b-step">
-        <h2>Step 1 — Access Code &amp; Basic Identity</h2>
+        <h2>Step 1: Personal Information</h2>
         <div class="form-2col">
           <div>
             <label class="field-lbl" for="f1bAccessCode">Semester Applicant Access Code <span class="req-star">*</span></label>
-            <input id="f1bAccessCode" type="text" placeholder="Enter code from official announcement" autocomplete="off">
+            <input id="f1bAccessCode" type="text" placeholder="Enter code sent via email or Messenger" autocomplete="off" enterkeyhint="next">
           </div>
           <div>
             <label class="field-lbl" for="f1bStudentNo">UP Student Number <span class="req-star">*</span></label>
-            <input id="f1bStudentNo" type="text" placeholder="e.g., 2024-00001 or 202400001">
+            <input id="f1bStudentNo" type="text" placeholder="e.g., 2024-00001 or 202400001" enterkeyhint="next">
           </div>
         </div>
 
+        <h3>UP Circuit Constitution 2015 — Article III, Section 7</h3>
+        <div class="nda-box" style="max-height:210px;">
+          <strong>UP Circuit Constitution 2015:</strong> <a href="https://tinyurl.com/CKT2015Constitution" target="_blank" rel="noopener">https://tinyurl.com/CKT2015Constitution ↗</a><br><br>
+          <strong>Duties and Responsibilities of Members</strong><br>
+          The following are the duties and responsibilities of all members:<br><br>
+          <strong>A.</strong> Every member shall know, abide by, and uphold this Constitution.<br><br>
+          <strong>B.</strong> Every resident and honorary member, with the exception of the President and the Executive Vice President, shall be part of at least one (1) division. All members who reaffirmed their membership shall participate in the activities and fulfill the duties set by the division(s) he/she is part of.<br><br>
+          <strong>C.</strong> All members who are part of a steering committee or an elected officer of the Organization shall fulfill the duties of the said role as stated in this Constitution.<br><br>
+          <strong>D.</strong> Every member who reaffirmed his/her membership is required to be aware and to attend every General Assembly meeting, as well as any division and/or steering committee meeting, to which he/she is a member of.<br><br>
+          <strong>E.</strong> Every member is expected to participate in the activities of the Organization.<br><br>
+          <strong>F.</strong> Every member has the duty to settle all monetary obligations to the Organization.<br><br>
+          <strong>G.</strong> No member shall dishonor the Organization.
+        </div>
+        <label class="check-row" style="margin-bottom:14px;">
+          <input id="f1bConstitution" type="checkbox">
+          <span>I have read and reaffirm my duties and responsibilities under <strong>Article III, Section 7</strong> of the 2015 UP Circuit Constitution. <span class="req-star">*</span></span>
+        </label>
+
         <label class="field-lbl">Application Intent <span class="req-star">*</span></label>
-        <div class="choice-cards">
+        <p class="muted" style="margin:0 0 8px;font-size:13px;">Being a reaffirmed member entitles you to additional rights and privileges, as per the UP Circuit 2015 Constitution 🥰 New Members, Continuing applicants, and Probationary applicants are required to reaffirm.</p>
+        <div class="choice-cards single" style="margin-bottom:6px;">
           <label class="choice-card selected" id="f1bCardIntentYes">
             <input type="radio" name="f1bIntent" value="Yes" checked>
-            <div><strong>Yes, I am proceeding</strong><div class="tiny">Continue with full new-member application</div></div>
-          </label>
-          <label class="choice-card" id="f1bCardIntentNo">
-            <input type="radio" name="f1bIntent" value="No">
-            <div><strong>No, declining this semester</strong><div class="tiny">Skips placement &amp; uploads; records your decision</div></div>
+            <div><strong>Yes, I am proceeding</strong><div class="tiny">Proceed with your new-member application and reaffirmation</div></div>
           </label>
         </div>
+        <p class="tiny" style="margin:0 0 14px;">Unable to proceed this semester? Please message the Renewals Core Team so we can note your status.</p>
 
         <div class="form-2col">
           <div>
@@ -1269,21 +1335,21 @@
 
       <!-- STEP 2 -->
       <div id="f1bStep2" class="f1b-step hidden">
-        <h2>Step 2 — Contact, Socials &amp; Emergency Details</h2>
-        <div class="notice">All three email addresses below are required for UP Circuit's member database. Your <strong>UP Mail</strong> will be used for portal OTP sign-in once approved.</div>
+        <h2>Step 2: Contact Information</h2>
+        <div class="notice">Your <strong>UP Mail</strong> and <strong>Personal Email</strong> are required. <strong>EEE Email</strong> is required for EEE degree programs and optional for incoming Honorary Members. Your UP Mail will be used for portal OTP sign-in once approved.</div>
         <div class="form-3col">
           <div>
             <label class="field-lbl" for="f1bUpMail">Official UP Mail <span class="req-star">*</span></label>
-            <input id="f1bUpMail" type="email" placeholder="name@up.edu.ph">
+            <input id="f1bUpMail" type="email" placeholder="name@up.edu.ph" enterkeyhint="next">
           </div>
           <div>
-            <label class="field-lbl" for="f1bEeeEmail">EEE Email <span class="req-star">*</span></label>
-            <input id="f1bEeeEmail" type="email" placeholder="name@eee.upd.edu.ph">
-            <div class="tiny" style="margin:-9px 0 10px;">Non-EEE Honorary applicants may enter another valid email (flagged for review).</div>
+            <label class="field-lbl" for="f1bEeeEmail">EEE Email <span id="f1bEeeReqBadge" class="req-star">*</span></label>
+            <input id="f1bEeeEmail" type="email" placeholder="name@eee.upd.edu.ph" enterkeyhint="next">
+            <div class="tiny" style="margin:-9px 0 10px;">Incoming Honorary Members may enter another valid department email if available.</div>
           </div>
           <div>
             <label class="field-lbl" for="f1bPersonalEmail">Personal Email <span class="req-star">*</span></label>
-            <input id="f1bPersonalEmail" type="email" placeholder="you@gmail.com">
+            <input id="f1bPersonalEmail" type="email" placeholder="you@gmail.com" enterkeyhint="next">
           </div>
         </div>
 
@@ -1291,19 +1357,19 @@
           <div class="form-2col">
             <div>
               <label class="field-lbl" for="f1bContact">Contact Number <span class="req-star">*</span></label>
-              <input id="f1bContact" type="text" placeholder="09XXXXXXXXX">
+              <input id="f1bContact" type="text" inputmode="tel" placeholder="09XX XXX XXXX" enterkeyhint="next">
             </div>
             <div>
-              <label class="field-lbl" for="f1bDiscord">Discord Username <span class="opt-tag">Optional</span></label>
-              <input id="f1bDiscord" type="text" placeholder="username">
+              <label class="field-lbl" for="f1bDiscord">Discord Username <span class="req-star">*</span></label>
+              <input id="f1bDiscord" type="text" placeholder="username" enterkeyhint="next">
             </div>
             <div>
               <label class="field-lbl" for="f1bFbName">Facebook Name <span class="req-star">*</span></label>
-              <input id="f1bFbName" type="text" placeholder="Full Facebook display name">
+              <input id="f1bFbName" type="text" placeholder="Full Facebook display name" enterkeyhint="next">
             </div>
             <div>
               <label class="field-lbl" for="f1bFbLink">Facebook Profile Link <span class="req-star">*</span></label>
-              <input id="f1bFbLink" type="url" placeholder="https://www.facebook.com/username">
+              <input id="f1bFbLink" type="text" inputmode="url" placeholder="facebook.com/username" enterkeyhint="next">
             </div>
           </div>
 
@@ -1311,35 +1377,35 @@
           <div class="form-3col">
             <div>
               <label class="field-lbl" for="f1bAddrStreet">House No., Street, Barangay <span class="req-star">*</span></label>
-              <input id="f1bAddrStreet" type="text">
+              <input id="f1bAddrStreet" type="text" enterkeyhint="next">
             </div>
             <div>
               <label class="field-lbl" for="f1bAddrCity">Municipality/City, Province <span class="req-star">*</span></label>
-              <input id="f1bAddrCity" type="text">
+              <input id="f1bAddrCity" type="text" enterkeyhint="next">
             </div>
             <div>
               <label class="field-lbl" for="f1bAddrRegion">Region, Country <span class="req-star">*</span></label>
-              <input id="f1bAddrRegion" type="text" placeholder="e.g., NCR, Philippines">
+              <input id="f1bAddrRegion" type="text" placeholder="e.g., NCR, Philippines" enterkeyhint="next">
             </div>
           </div>
 
-          <h3>Emergency Contact (PTCICOE)</h3>
+          <h3>Person to Contact In Case of Emergency (PTCICOE)</h3>
           <div class="form-2col">
             <div>
               <label class="field-lbl" for="f1bPtcName">Full Name <span class="req-star">*</span></label>
-              <input id="f1bPtcName" type="text">
+              <input id="f1bPtcName" type="text" enterkeyhint="next">
             </div>
             <div>
-              <label class="field-lbl" for="f1bPtcRel">Relationship <span class="opt-tag">Optional</span></label>
-              <input id="f1bPtcRel" type="text" placeholder="e.g., Parent / Guardian">
+              <label class="field-lbl" for="f1bPtcRel">Relationship <span class="req-star">*</span></label>
+              <input id="f1bPtcRel" type="text" placeholder="e.g., Parent / Guardian" enterkeyhint="next">
             </div>
             <div>
               <label class="field-lbl" for="f1bPtcContact">Contact Number/s <span class="req-star">*</span></label>
-              <input id="f1bPtcContact" type="text" placeholder="09XXXXXXXXX">
+              <input id="f1bPtcContact" type="text" inputmode="tel" placeholder="09XX XXX XXXX" enterkeyhint="next">
             </div>
             <div>
               <label class="field-lbl" for="f1bPtcEmail">Email Address <span class="opt-tag">Optional</span></label>
-              <input id="f1bPtcEmail" type="email">
+              <input id="f1bPtcEmail" type="email" enterkeyhint="next">
             </div>
           </div>
           <label class="check-row" style="margin-top:0;">
@@ -1347,8 +1413,8 @@
             <span>Same as my present address</span>
           </label>
           <div id="f1bPtcAddrWrap">
-            <label class="field-lbl" for="f1bPtcAddress">Emergency Contact Address <span class="opt-tag">Optional</span></label>
-            <input id="f1bPtcAddress" type="text">
+            <label class="field-lbl" for="f1bPtcAddress">PTCICOE Address <span class="opt-tag">Optional</span></label>
+            <input id="f1bPtcAddress" type="text" enterkeyhint="next">
           </div>
 
           <label class="field-lbl" for="f1bAllergies">Food or Other Allergies <span class="opt-tag">Optional</span></label>
@@ -1358,7 +1424,7 @@
 
       <!-- STEP 3 -->
       <div id="f1bStep3" class="f1b-step hidden">
-        <h2>Step 3 — Membership &amp; Division Placement</h2>
+        <h2>Step 3: Membership Information</h2>
         <div class="info-grid" style="margin-bottom:14px;">
           <div class="info"><div class="key">Active Membership Semester</div><div id="f1bSemInfo" class="value">—</div></div>
           <div class="info"><div class="key">Application Batch (Auto-Set)</div><div id="f1bBatchInfo" class="value">—</div></div>
@@ -1377,25 +1443,17 @@
             <label class="field-lbl" for="f1bCategory">Membership Category <span class="req-star">*</span></label>
             <select id="f1bCategory"></select>
           </div>
-          <div>
-            <label class="field-lbl" for="f1bDiv1">1st Division <span class="req-star">*</span></label>
-            <select id="f1bDiv1"></select>
-          </div>
-          <div>
-            <label class="field-lbl" for="f1bDiv2">2nd Division <span class="opt-tag">Optional</span></label>
-            <select id="f1bDiv2"></select>
-          </div>
         </div>
-        <div id="f1bProbiHint" class="notice success hidden"><strong>ProbiApp selected:</strong> Membership fee waiver applies — Step 4 will skip payment proof automatically.</div>
+        <div>
+          <label class="field-lbl" for="f1bDiv1">Division <span class="req-star">*</span></label>
+          <select id="f1bDiv1"></select>
+        </div>
+        <div id="f1bProbiHint" class="notice success hidden"><strong>Probationary Applicant (ProbiApp) selected:</strong> Membership fee waiver applies — Step 4 will skip payment proof automatically.</div>
       </div>
 
       <!-- STEP 4 -->
       <div id="f1bStep4" class="f1b-step hidden">
-        <h2>Step 4 — Constitution, NDA &amp; Uploads</h2>
-        <label class="check-row">
-          <input id="f1bConstitution" type="checkbox">
-          <span>I have read and reaffirm my duties and responsibilities under <strong>Article III, Section 7</strong> of the 2015 UP Circuit Constitution. <span class="req-star">*</span></span>
-        </label>
+        <h2>Step 4: NDA &amp; Uploads</h2>
 
         <h3>Non-Disclosure Agreement (NDA)</h3>
         <div class="nda-box">
@@ -1417,31 +1475,33 @@
             </select>
           </div>
           <div class="file-drop">
-            <label class="field-lbl" for="f1bForm5File" style="margin-bottom:2px;">Upload Form 5 / 5A <span class="req-star">*</span></label>
-            <span class="tiny">PDF, JPG, PNG, or WEBP · auto-compressed, max <span class="maxMbLbl">5</span> MB</span>
-            <input id="f1bForm5File" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+            <label class="field-lbl" for="f1bForm5File" style="margin-bottom:2px;">Upload Form 5 / 5A (PDF only) <span class="req-star">*</span></label>
+            <span class="tiny">PDF format only · max <span class="maxMbLbl">5</span> MB</span>
+            <input id="f1bForm5File" type="file" accept=".pdf,application/pdf">
             <div id="f1bForm5Status" class="file-status"></div>
           </div>
         </div>
+        <div class="notice" style="margin-top:-4px;font-size:12.5px;">If you are not yet enrolled, you may submit your Form 5A temporarily, then upload your enrolled Form 5 in the <strong>Resubmissions</strong> tab once your portal account is activated.</div>
 
         <h3>UP ID / Valid ID</h3>
         <div class="file-drop">
           <label class="field-lbl" for="f1bIdFile" style="margin-bottom:2px;">Upload UP ID or Valid ID <span class="req-star">*</span></label>
-          <span class="tiny">Stored in a restricted Renewals Core Team folder (not public). Max <span class="maxMbLbl">5</span> MB.</span>
+          <span class="tiny">Clear photo or scan (JPG, PNG, WEBP, or PDF) · stored in a restricted Renewals Core Team folder. Max <span class="maxMbLbl">5</span> MB.</span>
           <input id="f1bIdFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
           <div id="f1bIdStatus" class="file-status"></div>
         </div>
 
         <h3>Payment Details</h3>
-        <div id="f1bProbiWaiverBox" class="notice success hidden"><strong>ProbiApp Fee Waiver Applied!</strong> No payment proof or amount is required for Probationary Applicants.</div>
+        <div id="f1bProbiWaiverBox" class="notice success hidden"><strong>Probationary Applicant (ProbiApp) Fee Waiver Applied!</strong> No payment proof or amount is required.</div>
         <div id="f1bPaymentFields">
+          <div id="f1bPaymentInfoBox" class="pay-panel hidden"></div>
           <div class="actions" style="margin:0 0 12px;">
             <a id="f1bPaymentLink" class="button-link ghost compact hidden" target="_blank" rel="noopener">View Payment Instructions ↗</a>
           </div>
           <div class="form-2col">
             <div>
               <label class="field-lbl" for="f1bAmount">Amount Paid (PHP) <span class="req-star">*</span></label>
-              <input id="f1bAmount" type="number" step="0.01" min="0" placeholder="e.g., 200">
+              <input id="f1bAmount" type="number" step="0.01" min="0" placeholder="e.g., 200" enterkeyhint="next">
             </div>
             <div>
               <label class="field-lbl" for="f1bPayMode">Mode of Payment <span class="req-star">*</span></label>
@@ -1449,12 +1509,11 @@
                 <option value="">Select mode</option>
                 <option value="GCash">GCash</option>
                 <option value="Maya">Maya</option>
+                <option value="Bank Transfer">Bank Transfer</option>
                 <option value="Cash">Cash</option>
               </select>
             </div>
           </div>
-          <label class="field-lbl" for="f1bPayRef">Reference No. <span class="opt-tag">Required if no receipt uploaded</span></label>
-          <input id="f1bPayRef" type="text" placeholder="GCash / Maya reference number">
           <div class="file-drop">
             <label class="field-lbl" for="f1bReceiptFile" style="margin-bottom:2px;">Upload Payment Receipt <span class="req-star">*</span></label>
             <span class="tiny">Screenshot or PDF · auto-compressed, max <span class="maxMbLbl">5</span> MB</span>
@@ -1466,7 +1525,7 @@
 
       <!-- STEP 5 -->
       <div id="f1bStep5" class="f1b-step hidden">
-        <h2>Step 5 — Review &amp; Submit Application</h2>
+        <h2>Step 5: Review &amp; Submit</h2>
         <p class="muted" style="margin-top:0;">Double-check your details before submitting. Use <strong>← Back</strong> to fix anything.</p>
         <div id="f1bReviewGrid" class="info-grid" style="margin-bottom:14px;"></div>
 
@@ -1501,7 +1560,7 @@
           <button id="sidebarBoltBtn" class="brand-bolt-btn" type="button" aria-label="Toggle sidebar" title="Expand sidebar">⚡</button>
           <div class="brand-text">
             <div class="brand-title">UP Circuit Portal</div>
-            <div id="sidebarSem" class="brand-sub">V6.2.8 Prototype</div>
+            <div id="sidebarSem" class="brand-sub">V6.2.9 Prototype</div>
           </div>
         </div>
         <button id="railCollapseBtn" class="rail-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
@@ -1747,12 +1806,13 @@
                   </select>
                 </div>
                 <div class="file-drop">
-                  <label class="field-lbl" for="rForm5File" style="margin-bottom:2px;">Upload Form 5 / 5A <span class="req-star">*</span></label>
-                  <span class="tiny">PDF, JPG, PNG, or WEBP · auto-compressed, max <span class="maxMbLbl">5</span> MB</span>
-                  <input id="rForm5File" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                  <label class="field-lbl" for="rForm5File" style="margin-bottom:2px;">Upload Form 5 / 5A (PDF only) <span class="req-star">*</span></label>
+                  <span class="tiny">PDF format only · max <span class="maxMbLbl">5</span> MB</span>
+                  <input id="rForm5File" type="file" accept=".pdf,application/pdf">
                   <div id="rForm5Status" class="file-status"></div>
                 </div>
               </div>
+              <div class="notice" style="margin-top:-4px;font-size:12.5px;">If you are not yet enrolled, you may submit your Form 5A temporarily, then upload your enrolled Form 5 in the <strong>Resubmissions</strong> tab.</div>
 
               <h3>Student / Valid ID</h3>
               <div id="rIdOnFileBox" class="notice success hidden"></div>
@@ -1764,8 +1824,9 @@
               </div>
 
               <h3>Payment Details</h3>
-              <div id="rProbiWaiverBox" class="notice success hidden"><strong>ProbiApp Fee Waiver Applied!</strong> No payment proof or amount is required for Probationary Applicants.</div>
+              <div id="rProbiWaiverBox" class="notice success hidden"><strong>Probationary Applicant (ProbiApp) Fee Waiver Applied!</strong> No payment proof or amount is required.</div>
               <div id="rPaymentFields">
+                <div id="rPaymentInfoBox" class="pay-panel hidden"></div>
                 <div class="form-2col">
                   <div>
                     <label class="field-lbl" for="rAmount">Amount Paid (PHP) <span class="req-star">*</span></label>
@@ -1777,12 +1838,11 @@
                       <option value="">Select mode</option>
                       <option value="GCash">GCash</option>
                       <option value="Maya">Maya</option>
+                      <option value="Bank Transfer">Bank Transfer</option>
                       <option value="Cash">Cash</option>
                     </select>
                   </div>
                 </div>
-                <label class="field-lbl" for="rPayRef">Reference No. <span class="opt-tag">Required if no receipt uploaded</span></label>
-                <input id="rPayRef" type="text" placeholder="GCash / Maya reference number">
                 <div class="file-drop">
                   <label class="field-lbl" for="rReceiptFile" style="margin-bottom:2px;">Upload Payment Receipt <span class="req-star">*</span></label>
                   <span class="tiny">Screenshot or PDF · auto-compressed, max <span class="maxMbLbl">5</span> MB</span>
@@ -1871,14 +1931,16 @@
                 <option value="Form 5A (Not yet enrolled for this semester)">Form 5A (Not yet enrolled for this semester)</option>
               </select>
               <div class="file-drop" style="margin-bottom:0;">
-                <label class="field-lbl" for="q3F5File">Upload Form 5 <span class="req-star">*</span></label>
-                <input id="q3F5File" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                <label class="field-lbl" for="q3F5File">Upload Form 5 (PDF only) <span class="req-star">*</span></label>
+                <span class="tiny">PDF format only · max <span class="maxMbLbl">5</span> MB</span>
+                <input id="q3F5File" type="file" accept=".pdf,application/pdf">
                 <div id="q3F5Status" class="file-status"></div>
               </div>
             </div>
 
             <label class="check-row"><input id="q3DoPay" type="checkbox"><span><strong>Remaining Balance / Additional Payment Proof</strong></span></label>
             <div id="q3BoxPay" class="hidden resub-box">
+              <div id="q3PaymentInfoBox" class="pay-panel hidden"></div>
               <div class="form-2col">
                 <div>
                   <label class="field-lbl" for="q3Amt">Additional Amount Paid (PHP) <span class="req-star">*</span></label>
@@ -1890,14 +1952,14 @@
                     <option value="">Select mode</option>
                     <option value="GCash">GCash</option>
                     <option value="Maya">Maya</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
                     <option value="Cash">Cash</option>
                   </select>
                 </div>
               </div>
-              <label class="field-lbl" for="q3Ref">Reference No. <span class="opt-tag">Optional if receipt uploaded</span></label>
-              <input id="q3Ref" type="text">
               <div class="file-drop" style="margin-bottom:0;">
                 <label class="field-lbl" for="q3PayFile">Upload Receipt <span class="req-star">*</span></label>
+                <span class="tiny">Screenshot or PDF · auto-compressed, max <span class="maxMbLbl">5</span> MB</span>
                 <input id="q3PayFile" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
                 <div id="q3PayStatus" class="file-status"></div>
               </div>
@@ -2080,10 +2142,23 @@
     </div>
   </div>
 
+  <!-- Payment QR Lightbox Modal -->
+  <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card" style="text-align:center;">
+      <h2 id="qrModalTitle" style="margin-bottom:4px;">Payment QR Code</h2>
+      <p id="qrModalMeta" class="tiny" style="margin:0;"></p>
+      <img id="qrModalImg" class="qr-modal-img" src="" alt="Payment QR code">
+      <div class="actions" style="margin-top:0;justify-content:center;">
+        <a id="qrModalOpenLink" class="button-link secondary compact hidden" target="_blank" rel="noopener">Open / Save Full QR ↗</a>
+        <button id="qrModalCloseBtn" class="primary compact" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.8 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.9 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2336,14 +2411,149 @@
       if (Array.isArray(meta.degreePrograms) && meta.degreePrograms.length) return meta.degreePrograms;
       return DEFAULT_DEGREE_PROGRAMS.slice();
     }
-    function getGradOptions() {
-      if (Array.isArray(meta.gradSemOptions) && meta.gradSemOptions.length) return meta.gradSemOptions;
-      const yr = new Date().getFullYear() % 100;
-      const list = [];
-      for (let y = yr - 1; y <= yr + 6; y++) {
-        const s = String(y).padStart(2, '0');
-        list.push(s + 'A', s + 'B', s + 'M');
+    function semRankClient(code) {
+      const m = String(code || '').trim().toUpperCase().match(/^(\d{2})([ABM])$/);
+      return m ? Number(m[1]) * 10 + ({ A: 0, B: 1, M: 2 }[m[2]]) : -1;
+    }
+    function isNonEeeProgramClient(prog) {
+      const sl = String(prog || '').trim().toLowerCase();
+      if (!sl) return false;
+      return !/(electrical|electronics|computer engineering|\bbs\s*(ee|ece|coe)\b|\bbsee\b|\bbsece\b|\bbscoe\b)/.test(sl);
+    }
+    function formatPhMobileClient(val) {
+      let d = String(val || '').replace(/\D/g, '');
+      if (d.startsWith('639') && d.length <= 12) d = '0' + d.slice(2);
+      if (d.startsWith('9') && d.length <= 10) d = '0' + d;
+      if (d.startsWith('09')) {
+        d = d.slice(0, 11);
+        if (d.length > 7) return `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7)}`;
+        if (d.length > 4) return `${d.slice(0, 4)} ${d.slice(4)}`;
       }
+      return String(val || '');
+    }
+    function bindPhMobileFormat(inputEl) {
+      if (!inputEl) return;
+      inputEl.addEventListener('input', () => {
+        const raw = inputEl.value;
+        const cleaned = raw.replace(/\D/g, '');
+        if ((cleaned.startsWith('09') || cleaned.startsWith('639')) && !/[a-zA-Z]/.test(raw)) {
+          const fmt = formatPhMobileClient(raw);
+          if (fmt !== raw) inputEl.value = fmt;
+        }
+      });
+    }
+    function formatMonthDayClient(iso) {
+      const s = formatDateIsoClient(iso);
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      return `${months[Number(m[2]) - 1]} ${Number(m[3])}`;
+    }
+    function computeNextDayIsoClient(iso) {
+      const s = formatDateIsoClient(iso);
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 1));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    }
+    function formatDateRangeClient(startIso, endIso) {
+      const s = formatMonthDayClient(startIso);
+      const e = formatMonthDayClient(endIso);
+      if (s && e) return `${s} to ${e}`;
+      if (e) return `until ${e}`;
+      if (s) return `starting ${s}`;
+      return 'TBA';
+    }
+    function categoryDisplayLabel(code) {
+      const v = normalizeCatClient(code);
+      if (v === 'Regular') return 'Regular Member';
+      if (v === 'Graduating') return 'Graduating Member';
+      if (v === 'ConApp') return 'Continuing Applicant (ConApp)';
+      if (v === 'ProbiApp') return 'Probationary Applicant (ProbiApp — Fee Waived)';
+      return v || code;
+    }
+    function openQrModal(method, metaTxt, imgUrl, openUrl) {
+      $('qrModalTitle').textContent = `${method || 'Payment'} QR Code`;
+      $('qrModalMeta').textContent = metaTxt || '';
+      $('qrModalImg').src = safeUrl(imgUrl);
+      const link = $('qrModalOpenLink');
+      const sOpen = safeUrl(openUrl || imgUrl);
+      link.classList.toggle('hidden', !sOpen);
+      if (sOpen) link.href = sOpen;
+      $('qrModal').classList.remove('hidden');
+    }
+    $('qrModalCloseBtn').addEventListener('click', () => $('qrModal').classList.add('hidden'));
+    $('qrModal').addEventListener('click', e => { if (e.target === $('qrModal')) $('qrModal').classList.add('hidden'); });
+    function renderPaymentInfoPanel(containerId, targetScope) {
+      const box = $(containerId);
+      if (!box) return;
+      const items = Array.isArray(meta.paymentInfo) ? meta.paymentInfo : [];
+      const feeItems = items.filter(it => it.scope === 'fees');
+      const methodItems = items.filter(it => it.scope === 'all' || it.scope === targetScope);
+      if (!feeItems.length && !methodItems.length) {
+        box.innerHTML = '';
+        box.classList.add('hidden');
+        return;
+      }
+      let out = '';
+      feeItems.forEach(fi => {
+        const lines = String(fi.instructions || '').split('|').map(s => s.trim()).filter(Boolean);
+        out += `<div class="pay-fee-box">
+          <div class="pay-fee-title">${escapeHtml(fi.method)}${fi.accountName ? ' — ' + escapeHtml(fi.accountName) : ''}</div>
+          ${lines.map(l => `<div>• ${escapeHtml(l)}</div>`).join('')}
+          ${fi.notes ? `<div class="tiny" style="margin-top:4px;">${escapeHtml(fi.notes)}</div>` : ''}
+        </div>`;
+      });
+      if (methodItems.length) {
+        out += '<div class="pay-cards-grid">' + methodItems.map(it => {
+          const qrSrc = safeUrl(it.qrUrl);
+          const qrOpen = safeUrl(it.qrViewUrl || it.qrUrl);
+          const metaTxt = [it.accountName, it.instructions].filter(Boolean).join(' · ');
+          const qrBtn = qrSrc
+            ? `<button type="button" class="pay-qr-btn" data-qr-src="${escapeHtml(qrSrc)}" data-qr-open="${escapeHtml(qrOpen)}" data-qr-title="${escapeHtml(it.method)}" data-qr-meta="${escapeHtml(metaTxt)}">
+                 <img class="pay-qr-thumb" src="${escapeHtml(qrSrc)}" alt="${escapeHtml(it.method)} QR" loading="lazy">
+                 <span class="pay-qr-cap">Tap to enlarge QR</span>
+               </button>`
+            : '';
+          return `<div class="pay-card">
+            <div class="pay-card-head"><span>${escapeHtml(it.method)}</span></div>
+            ${it.accountName ? `<div class="pay-acct-name">${escapeHtml(it.accountName)}</div>` : ''}
+            ${it.instructions ? `<div class="pay-acct-num">${escapeHtml(it.instructions)}</div>` : ''}
+            ${qrBtn}
+            ${it.notes ? `<div class="pay-note">${escapeHtml(it.notes)}</div>` : ''}
+          </div>`;
+        }).join('') + '</div>';
+      }
+      box.innerHTML = out;
+      box.classList.remove('hidden');
+      box.querySelectorAll('.pay-qr-btn').forEach(btn => {
+        btn.addEventListener('click', () => openQrModal(btn.dataset.qrTitle, btn.dataset.qrMeta, btn.dataset.qrSrc, btn.dataset.qrOpen));
+      });
+    }
+    function syncF1BHeroDates() {
+      const sem = meta.currentSemester || 'Current Semester';
+      const earlyTxt = formatDateRangeClient(meta.earlyStart, meta.earlyEnd);
+      const regStart = meta.regularStart || (meta.earlyEnd ? computeNextDayIsoClient(meta.earlyEnd) : '');
+      const regTxt = formatDateRangeClient(regStart, meta.renewalDeadline);
+      $('f1bDescSemEarly').textContent = sem;
+      $('f1bDescSemReg').textContent = sem;
+      $('f1bDescEarlyDates').textContent = earlyTxt;
+      $('f1bDescRegDates').textContent = regTxt;
+    }
+    function getGradOptions() {
+      const curRank = semRankClient(meta.currentSemester);
+      let list;
+      if (Array.isArray(meta.gradSemOptions) && meta.gradSemOptions.length) {
+        list = meta.gradSemOptions.slice();
+      } else {
+        const yr = new Date().getFullYear() % 100;
+        list = [];
+        for (let y = yr - 1; y <= yr + 6; y++) {
+          const s = String(y).padStart(2, '0');
+          list.push(s + 'A', s + 'B', s + 'M');
+        }
+      }
+      if (curRank >= 0) list = list.filter(c => semRankClient(c) >= curRank);
       return list;
     }
     function formatGradLabel(val) {
@@ -2360,12 +2570,14 @@
       return `${term}AY ${y1}-${y1 + 1}`;
     }
     function getGradChoices(includeCode) {
+      const curRank = semRankClient(meta.currentSemester);
       let choices;
       if (Array.isArray(meta.gradSemChoices) && meta.gradSemChoices.length) {
         choices = meta.gradSemChoices.map(c => ({ value: String(c.value || '').trim(), label: String(c.label || formatGradLabel(c.value)) }));
       } else {
         choices = getGradOptions().map(c => ({ value: c, label: formatGradLabel(c) }));
       }
+      if (curRank >= 0) choices = choices.filter(c => semRankClient(c.value) >= curRank);
       if (includeCode && !choices.some(c => c.value.toUpperCase() === String(includeCode).toUpperCase())) {
         choices.unshift({ value: includeCode, label: formatGradLabel(includeCode) });
       }
@@ -2406,14 +2618,14 @@
       const catsRaw = (Array.isArray(meta.categories) && meta.categories.length) ? meta.categories : DEFAULT_CATS;
       const cats = catsRaw.map(c => {
         const v = normalizeCatClient(c);
-        return { value: v, label: v === 'ProbiApp' ? 'ProbiApp (Fee Waived)' : v };
+        return { value: v, label: categoryDisplayLabel(v) };
       });
+      const d1NoEb = d1.filter(d => String(d || '').trim().toLowerCase() !== 'executive board');
       fillSelect($('rDiv1'), d1, null);
       fillSelect($('rDiv2'), d2.includes('N/A') ? d2 : ['N/A', ...d2], null, 'N/A');
       fillSelect($('rCategory'), cats, null, 'Regular');
 
-      fillSelect($('f1bDiv1'), d1, 'Select 1st Division');
-      fillSelect($('f1bDiv2'), d2.includes('N/A') ? d2 : ['N/A', ...d2], null, 'N/A');
+      fillSelect($('f1bDiv1'), d1NoEb, 'Select division');
       fillSelect($('f1bCategory'), cats, 'Select category');
       const degChoices = [...getDegreeProgramOptions().map(p => ({ value: p, label: p })), { value: '__OTHER__', label: 'Other (please specify)' }];
       fillSelect($('f1bDegreeProgram'), degChoices, 'Select degree program');
@@ -2487,6 +2699,9 @@
         portalUploadsBusy++;
         try {
           const obj = await compressAndReadFile(file, meta.maxUploadMb || 5);
+          if (serverKind === 'Form5' && obj.mimeType !== 'application/pdf') {
+            throw new Error('Form 5 / Form 5A must be uploaded as a PDF file.');
+          }
           const up = await callServer('uploadPortalFile', currentToken(), {
             kind: serverKind, name: obj.name, mimeType: obj.mimeType, base64: obj.base64,
           });
@@ -2575,7 +2790,7 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.8 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.9 Prototype`;
       const displayName = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarUser').textContent = displayName;
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
@@ -2718,8 +2933,10 @@
           $('rIdLabel').innerHTML = 'Upload UP ID / Valid ID <span class="req-star">*</span>';
         }
         syncRenewBranchUi();
+        renderPaymentInfoPanel('rPaymentInfoBox', '1a');
         configureLink($('renewPaymentLink'), meta.paymentInstructionsUrl);
       }
+      renderPaymentInfoPanel('q3PaymentInfoBox', '3');
 
       $('f2LockedCard').classList.toggle('hidden', data.canOpenForm2);
       $('f2ActiveWrap').classList.toggle('hidden', !data.canOpenForm2 || paused);
@@ -2742,7 +2959,7 @@
         ['Expected Grad', escapeHtml(m.expectedGradDisplay || formatGradLabel(m.expectedGraduation) || m.expectedGradRaw || '—'), false, !m.expectedGraduation],
         ['Allergies', escapeHtml(m.allergies || '—'), false, !m.allergies],
         ['Address', escapeHtml(m.address || '—'), true, !m.address],
-        ['Emergency Contact (PTCICOE)', escapeHtml(m.ptcicoe || '—'), true, !m.ptcicoe],
+        ['Person to Contact In Case of Emergency (PTCICOE)', escapeHtml(m.ptcicoe || '—'), true, !m.ptcicoe],
       ].map(([k, v, sp, ms]) => `<div class="info${sp ? ' span-2' : ''}${ms ? ' missing-val' : ''}"><div class="key">${escapeHtml(k)}</div><div class="value">${v}</div></div>`).join('');
 
       const hist = data.renewalHistory || [];
@@ -2822,7 +3039,7 @@
           idUploadRef: portalUploadRefs.rId || '',
           amountPaid: $('rAmount').value,
           paymentMode: $('rPayMode').value,
-          referenceNo: $('rPayRef').value,
+          referenceNo: '',
           receiptUploadRef: portalUploadRefs.rReceipt || '',
           comments: $('rComments').value,
         });
@@ -2846,8 +3063,8 @@
       'f1bPreferredName','f1bPronouns','f1bBirthday','f1bDegreeProgram','f1bDegreeOther','f1bExpGrad',
       'f1bUpMail','f1bEeeEmail','f1bPersonalEmail','f1bContact','f1bDiscord','f1bFbName','f1bFbLink',
       'f1bAddrStreet','f1bAddrCity','f1bAddrRegion','f1bPtcName','f1bPtcRel','f1bPtcContact',
-      'f1bPtcEmail','f1bPtcAddress','f1bAllergies','f1bAcadStatus','f1bCategory','f1bDiv1','f1bDiv2',
-      'f1bForm5Type','f1bAmount','f1bPayMode','f1bPayRef','f1bComments',
+      'f1bPtcEmail','f1bPtcAddress','f1bAllergies','f1bAcadStatus','f1bCategory','f1bDiv1',
+      'f1bForm5Type','f1bAmount','f1bPayMode','f1bComments',
     ];
     function saveF1BDraft() {
       const data = { intent: f1bIntent(), ptcSameAddr: $('f1bPtcSameAddr').checked };
@@ -2871,11 +3088,10 @@
           }
           $(id).value = data[id];
         });
-        if (data.intent === 'No') document.querySelector('input[name="f1bIntent"][value="No"]').checked = true;
         $('f1bPtcSameAddr').checked = Boolean(data.ptcSameAddr);
       } catch (e) {}
     }
-    function f1bIntent() { return document.querySelector('input[name="f1bIntent"]:checked').value; }
+    function f1bIntent() { return 'Yes'; }
     function getF1BDegreeProgramValue() {
       return $('f1bDegreeProgram').value === '__OTHER__' ? $('f1bDegreeOther').value.trim() : $('f1bDegreeProgram').value.trim();
     }
@@ -2892,14 +3108,18 @@
       f1bLastIdentitySig = sig;
     }
     function syncF1BUi() {
-      const isYes = f1bIntent() === 'Yes';
-      $('f1bCardIntentYes').classList.toggle('selected', isYes);
-      $('f1bCardIntentNo').classList.toggle('selected-warn', !isYes);
-      $('f1bCardIntentNo').classList.toggle('selected', false);
-      $('f1bStep1YesExtra').classList.toggle('hidden', !isYes);
-      $('f1bDegreeOtherWrap').classList.toggle('hidden', !(isYes && $('f1bDegreeProgram').value === '__OTHER__'));
-      $('f1bStep2YesExtra').classList.toggle('hidden', !isYes);
+      $('f1bCardIntentYes').classList.add('selected');
+      $('f1bStep1YesExtra').classList.remove('hidden');
+      $('f1bDegreeOtherWrap').classList.toggle('hidden', $('f1bDegreeProgram').value !== '__OTHER__');
+      $('f1bStep2YesExtra').classList.remove('hidden');
       $('f1bPtcAddrWrap').classList.toggle('hidden', $('f1bPtcSameAddr').checked);
+      const degVal = getF1BDegreeProgramValue();
+      const nonEee = isNonEeeProgramClient(degVal);
+      const eeeBadge = $('f1bEeeReqBadge');
+      if (eeeBadge) {
+        eeeBadge.className = nonEee ? 'opt-tag' : 'req-star';
+        eeeBadge.textContent = nonEee ? 'Optional' : '*';
+      }
       const isProbi = isProbiCat($('f1bCategory').value);
       $('f1bProbiHint').classList.toggle('hidden', !isProbi);
       $('f1bProbiWaiverBox').classList.toggle('hidden', !isProbi);
@@ -2934,26 +3154,25 @@
       const isProbi = isProbiCat($('f1bCategory').value);
       const fullName = `${$('f1bLastName').value.trim()}, ${[$('f1bFirstName').value, $('f1bMiddleName').value, $('f1bSuffix').value].map(s => s.trim()).filter(Boolean).join(' ')}`;
       const rows = [
-        ['Intent', isYes ? 'Proceeding with application' : 'Declining this semester'],
+        ['Application Intent', 'Proceeding with reaffirmation'],
         ['Student Number', escapeHtml($('f1bStudentNo').value.trim())],
         ['Full Name', escapeHtml(fullName)],
         ['UP Mail', escapeHtml($('f1bUpMail').value.trim())],
-        ['EEE Email', escapeHtml($('f1bEeeEmail').value.trim())],
+        ['EEE Email', escapeHtml($('f1bEeeEmail').value.trim() || '— (Non-EEE / Optional)')],
         ['Personal Email', escapeHtml($('f1bPersonalEmail').value.trim())],
+        ['Contact No.', escapeHtml($('f1bContact').value.trim() || '—')],
+        ['Discord', escapeHtml($('f1bDiscord').value.trim() || '—')],
+        ['Application Batch', escapeHtml(meta.previousRegularSemester || '—')],
+        ['Birthday', escapeHtml(formatDateDisplayClient($('f1bBirthday').value) || '—')],
+        ['Degree Program', escapeHtml(getF1BDegreeProgramValue() || '—')],
+        ['Expected Grad', escapeHtml(formatGradLabel($('f1bExpGrad').value) || '—')],
+        ['PTCICOE', escapeHtml([$('f1bPtcName').value.trim() + ($('f1bPtcRel').value.trim() ? ' (' + $('f1bPtcRel').value.trim() + ')' : ''), $('f1bPtcContact').value.trim()].filter(Boolean).join(': ') || '—')],
+        ['Category', escapeHtml(categoryDisplayLabel($('f1bCategory').value) || '—') + (isProbi ? ' <span class="pill green" style="padding:2px 7px;font-size:10px;">Fee Waived</span>' : '')],
+        ['Division', divChip($('f1bDiv1').value)],
+        ['Form 5 / 5A (PDF)', f1bUploadRefs.Form5 ? '<span class="pill green">✓ Uploaded</span>' : '<span class="pill red">Missing</span>'],
+        ['UP ID / Valid ID', f1bUploadRefs.IDs ? '<span class="pill green">✓ Uploaded</span>' : '<span class="pill red">Missing</span>'],
+        ['Payment Proof', isProbi ? '<span class="pill green">Waived (ProbiApp)</span>' : (f1bUploadRefs.Receipts ? '<span class="pill green">✓ Receipt Uploaded</span>' : '<span class="pill red">Missing</span>')],
       ];
-      if (isYes) {
-        rows.push(
-          ['Application Batch', escapeHtml(meta.previousRegularSemester || '—')],
-          ['Birthday', escapeHtml(formatDateDisplayClient($('f1bBirthday').value) || '—')],
-          ['Degree Program', escapeHtml(getF1BDegreeProgramValue() || '—')],
-          ['Expected Grad', escapeHtml(formatGradLabel($('f1bExpGrad').value) || '—')],
-          ['Category', escapeHtml($('f1bCategory').value || '—') + (isProbi ? ' <span class="pill green" style="padding:2px 7px;font-size:10px;">Fee Waived</span>' : '')],
-          ['1st / 2nd Division', `${divChip($('f1bDiv1').value)} &nbsp; ${divChip($('f1bDiv2').value)}`],
-          ['Form 5 / 5A', f1bUploadRefs.Form5 ? '<span class="pill green">✓ Uploaded</span>' : '<span class="pill red">Missing</span>'],
-          ['UP ID / Valid ID', f1bUploadRefs.IDs ? '<span class="pill green">✓ Uploaded</span>' : '<span class="pill red">Missing</span>'],
-          ['Payment Proof', isProbi ? '<span class="pill green">Waived (ProbiApp)</span>' : (f1bUploadRefs.Receipts ? '<span class="pill green">✓ Receipt Uploaded</span>' : ($('f1bPayRef').value.trim() ? '<span class="pill blue">Ref: ' + escapeHtml($('f1bPayRef').value.trim()) + '</span>' : '<span class="pill red">Missing</span>'))]
-        );
-      }
       $('f1bReviewGrid').innerHTML = rows.map(([k, v]) => `<div class="info"><div class="key">${escapeHtml(k)}</div><div class="value">${v}</div></div>`).join('');
     }
     function bindForm1BUpload(inputId, statusId, kind) {
@@ -2966,11 +3185,16 @@
         f1bUploadsBusy++;
         try {
           const obj = await compressAndReadFile(file, meta.maxUploadMb || 5);
+          if (kind === 'Form5' && obj.mimeType !== 'application/pdf') {
+            throw new Error('Form 5 / Form 5A must be uploaded as a PDF file.');
+          }
           const up = await callServer('uploadForm1BFile', {
             accessCode: $('f1bAccessCode').value.trim(),
             honeypot: $('f1bHoneypot').value,
             studentNo: $('f1bStudentNo').value.trim(),
             upMail: $('f1bUpMail').value.trim(),
+            firstName: $('f1bFirstName').value.trim(),
+            lastName: $('f1bLastName').value.trim(),
             kind, name: obj.name, mimeType: obj.mimeType, base64: obj.base64,
           });
           f1bUploadRefs[kind] = up.uploadRef;
@@ -2990,13 +3214,15 @@
     bindForm1BUpload('f1bForm5File', 'f1bForm5Status', 'Form5');
     bindForm1BUpload('f1bIdFile', 'f1bIdStatus', 'IDs');
     bindForm1BUpload('f1bReceiptFile', 'f1bReceiptStatus', 'Receipts');
+    bindPhMobileFormat($('f1bContact'));
+    bindPhMobileFormat($('f1bPtcContact'));
 
     F1B_TEXT_IDS.forEach(id => {
       const el = $(id);
       if (!el) return;
       el.addEventListener(el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input', () => {
         saveF1BDraft();
-        if (id === 'f1bCategory' || id === 'f1bDegreeProgram') syncF1BUi();
+        if (id === 'f1bCategory' || id === 'f1bDegreeProgram' || id === 'f1bDegreeOther') syncF1BUi();
         if (id === 'f1bStudentNo' || id === 'f1bUpMail') syncF1BIdentityWatch();
       });
     });
@@ -3016,6 +3242,8 @@
       $('f1bBatchInfo').textContent = meta.previousRegularSemester || '—';
       $('f1bNdaVer').textContent = meta.ndaVersion || meta.currentSemester || 'Current';
       $('f1bNdaText').textContent = meta.ndaText || DEFAULT_NDA;
+      syncF1BHeroDates();
+      renderPaymentInfoPanel('f1bPaymentInfoBox', '1b');
       configureLink($('f1bPaymentLink'), meta.paymentInstructionsUrl);
       configureLink($('f1bClosedFallback'), meta.newMemberFormUrl);
       loadF1BDraft(); syncF1BUi(); syncF1BIdentityWatch(); showF1BStep(1);
@@ -3047,13 +3275,12 @@
       if (f1bStep === 1) {
         if (!$('f1bAccessCode').value.trim()) return showF1BErr('Enter the semester Applicant Access Code.');
         if (!/^\d{4}-?\d{5}$/.test($('f1bStudentNo').value.trim().replace(/\s+/g, ''))) return showF1BErr('Enter a valid UP Student Number (e.g., 2024-00001).');
+        if (!$('f1bConstitution').checked) return showF1BErr('Confirm your duties under Article III, Section 7 of the 2015 UP Circuit Constitution.');
         if (!$('f1bFirstName').value.trim() || !$('f1bLastName').value.trim()) return showF1BErr('Enter both your First Name and Last Name.');
-        if (isYes) {
-          if (!$('f1bBirthday').value) return showF1BErr('Enter your birthday.');
-          if (!$('f1bDegreeProgram').value) return showF1BErr('Select your degree program.');
-          if ($('f1bDegreeProgram').value === '__OTHER__' && !$('f1bDegreeOther').value.trim()) return showF1BErr('Enter your full degree program name (e.g., BS Industrial Engineering).');
-          if (!$('f1bExpGrad').value) return showF1BErr('Select your expected graduation semester.');
-        }
+        if (!$('f1bBirthday').value) return showF1BErr('Enter your birthday.');
+        if (!$('f1bDegreeProgram').value) return showF1BErr('Select your degree program.');
+        if ($('f1bDegreeProgram').value === '__OTHER__' && !$('f1bDegreeOther').value.trim()) return showF1BErr('Enter your full degree program name (e.g., BS Industrial Engineering).');
+        if (!$('f1bExpGrad').value) return showF1BErr('Select your expected graduation semester.');
         setBusy(btn, true, 'Checking code…', 'Next Step →');
         try {
           const chk = await callServer('checkForm1BAccess', {
@@ -3072,16 +3299,18 @@
         finally { setBusy(btn, false, 'Checking code…', 'Next Step →'); }
       } else if (f1bStep === 2) {
         const upMail = $('f1bUpMail').value.trim().toLowerCase();
+        const eeeVal = $('f1bEeeEmail').value.trim();
+        const nonEee = isNonEeeProgramClient(getF1BDegreeProgramValue());
         if (!/@up\.edu\.ph$/i.test(upMail)) return showF1BErr('Official UP Mail must end with @up.edu.ph.');
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f1bEeeEmail').value.trim())) return showF1BErr('Enter a valid EEE Email address.');
+        if (!nonEee && !eeeVal) return showF1BErr('Enter your EEE Email address (required for EEE degree programs).');
+        if (eeeVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eeeVal)) return showF1BErr('Enter a valid EEE Email address.');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('f1bPersonalEmail').value.trim())) return showF1BErr('Enter a valid Personal Email address.');
-        if (isYes) {
-          const digits = $('f1bContact').value.replace(/\D/g, '');
-          if (digits.length < 10 || digits.length > 13) return showF1BErr('Enter a valid PH mobile number (e.g., 09XXXXXXXXX).');
-          if (!$('f1bFbName').value.trim() || !$('f1bFbLink').value.trim()) return showF1BErr('Enter your Facebook Name and profile link.');
-          if (!$('f1bAddrStreet').value.trim() || !$('f1bAddrCity').value.trim() || !$('f1bAddrRegion').value.trim()) return showF1BErr('Complete all three Present Address fields.');
-          if (!$('f1bPtcName').value.trim() || !$('f1bPtcContact').value.trim()) return showF1BErr('Enter your emergency contact (PTCICOE) name and contact number.');
-        }
+        const digits = $('f1bContact').value.replace(/\D/g, '');
+        if (digits.length < 10 || digits.length > 13) return showF1BErr('Enter a valid PH mobile number (e.g., 09XX XXX XXXX).');
+        if (!$('f1bDiscord').value.trim()) return showF1BErr('Enter your Discord username.');
+        if (!$('f1bFbName').value.trim() || !$('f1bFbLink').value.trim()) return showF1BErr('Enter your Facebook Name and profile link.');
+        if (!$('f1bAddrStreet').value.trim() || !$('f1bAddrCity').value.trim() || !$('f1bAddrRegion').value.trim()) return showF1BErr('Complete all three Present Address fields.');
+        if (!$('f1bPtcName').value.trim() || !$('f1bPtcRel').value.trim() || !$('f1bPtcContact').value.trim()) return showF1BErr('Enter your PTCICOE full name, relationship, and contact number.');
         setBusy(btn, true, 'Checking record…', 'Next Step →');
         try {
           const chk = await callServer('checkForm1BAccess', {
@@ -3089,30 +3318,33 @@
             studentNo: $('f1bStudentNo').value.trim(), upMail,
           });
           if (!chk.ok) return showF1BErr(chk.message);
-          showF1BStep(isYes ? 3 : 5);
+          showF1BStep(3);
         } catch (err) { showF1BErr(err.message); }
         finally { setBusy(btn, false, 'Checking record…', 'Next Step →'); }
       } else if (f1bStep === 3) {
         if (!$('f1bCategory').value) return showF1BErr('Select your membership category.');
-        if (!$('f1bDiv1').value) return showF1BErr('Select your 1st Division.');
+        if (!$('f1bDiv1').value) return showF1BErr('Select your Division.');
         showF1BStep(4);
       } else if (f1bStep === 4) {
         if (f1bUploadsBusy > 0) return showF1BErr('Please wait for your file upload(s) to finish.');
-        if (!$('f1bConstitution').checked) return showF1BErr('Confirm your duties under the 2015 UP Circuit Constitution.');
         if (!$('f1bNda').checked) return showF1BErr('Read and agree to the Non-Disclosure Agreement (NDA).');
-        if (!f1bUploadRefs.Form5) return showF1BErr('Upload your Form 5 or Form 5A file.');
+        if (!f1bUploadRefs.Form5) return showF1BErr('Upload your Form 5 or Form 5A as a PDF file.');
         if (!f1bUploadRefs.IDs) return showF1BErr('Upload a clear UP ID or valid ID.');
         if (!isProbiCat($('f1bCategory').value)) {
           const amt = Number($('f1bAmount').value);
           if (!amt || amt <= 0) return showF1BErr('Enter the amount paid (numbers only).');
           if (!$('f1bPayMode').value) return showF1BErr('Select your mode of payment.');
-          if (!f1bUploadRefs.Receipts && !$('f1bPayRef').value.trim()) return showF1BErr('Upload your payment receipt or enter a reference number.');
+          if (!f1bUploadRefs.Receipts) return showF1BErr('Upload your payment receipt screenshot or PDF.');
         }
         showF1BStep(5);
       }
     });
     $('f1bForm').addEventListener('submit', async e => {
       e.preventDefault();
+      if (f1bStep < 5) {
+        $('f1bNextBtn').click();
+        return;
+      }
       if (f1bUploadsBusy > 0) return showF1BErr('Please wait for uploads to finish before submitting.');
       if (!$('f1bCert').checked) return showF1BErr('Check the Submission Certification statement before submitting.');
       const btn = $('f1bSubmitBtn'), msgEl = $('f1bSubmitMsg');
@@ -3137,11 +3369,11 @@
           ptcEmail: $('f1bPtcEmail').value.trim(), ptcSameAddress: $('f1bPtcSameAddr').checked,
           ptcAddress: $('f1bPtcAddress').value.trim(), allergies: $('f1bAllergies').value.trim(),
           membershipCategory: $('f1bCategory').value, firstDivision: $('f1bDiv1').value,
-          secondDivision: $('f1bDiv2').value, academicStatus: $('f1bAcadStatus').value,
+          secondDivision: 'N/A', academicStatus: $('f1bAcadStatus').value,
           constitutionConfirmed: $('f1bConstitution').checked, ndaAgreed: $('f1bNda').checked,
           form5Type: $('f1bForm5Type').value, form5UploadRef: f1bUploadRefs.Form5 || '',
           idUploadRef: f1bUploadRefs.IDs || '', amountPaid: $('f1bAmount').value,
-          paymentMode: $('f1bPayMode').value, referenceNo: $('f1bPayRef').value.trim(),
+          paymentMode: $('f1bPayMode').value, referenceNo: '',
           receiptUploadRef: f1bUploadRefs.Receipts || '', comments: $('f1bComments').value.trim(),
         });
         sessionStorage.removeItem(F1B_DRAFT_KEY);
@@ -3493,7 +3725,7 @@
       try {
         const res = await callServer('submitInPortalForm3', currentToken(), {
           submitForm5: $('q3DoF5').checked, form5Type: $('q3F5Type').value, form5UploadRef: portalUploadRefs.q3F5 || '',
-          submitPayment: $('q3DoPay').checked, amountPaid: $('q3Amt').value, paymentMode: $('q3Mode').value, referenceNo: $('q3Ref').value, receiptUploadRef: portalUploadRefs.q3Pay || '',
+          submitPayment: $('q3DoPay').checked, amountPaid: $('q3Amt').value, paymentMode: $('q3Mode').value, referenceNo: '', receiptUploadRef: portalUploadRefs.q3Pay || '',
           submitId: $('q3DoId').checked, idUploadRef: portalUploadRefs.q3Id || '',
           certified: $('q3Cert').checked,
         });
@@ -3544,8 +3776,13 @@
         slot.innerHTML = `<input id="directValueInput" type="email" value="${escapeHtml(cur)}">`;
       } else if (['Address','PTCICOE','Allergies'].includes(field)) {
         slot.innerHTML = `<textarea id="directValueInput">${escapeHtml(cur)}</textarea>`;
+      } else if (field === 'Contact Number') {
+        slot.innerHTML = `<input id="directValueInput" type="text" inputmode="tel" placeholder="09XX XXX XXXX" value="${escapeHtml(cur)}">`;
+        bindPhMobileFormat($('directValueInput'));
+      } else if (field === 'Facebook Link') {
+        slot.innerHTML = `<input id="directValueInput" type="text" inputmode="url" placeholder="facebook.com/username" value="${escapeHtml(cur)}">`;
       } else {
-        slot.innerHTML = `<input id="directValueInput" type="${field === 'Facebook Link' ? 'url' : 'text'}" value="${escapeHtml(cur)}">`;
+        slot.innerHTML = `<input id="directValueInput" type="text" value="${escapeHtml(cur)}">`;
       }
     }
     $('tabDirect').addEventListener('click', () => {
@@ -3753,6 +3990,7 @@
         if (mRes.status !== 'fulfilled') throw mRes.reason;
         meta = mRes.value;
         populateDynamicDropdowns();
+        syncF1BHeroDates();
 
         $('orgName').textContent = meta.orgName || 'UP Circuit';
         $('semesterBadge').textContent = `${meta.currentSemester || 'Current'}${meta.academicYear ? ' · AY ' + meta.academicYear : ''}`;
