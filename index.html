@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal | V6.2.11 Prototype</title>
+  <title>UP Circuit Membership Portal | V6.2.12 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -40,6 +40,7 @@
         linear-gradient(180deg, #cde7f9 0, #ecf7fd 360px, var(--bg) 100%);
       --bg-size: 22px 22px, 100% 100%, 100% 100%;
       --sidebar-w: 258px;
+      --header-h: 68px;
 
       /* Surfaces & Elevation */
       --card-bg: rgba(255,255,255,.96);
@@ -331,9 +332,9 @@
       transition: width .24s cubic-bezier(.22, 1, .36, 1), transform .24s ease;
     }
     .sidebar-brand {
-      padding: 16px 14px; border-bottom: 1px solid rgba(255,255,255,.12);
+      padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.12);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      min-height: 68px; overflow: hidden;
+      height: var(--header-h); min-height: var(--header-h); overflow: hidden;
     }
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-bolt-btn {
@@ -415,13 +416,14 @@
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 13px 24px; background: var(--topbar-bg); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line-soft);
+      height: var(--header-h); min-height: var(--header-h);
+      padding: 0 24px; background: var(--topbar-bg); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-soft); flex-wrap: nowrap;
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
     .hamburger { display: none; }
-    .topbar-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--heading-ink); }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topbar-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--heading-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex: 0 0 auto; }
 
     .content-wrap { width: min(980px, calc(100% - 36px)); margin: 22px auto 48px; }
 
@@ -429,7 +431,7 @@
     @media (min-width: 901px) {
       .app-shell.collapsed .sidebar { width: 72px; flex-basis: 72px; }
       .app-shell.collapsed .main-area { margin-left: 72px; }
-      .app-shell.collapsed .sidebar-brand { justify-content: center; padding: 15px 8px; }
+      .app-shell.collapsed .sidebar-brand { justify-content: center; padding: 0 8px; height: var(--header-h); min-height: var(--header-h); }
       .app-shell.collapsed .brand-bolt-btn { cursor: pointer; }
       .app-shell.collapsed .brand-bolt-btn:hover,
       .app-shell.collapsed .brand-bolt-btn:focus-visible { background: rgba(255,255,255,.20); border-color: rgba(255,255,255,.36); transform: scale(1.04); }
@@ -713,6 +715,10 @@
 
     details.locked-note { margin-top: 14px; padding: 10px 12px; border-radius: 11px; background: var(--surface-muted); border: 1px solid var(--line-soft); font-size: 12.5px; color: var(--muted); }
     details.locked-note summary { cursor: pointer; font-weight: 700; color: var(--heading-ink); font-family: 'Montserrat', sans-serif; }
+    details.locked-note ul { margin: 6px 0 2px; padding-left: 18px; line-height: 1.5; }
+    .struct-fields { display: grid; gap: 2px; padding: 11px 12px 4px; margin-bottom: 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface-subtle); }
+    .sub-lbl { display: block; margin: 0 0 4px; color: var(--muted); font-size: 11.5px; font-weight: 700; font-family: 'Montserrat', sans-serif; }
+    .struct-fields input[type="text"], .struct-fields input[type="email"] { margin: 0 0 9px; padding: 9px 11px; font-size: 13.5px; }
 
     /* Idle Timeout Modal */
     .modal-backdrop {
@@ -775,6 +781,7 @@
 
       /* Option A: Slim 1-row sticky topbar + non-sticky status strip beneath */
       .topbar {
+        height: auto;
         min-height: 56px;
         padding: 8px 12px;
         gap: 8px;
@@ -1164,7 +1171,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.11</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.12</span>
       </div>
       <h1>UP Circuit Membership Portal</h1>
       <p>Welcome, Circuiteer! Renew, apply as a new member, answer division queries, upload resubmissions, and manage your profile, all right inside this website. Circuit Hayt!</p>
@@ -1191,7 +1198,7 @@
           <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
           <label class="check-row" style="margin-top:-2px;">
             <input id="rememberDevice" type="checkbox">
-            <span><strong>Keep me signed in on this personal device</strong><br><span class="tiny" id="rememberHint">Leave unchecked on Tambayan or shared laptops (auto-signs out after 30 min idle / 1 hr max).</span></span>
+            <span><strong>Keep me signed in on this personal device</strong><br><span class="tiny" id="rememberHint">Leave unchecked on shared laptops (30 min idle / 1 hr max signed in). For personal devices: 60 min idle / 12 hr max signed in.</span></span>
           </label>
           <button id="verifyCodeBtn" class="primary full" type="submit">Open my portal</button>
         </form>
@@ -1219,7 +1226,7 @@
         <span class="eyebrow"><span id="f1bHeroSem">New Member Application</span></span>
         <span id="f1bBatchBadge" class="eyebrow proto">Batch: —</span>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;">
         <h1 style="margin:0;font-size:clamp(22px,3.2vw,30px);">New Member Application</h1>
         <button id="f1bBackToLoginBtn" class="secondary compact" type="button">← Back to Sign-In</button>
       </div>
@@ -1323,7 +1330,6 @@
             <div><strong>Yes, I am proceeding</strong><div class="tiny">Proceed with your new member application and reaffirmation</div></div>
           </label>
         </div>
-        <p class="tiny" style="margin:0 0 14px;">Unable to proceed this semester? Please message the Renewals Core Team so we can note your status.</p>
 
         <div class="form-2col">
           <div>
@@ -1343,7 +1349,7 @@
             <input id="f1bSuffix" type="text" placeholder="Jr., Sr., III, etc.">
           </div>
           <div>
-            <label class="field-lbl" for="f1bPreferredName">Preferred Name / Nickname <span class="opt-tag">Optional</span></label>
+            <label class="field-lbl" for="f1bPreferredName">Preferred Name / Nickname <span class="req-star">*</span></label>
             <input id="f1bPreferredName" type="text" placeholder="What should we call you?">
           </div>
           <div>
@@ -1461,8 +1467,8 @@
             <input id="f1bPtcAddress" type="text" enterkeyhint="next">
           </div>
 
-          <label class="field-lbl" for="f1bAllergies">Food or Other Allergies <span class="opt-tag">Optional</span></label>
-          <textarea id="f1bAllergies" style="min-height:68px;" placeholder="List any allergies or write None reported"></textarea>
+          <label class="field-lbl" for="f1bAllergies">Food or Other Allergies <span class="req-star">*</span></label>
+          <textarea id="f1bAllergies" style="min-height:68px;" placeholder="List any allergies, or write None if you have no allergies."></textarea>
         </div>
       </div>
 
@@ -1501,7 +1507,6 @@
 
         <h3>Non-Disclosure Agreement (NDA)</h3>
         <div id="f1bNdaBox" class="nda-legal-box">Loading NDA…</div>
-        <p class="tiny" style="margin:0 0 6px;">For <strong>III. LIABILITY</strong>, see the <a id="f1bCodLink" href="https://docs.google.com/document/d/1Bsw-DLu-QIOcXEbISeT7azm4fN3MIng3hyHL5W3AvKQ/edit?usp=sharing" target="_blank" rel="noopener">UP Circuit Code of Discipline ↗</a>.</p>
         <label class="check-row">
           <input id="f1bNda" type="checkbox">
           <span>I agree to sign as the <strong>RECEIVING PARTY</strong> to the Non-Disclosure Agreement above. <span class="req-star">*</span></span>
@@ -1602,7 +1607,7 @@
           <button id="sidebarBoltBtn" class="brand-bolt-btn" type="button" aria-label="UP Circuit Portal" title="UP Circuit Portal"><span class="bolt-ico" aria-hidden="true">⚡</span><span class="open-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg></span></button>
           <div class="brand-text">
             <div class="brand-title">UP Circuit Portal</div>
-            <div id="sidebarSem" class="brand-sub">V6.2.11 Prototype</div>
+            <div id="sidebarSem" class="brand-sub">V6.2.12 Prototype</div>
           </div>
         </div>
         <button id="railCollapseBtn" class="rail-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
@@ -1867,7 +1872,6 @@
 
               <h3>Non-Disclosure Agreement (NDA)</h3>
               <div id="rNdaBox" class="nda-legal-box">Loading NDA…</div>
-              <p class="tiny" style="margin:0 0 6px;">For <strong>III. LIABILITY</strong>, see the <a id="rCodLink" href="https://docs.google.com/document/d/1Bsw-DLu-QIOcXEbISeT7azm4fN3MIng3hyHL5W3AvKQ/edit?usp=sharing" target="_blank" rel="noopener">UP Circuit Code of Discipline ↗</a>.</p>
               <label class="check-row">
                 <input id="rNda" type="checkbox">
                 <span>I agree to sign as the <strong>RECEIVING PARTY</strong> to the Non-Disclosure Agreement above. <span class="req-star">*</span></span>
@@ -2083,7 +2087,7 @@
             <div class="card" style="margin-top:0;">
               <h2>Update my details</h2>
               <div class="tab-bar">
-                <button id="tabDirect" class="tab-btn active" type="button">Instant Self-Edit</button>
+                <button id="tabDirect" class="tab-btn active" type="button">Self-Edit</button>
                 <button id="tabReview" class="tab-btn" type="button">Request Change</button>
               </div>
               <div id="panelDirect">
@@ -2130,7 +2134,16 @@
               </div>
               <details class="locked-note">
                 <summary>Which fields are locked?</summary>
-                <p style="margin:6px 0 0;">Member ID, Student No., Application Batch, lifecycle status, ID verification, payment verification, and past semester logs are Renewals Core Team / Finance-controlled.</p>
+                <p style="margin:6px 0 2px;">The following are controlled by the Renewals Core Team / Finance:</p>
+                <ul>
+                  <li>Member ID</li>
+                  <li>Student No.</li>
+                  <li>Application Batch</li>
+                  <li>Lifecycle status</li>
+                  <li>ID verification</li>
+                  <li>Payment verification</li>
+                  <li>Past semester logs</li>
+                </ul>
               </details>
             </div>
           </div>
@@ -2243,7 +2256,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.11 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.12 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2636,6 +2649,14 @@
       if (rEnd && todayIso > rEnd) return 'late';
       return '';
     }
+    function applyPaymentDateTokens(rawText) {
+      const earlyTxt = formatDateRangeClient(meta.earlyStart, meta.earlyEnd);
+      const regStart = meta.regularStart || (meta.earlyEnd ? computeNextDayIsoClient(meta.earlyEnd) : '');
+      const regTxt = formatDateRangeClient(regStart, meta.renewalDeadline);
+      return String(rawText || '')
+        .replace(/\{\s*EARLY_DATES\s*\}/gi, earlyTxt)
+        .replace(/\{\s*REGULAR_DATES\s*\}/gi, regTxt);
+    }
     function formatFeeLineHtml(rawLine) {
       const safe = escapeHtml(rawLine);
       return safe.replace(/((?:Waived\s*\(\s*)?(?:\bPHP\s*|\bPhp\s*|₱\s*)(?:[\d,]+(?:\.\d{1,2})?|_+)(?:\s*\))?)/g, '<strong>$1</strong>');
@@ -2660,24 +2681,28 @@
         const isTierMatch = (activeTier === 'early' && mLow.includes('early'))
           || (activeTier === 'regular' && mLow.includes('regular'))
           || (activeTier === 'late' && mLow.includes('late'));
-        const lines = String(fi.instructions || '').split('|').map(s => s.trim()).filter(Boolean);
+        const acctDisplay = applyPaymentDateTokens(fi.accountName || '');
+        const notesDisplay = applyPaymentDateTokens(fi.notes || '');
+        const lines = String(fi.instructions || '').split('|').map(s => applyPaymentDateTokens(s.trim())).filter(Boolean);
         const badge = isTierMatch ? '<span class="tier-badge">Active Now</span>' : '';
         const cardHtml = `<div class="pay-fee-box${isTierMatch ? ' active-tier' : ''}">
-          <div class="pay-fee-title"><span>${escapeHtml(fi.method)}${fi.accountName ? ': ' + escapeHtml(fi.accountName) : ''}</span>${badge}</div>
+          <div class="pay-fee-title"><span>${escapeHtml(fi.method)}${acctDisplay ? ': ' + escapeHtml(acctDisplay) : ''}</span>${badge}</div>
           ${lines.map(l => `<div>• ${formatFeeLineHtml(l)}</div>`).join('')}
-          ${fi.notes ? `<div class="tiny" style="margin-top:4px;">${escapeHtml(fi.notes)}</div>` : ''}
+          ${notesDisplay ? `<div class="tiny" style="margin-top:4px;">${escapeHtml(notesDisplay)}</div>` : ''}
         </div>`;
         if (isExtra && !isTierMatch) extraFees.push(cardHtml);
         else out += cardHtml;
       });
       if (extraFees.length) {
-        out += `<details class="pay-accordion"><summary>Late renewals &amp; downpayment rules</summary>${extraFees.join('')}</details>`;
+        out += `<details class="pay-accordion" open><summary>Late renewals &amp; downpayment rules</summary>${extraFees.join('')}</details>`;
       }
       if (methodItems.length) {
         out += '<div class="pay-cards-grid">' + methodItems.map(it => {
           const qrSrc = safeUrl(it.qrUrl);
           const qrOpen = safeUrl(it.qrViewUrl || it.qrUrl);
-          const metaTxt = [it.accountName, it.instructions].filter(Boolean).join(' · ');
+          const itInstr = applyPaymentDateTokens(it.instructions || '');
+          const itNote = applyPaymentDateTokens(it.notes || '');
+          const metaTxt = [it.accountName, itInstr].filter(Boolean).join(' · ');
           const qrBtn = qrSrc
             ? `<button type="button" class="pay-qr-btn" data-qr-src="${escapeHtml(qrSrc)}" data-qr-open="${escapeHtml(qrOpen)}" data-qr-title="${escapeHtml(it.method)}" data-qr-meta="${escapeHtml(metaTxt)}">
                  <img class="pay-qr-thumb" src="${escapeHtml(qrSrc)}" alt="${escapeHtml(it.method)} QR" loading="lazy">
@@ -2687,9 +2712,9 @@
           return `<div class="pay-card">
             <div class="pay-card-head"><span>${escapeHtml(it.method)}</span></div>
             ${it.accountName ? `<div class="pay-acct-name">${escapeHtml(it.accountName)}</div>` : ''}
-            ${it.instructions ? `<div class="pay-acct-num">${escapeHtml(it.instructions)}</div>` : ''}
+            ${itInstr ? `<div class="pay-acct-num">${escapeHtml(itInstr)}</div>` : ''}
             ${qrBtn}
-            ${it.notes ? `<div class="pay-note">${escapeHtml(it.notes)}</div>` : ''}
+            ${itNote ? `<div class="pay-note">${escapeHtml(itNote)}</div>` : ''}
           </div>`;
         }).join('') + '</div>';
       }
@@ -2805,7 +2830,7 @@
       const shortIdle = meta.idleShortMinutes || 30;
       const shortHrs = meta.shortSessionHours || 1;
       const longHrs = meta.sessionTtlHours || 12;
-      $('rememberHint').textContent = `Leave unchecked on Tambayan or shared laptops (${shortIdle} min idle / ${shortHrs} hr max). Personal device: ${meta.idleLongMinutes || 60} min idle / ${longHrs} hr max.`;
+      $('rememberHint').textContent = `Leave unchecked on shared laptops (${shortIdle} min idle / ${shortHrs} hr max signed in). For personal devices: ${meta.idleLongMinutes || 60} min idle / ${longHrs} hr max signed in.`;
     }
 
     // ==================== CLIENT-SIDE IMAGE COMPRESSION ====================
@@ -2961,7 +2986,7 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.11 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.12 Prototype`;
       const displayName = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarUser').textContent = displayName;
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
@@ -3077,7 +3102,6 @@
         $('renewBlockedCard').classList.add('hidden');
         $('renewFormHeading').textContent = `${data.semester} Reaffirmation`;
         if (meta.constitutionUrl && safeUrl(meta.constitutionUrl)) { $('rConstLink').href = safeUrl(meta.constitutionUrl); $('rConstLink').textContent = meta.constitutionUrl + ' ↗'; }
-        if (meta.ndaCodeOfDisciplineUrl && safeUrl(meta.ndaCodeOfDisciplineUrl)) $('rCodLink').href = safeUrl(meta.ndaCodeOfDisciplineUrl);
         renderNdaHtml('rNdaBox', 'RENEWED MEMBER');
         $('renewIdentityStrip').innerHTML = [
           ['Full Name', escapeHtml(m.fullName)], ['Student No.', escapeHtml(m.studentNo)],
@@ -3453,7 +3477,6 @@
       $('f1bSemInfo').textContent = meta.currentSemester || '—';
       $('f1bBatchInfo').textContent = meta.previousRegularSemester || '—';
       if (meta.constitutionUrl && safeUrl(meta.constitutionUrl)) { $('f1bConstLink').href = safeUrl(meta.constitutionUrl); $('f1bConstLink').textContent = meta.constitutionUrl + ' ↗'; }
-      if (meta.ndaCodeOfDisciplineUrl && safeUrl(meta.ndaCodeOfDisciplineUrl)) $('f1bCodLink').href = safeUrl(meta.ndaCodeOfDisciplineUrl);
       renderNdaHtml('f1bNdaBox', 'NEW MEMBER');
       syncF1BHeroDates();
       renderPaymentInfoPanel('f1bPaymentInfoBox', '1b');
@@ -3490,6 +3513,7 @@
         if (!/^\d{4}-?\d{5}$/.test($('f1bStudentNo').value.trim().replace(/\s+/g, ''))) return showF1BErr('Enter a valid UP Student Number (e.g., 2024-00001).');
         if (!$('f1bConstitution').checked) return showF1BErr('Confirm your duties under Article III, Section 7 of the 2015 UP Circuit Constitution.');
         if (!$('f1bFirstName').value.trim() || !$('f1bLastName').value.trim()) return showF1BErr('Enter both your First Name and Last Name.');
+        if (!$('f1bPreferredName').value.trim()) return showF1BErr('Enter your Preferred Name / Nickname.');
         if (!$('f1bBirthday').value) return showF1BErr('Enter your birthday.');
         if (!$('f1bDegreeProgram').value) return showF1BErr('Select your degree program.');
         if ($('f1bDegreeProgram').value === '__OTHER__' && !$('f1bDegreeOther').value.trim()) return showF1BErr('Enter your full degree program name (e.g., BS Industrial Engineering).');
@@ -3524,6 +3548,7 @@
         if (!$('f1bFbName').value.trim() || !$('f1bFbLink').value.trim()) return showF1BErr('Enter your Facebook Name and profile link.');
         if (!$('f1bAddrStreet').value.trim() || !$('f1bAddrCity').value.trim() || !$('f1bAddrRegion').value.trim()) return showF1BErr('Complete all three Present Address fields.');
         if (!$('f1bPtcName').value.trim() || !$('f1bPtcRel').value.trim() || !$('f1bPtcContact').value.trim()) return showF1BErr('Enter your PTCICOE full name, relationship, and contact number.');
+        if (!$('f1bAllergies').value.trim()) return showF1BErr('Enter any food or other allergies (write None if you have none).');
         setBusy(btn, true, 'Checking record…', 'Next Step →');
         try {
           const chk = await callServer('checkForm1BAccess', {
@@ -3969,6 +3994,32 @@
         '1st Division': m.firstDivision, '2nd Division': m.secondDivision, 'UP Mail': m.email, 'EEE Email': m.eeeEmail,
       })[f] || '';
     }
+    function splitAddressPartsClient(addrStr) {
+      const parts = String(addrStr || '').split('|').map(s => s.trim());
+      if (!parts.length || (parts.length === 1 && !parts[0])) return { street: '', city: '', region: '' };
+      if (parts.length === 1) return { street: parts[0], city: '', region: '' };
+      if (parts.length === 2) return { street: parts[0], city: parts[1], region: '' };
+      return { street: parts[0] || '', city: parts[1] || '', region: parts.slice(2).join(' | ') || '' };
+    }
+    function splitPtcicoePartsClient(raw) {
+      const parts = String(raw || '').split('|').map(s => s.trim()).filter(Boolean);
+      let name = '', rel = '', contact = '', email = '', addr = '';
+      parts.forEach((p, idx) => {
+        if (idx === 0) {
+          const m = p.match(/^([^(:]+?)(?:\s*\(([^)]*)\))?(?:\s*:\s*(.+))?$/);
+          if (m) { name = m[1].trim(); rel = (m[2] || '').trim(); contact = (m[3] || '').trim(); }
+          else { name = p; }
+        } else if (p.indexOf('@') >= 0 && !email) {
+          email = p;
+        } else if (!contact && /^[\d\s+\-()/]{7,}$/.test(p)) {
+          contact = p;
+        } else {
+          addr = addr ? (addr + ' | ' + p) : p;
+        }
+      });
+      const sameAddr = /^same as (the )?student( address)?$/i.test(addr);
+      return { name, rel, contact, email, addr: sameAddr ? '' : addr, sameAddr };
+    }
     function renderDirectInput(field) {
       const slot = $('directInputSlot'), cur = memberVal(field);
       const m = (portalData && portalData.member) || {};
@@ -3987,7 +4038,41 @@
         slot.innerHTML = `<input id="directValueInput" type="date" value="${escapeHtml(formatDateIsoClient(cur))}">`;
       } else if (field === 'Personal Email') {
         slot.innerHTML = `<input id="directValueInput" type="email" value="${escapeHtml(cur)}">`;
-      } else if (['Address','PTCICOE','Allergies'].includes(field)) {
+      } else if (field === 'Address') {
+        const ap = splitAddressPartsClient(cur);
+        slot.innerHTML = `<div class="struct-fields">
+          <label class="sub-lbl" for="dAddrStreet">House No., Street, Barangay <span class="req-star">*</span></label>
+          <input id="dAddrStreet" type="text" value="${escapeHtml(ap.street)}" placeholder="e.g., 123 Sampaguita St., Brgy. Krus na Ligas">
+          <label class="sub-lbl" for="dAddrCity">Municipality/City, Province <span class="req-star">*</span></label>
+          <input id="dAddrCity" type="text" value="${escapeHtml(ap.city)}" placeholder="e.g., Quezon City, Metro Manila">
+          <label class="sub-lbl" for="dAddrRegion">Region, Country <span class="req-star">*</span></label>
+          <input id="dAddrRegion" type="text" value="${escapeHtml(ap.region)}" placeholder="e.g., NCR, Philippines">
+        </div>`;
+      } else if (field === 'PTCICOE') {
+        const pp = splitPtcicoePartsClient(cur);
+        slot.innerHTML = `<div class="struct-fields">
+          <label class="sub-lbl" for="dPtcName">Full Name <span class="req-star">*</span></label>
+          <input id="dPtcName" type="text" value="${escapeHtml(pp.name)}">
+          <label class="sub-lbl" for="dPtcRel">Relationship <span class="req-star">*</span></label>
+          <input id="dPtcRel" type="text" value="${escapeHtml(pp.rel)}" placeholder="e.g., Parent / Guardian">
+          <label class="sub-lbl" for="dPtcContact">Contact Number/s <span class="req-star">*</span></label>
+          <input id="dPtcContact" type="text" inputmode="tel" value="${escapeHtml(pp.contact)}" placeholder="09XX XXX XXXX">
+          <label class="sub-lbl" for="dPtcEmail">Email Address <span class="opt-tag">Optional</span></label>
+          <input id="dPtcEmail" type="email" value="${escapeHtml(pp.email)}">
+          <label class="check-row" style="margin:2px 0 8px;">
+            <input id="dPtcSameAddr" type="checkbox"${pp.sameAddr ? ' checked' : ''}>
+            <span class="tiny" style="color:var(--ink);">Same as my present address</span>
+          </label>
+          <div id="dPtcAddrWrap" class="${pp.sameAddr ? 'hidden' : ''}">
+            <label class="sub-lbl" for="dPtcAddress">PTCICOE Address <span class="opt-tag">Optional</span></label>
+            <input id="dPtcAddress" type="text" value="${escapeHtml(pp.addr)}">
+          </div>
+        </div>`;
+        bindPhMobileFormat($('dPtcContact'));
+        $('dPtcSameAddr').addEventListener('change', () => {
+          $('dPtcAddrWrap').classList.toggle('hidden', $('dPtcSameAddr').checked);
+        });
+      } else if (field === 'Allergies') {
         slot.innerHTML = `<textarea id="directValueInput">${escapeHtml(cur)}</textarea>`;
       } else if (field === 'Contact Number') {
         slot.innerHTML = `<input id="directValueInput" type="text" inputmode="tel" placeholder="09XX XXX XXXX" value="${escapeHtml(cur)}">`;
@@ -4009,11 +4094,51 @@
     $('directField').addEventListener('change', () => { renderDirectInput($('directField').value); showMsg($('directMessage'), ''); });
     $('directForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const field = $('directField').value;
+      const reqPayload = { field, newValue: '', note: $('directNote').value };
+      try {
+        if (field === 'Address') {
+          const street = $('dAddrStreet').value.trim();
+          const city = $('dAddrCity').value.trim();
+          const region = $('dAddrRegion').value.trim();
+          if (!street || !city || !region) {
+            throw new Error('Complete all three Address fields (House No./Street/Barangay, Municipality/City/Province, and Region/Country).');
+          }
+          reqPayload.addressParts = { street, city, region };
+          reqPayload.newValue = [street, city, region].join(' | ');
+        } else if (field === 'PTCICOE') {
+          const name = $('dPtcName').value.trim();
+          const rel = $('dPtcRel').value.trim();
+          const contact = formatPhMobileClient($('dPtcContact').value.trim());
+          const email = $('dPtcEmail').value.trim();
+          const sameAddress = $('dPtcSameAddr').checked;
+          const address = sameAddress ? '' : $('dPtcAddress').value.trim();
+          if (!name || !rel || !contact) {
+            throw new Error('Enter your PTCICOE full name, relationship, and contact number.');
+          }
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            throw new Error('Enter a valid PTCICOE email address.');
+          }
+          reqPayload.ptcicoeParts = { name, rel, contact, email, sameAddress, address };
+          reqPayload.newValue = [
+            `${name} (${rel}): ${contact}`,
+            email,
+            sameAddress ? 'Same as Student Address' : address,
+          ].filter(Boolean).join(' | ');
+        } else {
+          reqPayload.newValue = $('directValueInput').value;
+        }
+      } catch (valErr) {
+        showMsg($('directMessage'), valErr.message, true);
+        showToast(valErr.message, 'err');
+        return;
+      }
       setBusy($('saveDirectBtn'), true, 'Saving…', 'Save immediately');
       try {
-        const res = await callServer('saveProfileField', currentToken(), { field: $('directField').value, newValue: $('directValueInput').value, note: $('directNote').value });
+        const res = await callServer('saveProfileField', currentToken(), reqPayload);
         showToast(res.message, 'ok'); showMsg($('directMessage'), res.message); $('directNote').value = '';
         renderPortal(await callServer('getPortalData', currentToken()));
+        renderDirectInput(field);
       } catch (err) { showMsg($('directMessage'), err.message, true); showToast(err.message, 'err'); }
       finally { setBusy($('saveDirectBtn'), false, 'Saving…', 'Save immediately'); }
     });
