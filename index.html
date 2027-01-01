@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal | V6.2.12 Prototype</title>
+  <title>UP Circuit Membership Portal | V6.2.13 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -1171,7 +1171,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.12</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.13</span>
       </div>
       <h1>UP Circuit Membership Portal</h1>
       <p>Welcome, Circuiteer! Renew, apply as a new member, answer division queries, upload resubmissions, and manage your profile, all right inside this website. Circuit Hayt!</p>
@@ -1324,7 +1324,7 @@
 
         <label class="field-lbl">Application Intent <span class="req-star">*</span></label>
         <p class="muted" style="margin:0 0 8px;font-size:13px;">Being a reaffirmed member entitles you to additional rights and privileges, as per the UP Circuit 2015 Constitution 🥰 New Members, Continuing applicants, and Probationary applicants are required to reaffirm.</p>
-        <div class="choice-cards single" style="margin-bottom:6px;">
+        <div class="choice-cards single" style="margin-bottom:20px;">
           <label class="choice-card selected" id="f1bCardIntentYes">
             <input type="radio" name="f1bIntent" value="Yes" checked>
             <div><strong>Yes, I am proceeding</strong><div class="tiny">Proceed with your new member application and reaffirmation</div></div>
@@ -1607,7 +1607,7 @@
           <button id="sidebarBoltBtn" class="brand-bolt-btn" type="button" aria-label="UP Circuit Portal" title="UP Circuit Portal"><span class="bolt-ico" aria-hidden="true">⚡</span><span class="open-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg></span></button>
           <div class="brand-text">
             <div class="brand-title">UP Circuit Portal</div>
-            <div id="sidebarSem" class="brand-sub">V6.2.12 Prototype</div>
+            <div id="sidebarSem" class="brand-sub">V6.2.13 Prototype</div>
           </div>
         </div>
         <button id="railCollapseBtn" class="rail-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
@@ -2256,7 +2256,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.12 Prototype Apps Script Web App /exec URL below!
+    // Paste your deployed V6.2.13 Prototype Apps Script Web App /exec URL below!
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2986,7 +2986,7 @@
       $('appShell').classList.remove('hidden');
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.12 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.13 Prototype`;
       const displayName = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarUser').textContent = displayName;
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
@@ -4147,8 +4147,13 @@
       const otherWrap = $('updateOtherWrap');
       const otherInp = $('updateOtherInput');
       const cur = memberVal(field);
+      const curDisplay = field === 'Membership Category' && cur ? categoryDisplayLabel(cur) : cur;
       $('currentValue').classList.toggle('hidden', !field);
-      $('currentValue').textContent = field ? ('Current: ' + (cur || '—')) : '';
+      $('currentValue').textContent = field ? ('Current: ' + (curDisplay || '—')) : '';
+      otherWrap.classList.add('hidden');
+      otherInp.value = '';
+      otherInp.required = false;
+
       if (field === 'Degree Program') {
         const std = getDegreeProgramOptions();
         const isStd = std.some(p => p.toLowerCase() === String(cur || '').trim().toLowerCase());
@@ -4169,10 +4174,29 @@
           otherInp.required = isOth;
           if (isOth) otherInp.focus();
         });
+      } else if (field === 'Membership Category') {
+        const catsRaw = (Array.isArray(meta.categories) && meta.categories.length) ? meta.categories : DEFAULT_CATS;
+        const curNorm = normalizeCatClient(cur);
+        const opts = [];
+        catsRaw.forEach(c => {
+          const v = normalizeCatClient(c);
+          if (v && !opts.some(o => o.value === v)) opts.push({ value: v, label: categoryDisplayLabel(v) });
+        });
+        if (curNorm && !opts.some(o => o.value === curNorm)) opts.push({ value: curNorm, label: categoryDisplayLabel(curNorm) });
+        slot.innerHTML = `<select id="newValue" required><option value="">Select membership category</option>${opts.map(o => `<option value="${escapeHtml(o.value)}"${o.value === curNorm ? ' selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}</select>`;
+      } else if (field === '1st Division') {
+        const d1Opts = (Array.isArray(meta.divisions1) && meta.divisions1.length) ? meta.divisions1.slice() : DEFAULT_DIV1.slice();
+        if (!d1Opts.some(d => String(d || '').trim().toLowerCase() === 'executive board')) d1Opts.push('Executive Board');
+        if (cur && !d1Opts.some(d => String(d || '').trim().toLowerCase() === cur.trim().toLowerCase())) d1Opts.push(cur);
+        slot.innerHTML = `<select id="newValue" required><option value="">Select 1st Division</option>${d1Opts.map(d => `<option value="${escapeHtml(d)}"${String(d).trim().toLowerCase() === String(cur || '').trim().toLowerCase() ? ' selected' : ''}>${escapeHtml(d)}</option>`).join('')}</select>`;
+      } else if (field === '2nd Division') {
+        const d2Opts = (Array.isArray(meta.divisions2) && meta.divisions2.length) ? meta.divisions2.slice() : DEFAULT_DIV2.slice();
+        if (!d2Opts.some(d => String(d || '').trim().toLowerCase() === 'n/a')) d2Opts.unshift('N/A');
+        if (!d2Opts.some(d => String(d || '').trim().toLowerCase() === 'president')) d2Opts.push('President');
+        if (!d2Opts.some(d => String(d || '').trim().toLowerCase() === 'executive vice president')) d2Opts.push('Executive Vice President');
+        if (cur && !d2Opts.some(d => String(d || '').trim().toLowerCase() === cur.trim().toLowerCase())) d2Opts.push(cur);
+        slot.innerHTML = `<select id="newValue" required><option value="">Select 2nd Division</option>${d2Opts.map(d => `<option value="${escapeHtml(d)}"${String(d).trim().toLowerCase() === String(cur || '').trim().toLowerCase() ? ' selected' : ''}>${escapeHtml(d)}</option>`).join('')}</select>`;
       } else {
-        otherWrap.classList.add('hidden');
-        otherInp.value = '';
-        otherInp.required = false;
         slot.innerHTML = `<textarea id="newValue" required></textarea>`;
         $('newValue').value = cur;
       }
@@ -4187,7 +4211,7 @@
       const isOtherDeg = field === 'Degree Program' && $('newValue').value === '__OTHER__';
       const requestedVal = isOtherDeg ? $('updateOtherInput').value.trim() : $('newValue').value.trim();
       if (!requestedVal) {
-        const msg = isOtherDeg ? 'Enter your full degree program name (e.g., BS Industrial Engineering).' : 'Enter the requested new value.';
+        const msg = isOtherDeg ? 'Enter your full degree program name (e.g., BS Industrial Engineering).' : 'Select or enter the requested new value.';
         showMsg($('updateMessage'), msg, true);
         showToast(msg, 'err');
         return;
