@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal | V6.2.14 Prototype</title>
+  <title>UP Circuit Membership Portal | V6.2.15 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -52,7 +52,6 @@
       --surface-muted: #f4f7fb;
       --surface-step: #f4f8fc;
       --surface-notice: #f4fbff;
-      --topbar-bg: rgba(243,250,254,.78);
 
       /* Sidebar & Hero */
       --sidebar-bg: linear-gradient(180deg, #162e50 0%, #1b365d 55%, #194570 100%);
@@ -163,7 +162,6 @@
       --surface-muted: #08101c;
       --surface-step: #0c1829;
       --surface-notice: #0d1d33;
-      --topbar-bg: rgba(0,0,0,.64);
 
       /* Retained UP Circuit Navy Sidebar & Hero */
       --sidebar-bg: linear-gradient(180deg, #11223c 0%, #12233f 58%, #0f233c 100%);
@@ -421,18 +419,11 @@
 
     .main-area { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; transition: margin-left .24s cubic-bezier(.22, 1, .36, 1); }
     .topbar {
-      position: sticky; top: 0; z-index: 40;
+      position: relative; z-index: 20;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       height: var(--header-h); min-height: var(--header-h);
       padding: 0 24px; background: transparent;
-      -webkit-backdrop-filter: none; backdrop-filter: none;
       border-bottom: 0; flex-wrap: nowrap;
-      transition: background .24s ease, backdrop-filter .24s ease, -webkit-backdrop-filter .24s ease;
-    }
-    .topbar.scrolled {
-      background: var(--topbar-bg);
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
-      backdrop-filter: blur(16px) saturate(170%);
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
     .hamburger { display: none; }
@@ -813,6 +804,137 @@
     .toast.show { opacity: 1; transform: translateY(0); }
     .toast.ok { background: var(--toast-ok-bg); border-color: rgba(74,222,128,.35); }
     .toast.err { background: var(--toast-err-bg); border-color: rgba(248,113,113,.35); }
+
+    /* Floating Back-to-Top Indicator (Liquid Glass + Live Scroll Progress Ring) */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 50;
+      width: 46px;
+      height: 46px;
+      min-height: 0;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.86);
+      background: rgba(255,255,255,.74);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      backdrop-filter: blur(18px) saturate(185%);
+      color: #1b365d;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.94),
+        0 8px 24px rgba(27,54,93,.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(14px) scale(.86);
+      pointer-events: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        opacity .22s ease,
+        transform .24s cubic-bezier(.22, 1, .36, 1),
+        bottom .32s cubic-bezier(.22, 1, .36, 1),
+        background .18s ease,
+        color .18s ease,
+        box-shadow .18s ease;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      background: rgba(255,255,255,.92);
+      color: #1274b5;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 10px 28px rgba(18,116,181,.22);
+    }
+    .back-to-top:active { transform: scale(.92); }
+    .back-to-top:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .btt-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .btt-ring-track {
+      fill: none;
+      stroke: rgba(18,116,181,.16);
+      stroke-width: 2.4;
+    }
+    .btt-ring-fill {
+      fill: none;
+      stroke: #1274b5;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 125.66;
+      stroke-dashoffset: 125.66;
+    }
+    .btt-ico {
+      position: relative;
+      z-index: 1;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+    }
+    .btt-ico svg { width: 18px; height: 18px; display: block; }
+    .back-to-top:hover .btt-ico { transform: translateY(-2px); }
+
+    html[data-theme="dark"] .back-to-top {
+      background: rgba(11,22,38,.72);
+      border-color: rgba(190,220,255,.24);
+      color: #e6f4ff;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.22),
+        0 10px 28px rgba(0,0,0,.62);
+    }
+    html[data-theme="dark"] .back-to-top:hover {
+      background: rgba(37,99,235,.32);
+      border-color: rgba(147,197,253,.48);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .btt-ring-track { stroke: rgba(255,255,255,.14); }
+    html[data-theme="dark"] .btt-ring-fill { stroke: #6cb6ff; }
+
+    /* Shift desktop toast above Back-to-Top button when visible */
+    @media (min-width: 901px) {
+      body.btt-visible .toast { bottom: 82px; }
+    }
+
+    /* Mobile Back-to-Top placement — zero overlap with bottom pill & keyboard */
+    @media (max-width: 900px) {
+      .back-to-top {
+        right: 14px;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        min-height: 46px;
+      }
+      body.portal-active .back-to-top {
+        bottom: calc(84px + env(safe-area-inset-bottom));
+      }
+      body.portal-active.btt-pill-collapsed .back-to-top {
+        bottom: calc(17px + env(safe-area-inset-bottom));
+      }
+      .app-shell.mobile-open ~ .back-to-top,
+      .back-to-top.btt-suppressed {
+        opacity: 0 !important;
+        transform: translateY(14px) scale(.86) !important;
+        pointer-events: none !important;
+      }
+      body.btt-visible:not(.portal-active) .toast {
+        bottom: calc(76px + env(safe-area-inset-bottom));
+      }
+      body.portal-active.btt-visible:not(.btt-pill-collapsed) .toast {
+        bottom: calc(140px + env(safe-area-inset-bottom));
+      }
+    }
     .footer { margin-top: 22px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.5; }
 
     /* Desktop defaults for Option A status strip & Liquid Glass mobile pill */
@@ -845,7 +967,7 @@
       .theme-btn-hero { top: 14px; right: 14px; width: 38px; height: 38px; min-height: 38px; }
       .eyebrow-row { padding-right: 48px; }
 
-      /* Option A: Slim 1-row sticky topbar + non-sticky status strip beneath */
+      /* Option A: Slim 1-row natural-scrolling topbar + status strip beneath */
       .topbar {
         height: auto;
         min-height: 56px;
@@ -1222,7 +1344,7 @@
       }
 
     @media (prefers-reduced-motion: reduce) {
-      .sidebar, .sidebar::before, .main-area, .topbar, .mobile-pill-nav, .pill-bubble, .mp-btn, .mp-ico-wrap, .theme-btn-hero, .theme-btn-hero .tb-ico svg, .brand-bolt-btn, .brand-bolt-btn .bolt-ico, .brand-bolt-btn .open-rail-ico, .sidebar-signout, .nav-item { transition-duration: .01ms !important; }
+      .sidebar, .sidebar::before, .main-area, .back-to-top, .btt-ico, .mobile-pill-nav, .pill-bubble, .mp-btn, .mp-ico-wrap, .theme-btn-hero, .theme-btn-hero .tb-ico svg, .brand-bolt-btn, .brand-bolt-btn .bolt-ico, .brand-bolt-btn .open-rail-ico, .sidebar-signout, .nav-item { transition-duration: .01ms !important; }
       .spin-ico svg { animation: none; }
     }
   </style>
@@ -1237,7 +1359,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.14</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.15</span>
       </div>
       <h1>UP Circuit Membership Portal</h1>
       <p>Welcome, Circuiteer! Renew, apply as a new member, answer division queries, upload resubmissions, and manage your profile, all right inside this website. Circuit Hayt!</p>
@@ -1673,7 +1795,7 @@
           <button id="sidebarBoltBtn" class="brand-bolt-btn" type="button" aria-label="UP Circuit Portal" title="UP Circuit Portal"><span class="bolt-ico" aria-hidden="true">⚡</span><span class="open-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg></span></button>
           <div class="brand-text">
             <div class="brand-title">UP Circuit Portal</div>
-            <div id="sidebarSem" class="brand-sub">V6.2.14 Prototype</div>
+            <div id="sidebarSem" class="brand-sub">V6.2.15 Prototype</div>
           </div>
         </div>
         <button id="railCollapseBtn" class="rail-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
@@ -2317,10 +2439,21 @@
     </div>
   </div>
 
+  <!-- Floating Back-to-Top Button (with live scroll progress ring) -->
+  <button id="backToTopBtn" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg class="btt-ring" viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="btt-ring-track" cx="23" cy="23" r="20"/>
+      <circle id="bttRingFill" class="btt-ring-fill" cx="23" cy="23" r="20"/>
+    </svg>
+    <span class="btt-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+    </span>
+  </button>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.7 Prototype Apps Script Web App /exec URL below! (No Code.gs change needed for V6.2.14.)
+    // Paste your deployed V6.2.7 Prototype Apps Script Web App /exec URL below! (No Code.gs change needed for V6.2.15.)
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2525,7 +2658,9 @@
       portalData = null; f2Loaded = false; f2FileRefs = {}; f2FilePreviews = {};
       Object.keys(portalUploadRefs).forEach(k => delete portalUploadRefs[k]);
       $('appShell').classList.add('hidden');
+      document.body.classList.remove('portal-active', 'btt-pill-collapsed');
       $('newMemberView').classList.add('hidden');
+      if (typeof updateBackToTop === 'function') requestAnimationFrame(updateBackToTop);
       $('loginView').classList.remove('hidden');
       $('otpForm').classList.add('hidden');
       $('identityForm').reset();
@@ -2998,15 +3133,8 @@
         loadForm2Questions();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      syncTopbarScroll();
+      if (typeof updateBackToTop === 'function') requestAnimationFrame(updateBackToTop);
     }
-    function syncTopbarScroll() {
-      const tb = document.querySelector('.topbar');
-      if (!tb) return;
-      const y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-      tb.classList.toggle('scrolled', y > 8);
-    }
-    window.addEventListener('scroll', syncTopbarScroll, { passive: true });
     document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => navigate(b.dataset.view)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.goto)));
     $('dashGoRenew').addEventListener('click', () => navigate('renew'));
@@ -3056,10 +3184,11 @@
       $('loginView').classList.add('hidden');
       $('newMemberView').classList.add('hidden');
       $('appShell').classList.remove('hidden');
-      syncTopbarScroll();
+      document.body.classList.add('portal-active');
+      if (typeof updateBackToTop === 'function') requestAnimationFrame(updateBackToTop);
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.14 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.15 Prototype`;
       const displayName = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarUser').textContent = displayName;
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
@@ -3447,6 +3576,7 @@
       $('f1bSubmitBtn').classList.toggle('hidden', stepNum < 5);
       if (stepNum === 5) renderF1BReview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof updateBackToTop === 'function') requestAnimationFrame(updateBackToTop);
     }
     function showF1BErr(msg) {
       $('f1bInlineErr').textContent = msg;
@@ -4498,6 +4628,7 @@
     function expandMobilePill() {
       if (!pillNav) return;
       pillNav.classList.remove('collapsed');
+      document.body.classList.remove('btt-pill-collapsed');
       pillScrollAccum = 0;
       pillIgnoreScrollUntil = Date.now() + 260;
       syncMorePillIcon(activeView, false);
@@ -4511,6 +4642,7 @@
     function collapseMobilePill() {
       if (!pillNav || pillIsDragging) return;
       pillNav.classList.add('collapsed');
+      document.body.classList.add('btt-pill-collapsed');
       syncMorePillIcon(activeView, true);
     }
     function syncMobilePill(view, shouldExpand) {
@@ -4534,6 +4666,7 @@
       if (!morePopover) return;
       morePopover.classList.add('hidden');
       morePopover.classList.remove('pill-hidden');
+      if (bttBtn && !isTextInputEl(document.activeElement)) { bttBtn.classList.remove('btt-suppressed'); updateBackToTop(); }
     }
     function toggleMorePopover() {
       if (!morePopover) return;
@@ -4541,6 +4674,7 @@
       if (isOpen) { closeMorePopover(); return; }
       morePopover.classList.remove('hidden');
       morePopover.classList.add('pill-hidden');
+      if (bttBtn) { bttBtn.classList.add('btt-suppressed'); document.body.classList.remove('btt-visible'); }
       requestAnimationFrame(() => morePopover.classList.remove('pill-hidden'));
     }
     function activatePillSlot(slot) {
@@ -4672,15 +4806,56 @@
         closeMorePopover();
         clearTimeout(pillBlurTimer);
         pillNav.classList.add('pill-hidden');
+        if (bttBtn) { bttBtn.classList.add('btt-suppressed'); document.body.classList.remove('btt-visible'); }
       }
     });
     document.addEventListener('focusout', e => {
       if (!isTextInputEl(e.target)) return;
       clearTimeout(pillBlurTimer);
       pillBlurTimer = setTimeout(() => {
-        if (!isTextInputEl(document.activeElement)) pillNav.classList.remove('pill-hidden');
+        if (!isTextInputEl(document.activeElement)) {
+          pillNav.classList.remove('pill-hidden');
+          if (bttBtn && (!morePopover || morePopover.classList.contains('hidden'))) { bttBtn.classList.remove('btt-suppressed'); updateBackToTop(); }
+        }
       }, 140);
     });
+
+    // ==================== FLOATING BACK-TO-TOP INDICATOR ====================
+    const bttBtn = $('backToTopBtn');
+    const bttRingFill = $('bttRingFill');
+    const BTT_CIRC = 125.66;
+    const BTT_SHOW_THRESHOLD = 180;
+    let bttRaf = null;
+
+    function updateBackToTop() {
+      if (!bttBtn) return;
+      const y = getScrollY();
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      if (bttRingFill) {
+        bttRingFill.style.strokeDashoffset = String(BTT_CIRC * (1 - ratio));
+      }
+      const shouldShow = y > BTT_SHOW_THRESHOLD && maxScroll > 80;
+      bttBtn.classList.toggle('show', shouldShow);
+      document.body.classList.toggle('btt-visible', shouldShow && !bttBtn.classList.contains('btt-suppressed'));
+      document.body.classList.toggle('btt-pill-collapsed', Boolean(pillNav && pillNav.classList.contains('collapsed')));
+    }
+    function scheduleBackToTop() {
+      if (bttRaf) return;
+      bttRaf = requestAnimationFrame(() => {
+        bttRaf = null;
+        updateBackToTop();
+      });
+    }
+    window.addEventListener('scroll', scheduleBackToTop, { passive: true });
+    window.addEventListener('resize', scheduleBackToTop, { passive: true });
+    if (bttBtn) {
+      bttBtn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    }
+    updateBackToTop();
 
     init();
   </script>
