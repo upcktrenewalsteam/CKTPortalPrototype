@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="metaThemeColor" content="#f3fafe">
-  <title>UP Circuit Membership Portal | V6.2.15 Prototype</title>
+  <title>UP Circuit Membership Portal | V6.2.16 Prototype</title>
   <script>
     try {
       if (localStorage.getItem('upCircuitTheme') === 'dark') {
@@ -52,6 +52,8 @@
       --surface-muted: #f4f7fb;
       --surface-step: #f4f8fc;
       --surface-notice: #f4fbff;
+      --portal-canvas: #eaf5fc;
+      --portal-topbar-shadow: 0 6px 18px -8px rgba(27,54,93,.16);
 
       /* Sidebar & Hero */
       --sidebar-bg: linear-gradient(180deg, #162e50 0%, #1b365d 55%, #194570 100%);
@@ -162,6 +164,8 @@
       --surface-muted: #08101c;
       --surface-step: #0c1829;
       --surface-notice: #0d1d33;
+      --portal-canvas: #000000;
+      --portal-topbar-shadow: 0 8px 20px -8px rgba(0,0,0,.78);
 
       /* Retained UP Circuit Navy Sidebar & Hero */
       --sidebar-bg: linear-gradient(180deg, #11223c 0%, #12233f 58%, #0f233c 100%);
@@ -266,6 +270,10 @@
       font-size: 14.5px;
       -webkit-font-smoothing: antialiased;
     }
+    body.portal-active {
+      background-color: var(--portal-canvas);
+      background-image: none;
+    }
     h1, h2, h3, h4, .eyebrow, button, .button-link, .pill, .badge-chip, .nav-item, .sec-pill, .tab-btn, .step-label, .info .key, label {
       font-family: 'Montserrat', Arial, Helvetica, sans-serif;
     }
@@ -323,7 +331,7 @@
     .app-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
     .sidebar {
       width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
-      background: transparent; border-right: 0;
+      background: var(--portal-canvas); border-right: 0;
       color: #e8f1fa; display: flex; flex-direction: column;
       position: fixed; inset: 0 auto 0 0; height: 100vh; height: 100dvh; z-index: 60;
       box-shadow: var(--sidebar-shadow);
@@ -419,32 +427,36 @@
 
     .main-area { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; transition: margin-left .24s cubic-bezier(.22, 1, .36, 1); }
     .topbar {
-      position: relative; z-index: 20;
+      position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       height: var(--header-h); min-height: var(--header-h);
-      padding: 0 24px; background: transparent;
-      border-bottom: 0; flex-wrap: nowrap;
+      padding: 0 24px; background: var(--portal-canvas);
+      border-bottom: 0; box-shadow: none; flex-wrap: nowrap;
+      transition: box-shadow .22s ease;
+    }
+    .topbar.scrolled {
+      box-shadow: var(--portal-topbar-shadow);
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
     .hamburger { display: none; }
     .topbar-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--heading-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex: 0 0 auto; }
     #topThemeBtn, #topRefreshBtn {
-      background: rgba(255,255,255,.58); border-color: transparent; color: #1b365d;
+      background: rgba(255,255,255,.78); border-color: transparent; color: #1b365d;
     }
     #topThemeBtn:hover, #topRefreshBtn:hover {
-      background: rgba(255,255,255,.86); color: #1274b5;
+      background: #ffffff; color: #1274b5;
     }
     html[data-theme="dark"] #topThemeBtn, html[data-theme="dark"] #topRefreshBtn {
-      background: rgba(255,255,255,.07); border-color: transparent; color: #dbeafe;
+      background: rgba(255,255,255,.08); border-color: transparent; color: #dbeafe;
     }
     html[data-theme="dark"] #topThemeBtn:hover, html[data-theme="dark"] #topRefreshBtn:hover {
-      background: rgba(255,255,255,.15); color: #ffffff;
+      background: rgba(255,255,255,.16); color: #ffffff;
     }
 
     .content-wrap { width: min(980px, calc(100% - 36px)); margin: 22px auto 48px; }
 
-    /* Desktop collapsed icon rail (Gemini-style seamless transparent, >= 901px only) */
+    /* Desktop collapsed icon rail (Gemini-style unified solid canvas, >= 901px only) */
     @media (min-width: 901px) {
       .app-shell.collapsed .sidebar { width: 72px; flex-basis: 72px; box-shadow: none; color: #364d6d; }
       .app-shell.collapsed .sidebar::before { opacity: 0; }
@@ -474,16 +486,16 @@
       }
       .app-shell.collapsed .nav-item:hover { background: rgba(18,116,181,.10); color: #1b365d; }
       .app-shell.collapsed .nav-item.active {
-        background: #d4ecfb; color: #1b365d; border-color: transparent; box-shadow: none;
+        background: #cde7f9; color: #1b365d; border-color: transparent; box-shadow: none;
       }
       .app-shell.collapsed .nav-item-left { gap: 0; justify-content: center; }
-      .app-shell.collapsed .nav-dot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; box-shadow: 0 0 0 2px #f3fafe; }
+      .app-shell.collapsed .nav-dot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; box-shadow: 0 0 0 2px var(--portal-canvas); }
       .app-shell.collapsed .nav-dot:not(.done):not(.pending) { background: rgba(27,54,93,.22); }
-      .app-shell.collapsed .nav-item.active .nav-dot { box-shadow: 0 0 0 2px #d4ecfb; }
+      .app-shell.collapsed .nav-item.active .nav-dot { box-shadow: 0 0 0 2px #cde7f9; }
       .app-shell.collapsed .nav-item.active .nav-dot.locked { background: rgba(27,54,93,.30); }
       .app-shell.collapsed .sidebar-foot { padding: 12px 10px calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; }
       .app-shell.collapsed .sidebar-user-row { justify-content: center; margin-bottom: 0; }
-      .app-shell.collapsed .sidebar-avatar { background: #d4ecfb; border-color: transparent; color: #1b365d; }
+      .app-shell.collapsed .sidebar-avatar { background: #cde7f9; border-color: transparent; color: #1b365d; }
       .app-shell.collapsed .sidebar-signout {
         width: 42px; height: 42px; padding: 0; border-radius: 12px;
         background: transparent; border-color: transparent; color: #364d6d;
@@ -504,7 +516,7 @@
       html[data-theme="dark"] .app-shell.collapsed .nav-item.active {
         background: var(--nav-active-bg); color: #ffffff; border-color: transparent; box-shadow: none;
       }
-      html[data-theme="dark"] .app-shell.collapsed .nav-dot { box-shadow: 0 0 0 2px #000000; }
+      html[data-theme="dark"] .app-shell.collapsed .nav-dot { box-shadow: 0 0 0 2px var(--portal-canvas); }
       html[data-theme="dark"] .app-shell.collapsed .nav-dot:not(.done):not(.pending) { background: rgba(255,255,255,.26); }
       html[data-theme="dark"] .app-shell.collapsed .nav-item.active .nav-dot { box-shadow: 0 0 0 2px #1d408f; }
       html[data-theme="dark"] .app-shell.collapsed .nav-item.active .nav-dot.locked { background: rgba(255,255,255,.42); }
@@ -967,7 +979,7 @@
       .theme-btn-hero { top: 14px; right: 14px; width: 38px; height: 38px; min-height: 38px; }
       .eyebrow-row { padding-right: 48px; }
 
-      /* Option A: Slim 1-row natural-scrolling topbar + status strip beneath */
+      /* Option A: Slim 1-row solid sticky topbar + non-sticky status strip beneath */
       .topbar {
         height: auto;
         min-height: 56px;
@@ -1344,7 +1356,7 @@
       }
 
     @media (prefers-reduced-motion: reduce) {
-      .sidebar, .sidebar::before, .main-area, .back-to-top, .btt-ico, .mobile-pill-nav, .pill-bubble, .mp-btn, .mp-ico-wrap, .theme-btn-hero, .theme-btn-hero .tb-ico svg, .brand-bolt-btn, .brand-bolt-btn .bolt-ico, .brand-bolt-btn .open-rail-ico, .sidebar-signout, .nav-item { transition-duration: .01ms !important; }
+      .sidebar, .sidebar::before, .main-area, .topbar, .back-to-top, .btt-ico, .mobile-pill-nav, .pill-bubble, .mp-btn, .mp-ico-wrap, .theme-btn-hero, .theme-btn-hero .tb-ico svg, .brand-bolt-btn, .brand-bolt-btn .bolt-ico, .brand-bolt-btn .open-rail-ico, .sidebar-signout, .nav-item { transition-duration: .01ms !important; }
       .spin-ico svg { animation: none; }
     }
   </style>
@@ -1359,7 +1371,7 @@
       <div class="eyebrow-row">
         <span class="eyebrow"><span id="orgName">UP Circuit</span>&nbsp;·&nbsp;<span id="semesterBadge">Loading…</span></span>
         <span id="deadlineBadge" class="eyebrow hidden"></span>
-        <span class="eyebrow proto">Web Portal Prototype · V6.2.15</span>
+        <span class="eyebrow proto">Web Portal Prototype · V6.2.16</span>
       </div>
       <h1>UP Circuit Membership Portal</h1>
       <p>Welcome, Circuiteer! Renew, apply as a new member, answer division queries, upload resubmissions, and manage your profile, all right inside this website. Circuit Hayt!</p>
@@ -1795,7 +1807,7 @@
           <button id="sidebarBoltBtn" class="brand-bolt-btn" type="button" aria-label="UP Circuit Portal" title="UP Circuit Portal"><span class="bolt-ico" aria-hidden="true">⚡</span><span class="open-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg></span></button>
           <div class="brand-text">
             <div class="brand-title">UP Circuit Portal</div>
-            <div id="sidebarSem" class="brand-sub">V6.2.15 Prototype</div>
+            <div id="sidebarSem" class="brand-sub">V6.2.16 Prototype</div>
           </div>
         </div>
         <button id="railCollapseBtn" class="rail-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
@@ -2453,7 +2465,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Paste your deployed V6.2.7 Prototype Apps Script Web App /exec URL below! (No Code.gs change needed for V6.2.15.)
+    // Paste your deployed V6.2.7 Prototype Apps Script Web App /exec URL below! (No Code.gs change needed for V6.2.16.)
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_995kMTMmuEbAJgHqL0BCAC4wYS2ztr9rVYopAYpz-_cVqau3M0mdhz4jZ8rHVZZP5g/exec';
 
     const SESSION_KEY = 'upCircuitProtoSessionV621';
@@ -2464,12 +2476,18 @@
     function currentTheme() {
       return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     }
+    function syncMetaThemeColor() {
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (!metaTheme) return;
+      if (currentTheme() === 'dark') { metaTheme.setAttribute('content', '#000000'); return; }
+      const inPortal = document.body && document.body.classList.contains('portal-active');
+      metaTheme.setAttribute('content', inPortal ? '#eaf5fc' : '#f3fafe');
+    }
     function applyTheme(theme, persist = true) {
       const isDark = theme === 'dark';
       if (isDark) document.documentElement.setAttribute('data-theme', 'dark');
       else document.documentElement.removeAttribute('data-theme');
-      const metaTheme = document.getElementById('metaThemeColor');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#000000' : '#f3fafe');
+      syncMetaThemeColor();
       const SVG_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       const SVG_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
       document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
@@ -2659,6 +2677,8 @@
       Object.keys(portalUploadRefs).forEach(k => delete portalUploadRefs[k]);
       $('appShell').classList.add('hidden');
       document.body.classList.remove('portal-active', 'btt-pill-collapsed');
+      syncMetaThemeColor();
+      if (typeof syncTopbarScroll === 'function') syncTopbarScroll();
       $('newMemberView').classList.add('hidden');
       if (typeof updateBackToTop === 'function') requestAnimationFrame(updateBackToTop);
       $('loginView').classList.remove('hidden');
@@ -3185,10 +3205,12 @@
       $('newMemberView').classList.add('hidden');
       $('appShell').classList.remove('hidden');
       document.body.classList.add('portal-active');
+      syncMetaThemeColor();
+      if (typeof syncTopbarScroll === 'function') syncTopbarScroll();
       if (typeof updateBackToTop === 'function') requestAnimationFrame(updateBackToTop);
 
       const m = data.member;
-      $('sidebarSem').textContent = `${data.semester} · V6.2.15 Prototype`;
+      $('sidebarSem').textContent = `${data.semester} · V6.2.16 Prototype`;
       const displayName = m.preferredName || m.fullName || 'Circuiteer';
       $('sidebarUser').textContent = displayName;
       $('sidebarMeta').textContent = `${m.studentNo || ''} · ${data.lifecycle}`;
@@ -4827,7 +4849,14 @@
     const BTT_SHOW_THRESHOLD = 180;
     let bttRaf = null;
 
+    function syncTopbarScroll() {
+      const tb = document.querySelector('.topbar');
+      if (!tb) return;
+      tb.classList.toggle('scrolled', getScrollY() > 8);
+    }
+
     function updateBackToTop() {
+      syncTopbarScroll();
       if (!bttBtn) return;
       const y = getScrollY();
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
